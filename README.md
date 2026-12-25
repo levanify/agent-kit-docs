@@ -1,0 +1,24 @@
+# Agent Kit documentation
+
+The documentation of Agent Kit, an AI workspace that you run yourself, and of the nine open-source SDKs it is made of.
+
+**Read it at [levanify.github.io/agent-kit-docs](https://levanify.github.io/agent-kit-docs/).**
+
+![The demo: an annual report has become an investment case](public/story.png)
+
+## Change it
+
+Every page is a Markdown file. A push to `main` publishes it.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+| Folder | |
+| --- | --- |
+| `start/` | Set it up, run the demo, choose your SDKs |
+| `integrate/` | One sign-in, your app, a chat, servers |
+| `sdks/` | A page for each SDK |
+| `reference/` | Settings, API, words, and every agent tool. `tools.md` is written by `pnpm docs:tools` in the [demo](https://github.com/levanify/agent-kit-demo-app) |
+| `examples/app/` | A small app with sign-in and a button that works in Tables |
