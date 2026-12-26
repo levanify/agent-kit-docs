@@ -66,7 +66,16 @@
 .front .top .prompt p { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 10px 10px 10px 18px; max-width: none; border-bottom: 1px solid #ffffff1f; font-size: 15px; }
 .prompt button { padding: 5px 14px; border-radius: 7px; background: #57d1a7; color: #06130e; font-weight: 550; }
 .prompt pre { padding: 16px 18px; font: 13px/1.65 var(--vp-font-family-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #dfe8e4; }
-.front .top > img { position: relative; z-index: 1; display: block; width: min(1176px, 100% - 64px); height: auto; margin: clamp(40px, 5vw, 64px) auto 0; border-radius: 14px; border: 1px solid #ffffff2e; box-shadow: 0 40px 90px -30px #000000a6; }
+.front .film { position: relative; z-index: 1; display: block; width: min(1176px, 100% - 64px); height: auto; margin: clamp(40px, 5vw, 64px) auto 0; border-radius: 14px; border: 1px solid #ffffff2e; box-shadow: 0 40px 90px -30px #000000a6; }
+.front .film { overflow: hidden; background: #070b0a; scroll-margin-top: calc(var(--vp-nav-height) + 16px); }
+.front .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.front .film button { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 30%; color: #0d1311; font-size: 17px; font-weight: 600; }
+.front .film button { isolation: isolate; }
+.front .film button::before { content: ""; position: absolute; z-index: -1; width: 252px; height: 56px; border-radius: 99px; background: #fff; transition: background .15s; }
+.front .film button:hover::before { background: #cdeee0; }
+.front .film button svg { width: 20px; fill: currentColor; }
+.front .film button span { color: #5c6662; font-weight: 450; }
+.front .film button:focus-visible { outline: 3px solid #57d1a7; outline-offset: -3px; }
 .sdks { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px !important; border-top: 1px solid var(--vp-c-divider); }
 .sdks li { border-bottom: 1px solid var(--vp-c-divider); }
 .sdks a { display: flex; gap: 16px; height: 100%; padding: 22px 20px 22px 4px; color: var(--vp-c-text-2); line-height: 1.5; }
@@ -88,7 +97,7 @@
   .sdks { grid-template-columns: minmax(0, 1fr); }
   .front .inner { padding: 0 20px; }
   .front .top::after { height: 100px; }
-  .front .top > img { width: calc(100% - 32px); border-radius: 8px; }
+  .front .film { width: calc(100% - 32px); border-radius: 8px; }
 }
 
 .map { width: 100%; height: auto; margin: 24px 0; }

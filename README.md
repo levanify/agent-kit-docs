@@ -4,7 +4,7 @@ The documentation of Agent Kit, an AI workspace that you run yourself, and of th
 
 **Read it at [levanify.github.io/agent-kit-docs](https://levanify.github.io/agent-kit-docs/).**
 
-![The demo: an annual report has become an investment case](public/story.png)
+[![Watch the film: Agent Kit in 99 seconds](public/film-link.jpg)](https://levanify.github.io/agent-kit-docs/#film)
 
 ## Change it
 

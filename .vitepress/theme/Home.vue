@@ -8,6 +8,8 @@ and follow it. Ask me which products I want before you start.
 If there is an app in this folder, connect it too,
 so that people sign in once for everything.`;
 const copied = ref(false);
+const film = ref<HTMLVideoElement>();
+const started = ref(false);
 async function copy() {
   await navigator.clipboard.writeText(prompt);
   copied.value = true;
@@ -47,6 +49,7 @@ const lines = Array.from({ length: 18 }, (_, at) => {
           </p>
           <p class="go">
             <a class="main" :href="withBase('/start/quick-start')">Run the demo</a>
+            <a href="#film" @click="film?.play()">Watch the film</a>
             <a :href="withBase('/start/choose')">Choose your SDKs</a>
           </p>
         </div>
@@ -58,7 +61,16 @@ const lines = Array.from({ length: 18 }, (_, at) => {
           <pre>{{ prompt }}</pre>
         </div>
       </div>
-      <img :src="withBase('/story.png')" width="2880" height="1620" alt="The demo platform: an annual report has gone through all nine SDKs, and the model shows that EBITDA can fall by 47% before the loan is in breach" />
+      <div id="film" class="film">
+        <video
+          ref="film" :src="withBase('/film.mp4')" :poster="withBase('/film.jpg')" :controls="started" preload="none" playsinline
+          width="1920" height="1080" aria-label="Agent Kit in 99 seconds, with subtitles" @play="started = true"
+        />
+        <button v-if="!started" type="button" @click="film?.play()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" /></svg>
+          Watch the film <span>1:39</span>
+        </button>
+      </div>
     </section>
 
     <section class="inner">
