@@ -19,7 +19,7 @@ async function copy() {
 const sdks = [
   ["harness", "Harness", "Claude, GPT and Gemini in one conversation, with approvals", "M4 5h16v11h-8l-4.5 3.8V16H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"],
   ["access", "Access", "One sign-in, sharing, and what each agent may do", "M12 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M13 11.7 5 19.5M7.5 17l2.5 2.5M10 14.5l2 2"],
-  ["brain", "Brain", "What your firm knows, always with its source", "M12 5.5a3 3 0 0 0-5.4 1.2A3.2 3.2 0 0 0 5 12a3.4 3.4 0 0 0 2 5.6A2.8 2.8 0 0 0 12 18zm0 0a3 3 0 0 1 5.4 1.2A3.2 3.2 0 0 1 19 12a3.4 3.4 0 0 1-2 5.6 2.8 2.8 0 0 1-5 .4"],
+  ["brain", "Brain", "Research across team records with citations", "M12 5.5a3 3 0 0 0-5.4 1.2A3.2 3.2 0 0 0 5 12a3.4 3.4 0 0 0 2 5.6A2.8 2.8 0 0 0 12 18zm0 0a3 3 0 0 1 5.4 1.2A3.2 3.2 0 0 1 19 12a3.4 3.4 0 0 1-2 5.6 2.8 2.8 0 0 1-5 .4"],
   ["memory", "Memory", "What agents remember about each person", "M6 4h12v16l-6-4-6 4zM9.5 9h5"],
   ["tables", "Tables", "Records, views, forms and workflows", "M4 5.5h16v13H4zM4 10h16M4 14.3h16M10 10v8.5"],
   ["office", "Office", "Excel, Word and PowerPoint files, edited together", "M4.5 19.5h15M7 16V11M12 16V5M17 16V8.5"],
@@ -75,6 +75,7 @@ const lines = Array.from({ length: 18 }, (_, at) => {
 
     <section class="inner">
       <h2>Nine parts that fit, and work alone</h2>
+      <p><a :href="withBase('/project/releases')">Check releases, demo versions and upgrade notes</a></p>
       <ul class="sdks">
         <li v-for="[id, name, does, sign] in sdks" :key="id">
           <a :href="withBase(`/sdks/${id}`)">

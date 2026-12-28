@@ -2,7 +2,7 @@
 
 Turns files into text that a model or a search can use: PDFs with their layout, tables, scans, photos of documents, Office files. [Docling](https://docling.ai) does the reading, on your own machine.
 
-[Source](https://github.com/levanify/agent-doc-parser-sdk) · Docker, about 8 GB of memory · port 5001
+[Source](https://github.com/levanify/agent-doc-parser-sdk) · [v0.1.0](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v0.1.0) · Docker, about 8 GB of memory · port 5001
 
 **Use it when** people give you files and you need what is in them. It keeps nothing.
 
@@ -77,7 +77,9 @@ The client waits its turn and tries again by itself, for up to an hour (`timeout
 
 ## With Brain
 
-Brain does not read scans, pictures or spreadsheets. Read them here first, and feed the text:
+[Brain v0.1.0](./brain) reads spreadsheets directly. For photos, scans and PDF layout, start Doc Parser and set `AGENT_DOC_PARSER_URL` and `AGENT_DOC_PARSER_KEY` on the Brain server. Keep the key on the server.
+
+The [demo’s pinned Brain](/project/releases#which-code-does-the-demo-run) predates that integration. Its app sends extracted text to Brain in a separate step.
 
 ```ts
 const { text } = await parser.parse(name, bytes);

@@ -74,7 +74,10 @@ export default defineConfig({
       },
       {
         text: "Project",
-        items: [{ text: "Known issues and ideas", link: "/project/issues-and-ideas" }],
+        items: [
+          { text: "Releases and upgrades", link: "/project/releases" },
+          { text: "Known issues and ideas", link: "/project/issues-and-ideas" },
+        ],
       },
     ],
     socialLinks: [{ icon: "github", link: "https://github.com/levanify/agent-kit-demo-app" }],

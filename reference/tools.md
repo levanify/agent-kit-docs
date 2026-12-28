@@ -4,6 +4,8 @@ What an agent can do in each product over MCP, in the words of the product. This
 
 An agent that may only read is not offered some of these, and never does more than its person can.
 
+This list describes the [demo’s pinned revisions](/project/releases#which-code-does-the-demo-run). For the standalone Brain release, see [research across records](/sdks/brain#research-across-records).
+
 ## Office
 
 14 tools. [About Office](/sdks/office)

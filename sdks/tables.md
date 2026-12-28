@@ -2,9 +2,13 @@
 
 Records, views, forms, dashboards and workflows that people and agents work in together. If you know Airtable, you know Tables.
 
-[Source](https://github.com/levanify/agent-tables-sdk) · Node 22.19 · port 4500
+[Source](https://github.com/levanify/agent-tables-sdk) · [v0.4.0](https://github.com/levanify/agent-tables-sdk/releases/tag/v0.4.0) · Node 22.19 · port 4500
 
 **Use it when** you have many things of one kind that change state: customers, tasks, applicants, orders.
+
+::: warning Upgrading to v0.4.0
+Databases from earlier versions with local accounts cannot be opened. Back up the database, export your records in the old version and check the [upgrade notes](/project/releases#before-you-upgrade) before switching.
+:::
 
 ## Start it
 

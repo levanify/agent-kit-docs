@@ -68,7 +68,7 @@ All are optional, and go in `.env`.
 
 | Setting | |
 | --- | --- |
-| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` | Models for the chat. With the first, Brain and Memory also organise |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` | Models for the chat. The demo can also use the first for Brain and Memory. Standalone Brain requires labels or facts to be enabled separately |
 | `ANTHROPIC_URL` | A gateway for Claude, for the chat only |
 | `DOC_PARSER_URL`, `DOC_PARSER_KEY` | A Doc Parser that runs already |
 | `OFFICE_DATABASE`, `OFFICE_DATABASE_PASSWORD` | A Postgres 16 of your own |

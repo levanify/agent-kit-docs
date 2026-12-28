@@ -2,7 +2,7 @@
 
 One sign-in, one list of people and one admin page for every product. It also decides what each person's agents may do.
 
-[Source](https://github.com/levanify/agent-access-sdk) · Node 22.19 · port 8788
+[Source](https://github.com/levanify/agent-access-sdk) · [v0.1.0](https://github.com/levanify/agent-access-sdk/releases/tag/v0.1.0) · Node 22.19 · port 8788
 
 **Use it when** several people use a product, or one person uses several products. Alone with one product, an owner key is enough.
 

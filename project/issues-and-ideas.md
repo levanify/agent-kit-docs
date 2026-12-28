@@ -18,7 +18,7 @@ tried.
 | I-3 | All | None of the packages are on npm. Every product carries its own copy of `@agent-access/client` as a `.tgz` | Seen | Git submodules and `link:` |
 | I-4 | Office | The only one that needs Bun (exactly 1.5.0) and a Postgres server. The others run on Node with a database built in | Seen | Bun as a dev dependency, Postgres in Docker |
 | I-5 | Doc Parser | Needs a multi-gigabyte image and about 8 GB of memory. The image is only named at `ghcr.io`, whose files come from `pkg-containers.githubusercontent.com`. A network that blocks that host cannot start it | Seen | `DOC_PARSER_URL` accepts one that runs elsewhere. Here: `docling-serve` 1.43.0 from PyPI |
-| I-6 | Doc Parser | No other SDK uses it. Brain says that it does not read scanned PDFs, pictures and spreadsheets, which is what Doc Parser is for | Read | The app carries the text from one to the other |
+| I-6 | Doc Parser | The demo pins a Brain version that needs the app to send parsed text. [Brain v0.1.0](../sdks/doc-parser#with-brain) can call Doc Parser directly and reads spreadsheets itself. | Read | The app carries the text from one to the other |
 | I-7 | Access | Consent is given for one product at a time. A new person has to say yes on six pages before an assistant can use all products | Seen | The operator's six are filled in. A colleague clicks through them in the app |
 | I-8 | Brain | An agent cannot make or share a brain: `403 An agent cannot make a brain`. An app cannot set one up for its user, although Office, Tables, Whiteboard and Sites let an agent create things | Seen | `prepareBrain` signs in as the person, with cookies |
 | I-9 | Access | To a program, `/oauth2/authorize` answers `200 {"redirect":true,"url":…}` and not with a redirect. This is in no guide | Seen | The setup client follows both |
@@ -50,7 +50,7 @@ tried.
 | E-3 | All | Publish to npm, `@agent-access/client` first. Until then one release with all `.tgz` files | I-3 |
 | E-4 | Office | A build that runs on Node, or an embedded database (Memory and Brain use PGlite) for trying it out | I-4 |
 | E-5 | Doc Parser | Name a second registry in `compose.yaml`, and document the PyPI way for machines without Docker | I-5 |
-| E-6 | Brain, Office | A `DOC_PARSER_URL` setting, so that a dropped PDF is read without glue code | I-6 |
+| E-6 | Brain, Office | Brain v0.1.0 supports `AGENT_DOC_PARSER_URL`. The demo still handles parsing separately. | I-6 |
 | E-7 | Access | One consent page that lists all products of the kit, with one yes. Or let an admin allow an app for the whole organization | I-7 |
 | E-8 | Brain | A `create` permission that a person can give an agent, as `publish` is in Sites. Or make a first brain for an organization by a setting | I-8 |
 | E-9 | Sites | `/v1` with the same actions as MCP | I-10 |

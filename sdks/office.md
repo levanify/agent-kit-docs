@@ -2,7 +2,7 @@
 
 Spreadsheets, documents and slide decks that people and agents edit together. It opens and saves Excel, Word and PowerPoint files.
 
-[Source](https://github.com/levanify/agent-office-sdk) · **Bun 1.5.0** and Docker · port 4100 · beta
+[Source](https://github.com/levanify/agent-office-sdk) · [v0.1.0-beta.4](https://github.com/levanify/agent-office-sdk/releases/tag/v0.1.0-beta.4) · **Bun 1.5.0** and Docker · port 4100 · beta
 
 **Use it when** the result has to be a file: a model with formulas, a report, a deck. Keep the original of every file that matters, because not every feature has been compared with Microsoft Office.
 

@@ -16,11 +16,11 @@ You do **not** need an AI key. Without one, everything works except the chat and
 ## 1. Get it
 
 ```sh
-git clone https://github.com/levanify/agent-kit-demo-app.git
+git clone --branch v0.1.0 https://github.com/levanify/agent-kit-demo-app.git
 cd agent-kit-demo-app
 ```
 
-The nine SDKs are Git submodules in `sdks/`. The next command fetches them.
+The nine SDKs are Git submodules in `sdks/`. The next command fetches the [revisions pinned by this release](/project/releases#which-code-does-the-demo-run). Omit `--branch v0.1.0` to follow the demo’s development branch.
 
 ## 2. Set it up
 

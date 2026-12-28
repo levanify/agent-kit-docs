@@ -2,9 +2,11 @@
 
 A place for what your team knows. People feed it emails, meetings and documents, and any agent can ask it. It answers with sources, and notices when something changed.
 
-[Source](https://github.com/levanify/agent-brain-sdk) · Node 22.12 · port 4747
+[Source](https://github.com/levanify/agent-brain-sdk) · [v0.1.0](https://github.com/levanify/agent-brain-sdk/releases/tag/v0.1.0) · Node 22.12 · port 4747
 
 **Use it when** answers are spread over many documents and mailboxes. For what one person's agents learned about them, use [Memory](./memory).
+
+This guide covers the standalone release. The [demo uses an earlier revision](/project/releases#which-code-does-the-demo-run).
 
 ## Start it
 
@@ -23,11 +25,11 @@ agent-brain feed notes/
 agent-brain search "delivery dates"
 ```
 
-It reads `.eml`, `.msg`, `.vtt`, `.srt`, `.md`, `.txt`, `.html`, `.docx`, `.pptx` and `.pdf`.
+Brain reads email and attachments, meeting transcripts, documents, PDFs and spreadsheets. It links attachments to their parent messages. Files without readable text can still be found by name.
 
 ## With and without a model
 
-Without a model, everything you feed can be searched. With one, it also works out people, companies and links, turns text into dated **claims** with a quote for each, and replaces old claims when something changes.
+Search works without a model. Even with a model configured, a new brain starts with search alone. An owner can enable labels for people and companies or facts for dated claims with quotes. Use Settings or the commands `agent-brain labels on` and `agent-brain facts on` for the chosen brain.
 
 ```sh
 AGENT_BRAIN_LLM=claude/haiku agent-brain serve
@@ -90,11 +92,30 @@ All are below `/v1/brains/:brain`.
 | --- | --- |
 | `GET /overview`, `GET /open/:id`, `GET /related?from=&to=` | viewer |
 | `GET /entities`, `/sources`, `/skills`, `/graph`, `/gaps`, `/export` | viewer |
+| `POST /every` for an inventory or `POST /open` with up to four source IDs | viewer |
 | `POST /files?name=` with a file as the body | editor |
 | `POST /claims/:id/correct` with `{text}` or `{wrong: true}` | editor |
 | `POST /tend` to organise now | editor |
 | `DELETE /sources/:id` | whoever fed it, or an owner. Never an agent |
 | `POST /review`, `PATCH /`, `DELETE /` | owner, never an agent |
+
+## Research across records
+
+In Brain v0.1.0, ask the agent to read the [research skill](https://github.com/levanify/agent-brain-sdk/blob/v0.1.0/plugin/skills/brain-research/SKILL.md). MCP clients can load `skill://brain-research/SKILL.md` as a resource or pass it as the `id` of `open`.
+
+Try asking “Which deals missed their approved forecasts, what warning signs were visible before the vote, and which control should we change?” Start with the investment register so you know how many deals to account for. Compare each approval with its dated warnings, final receipts and amendments. Keep unresolved deals out of realized returns and say how many you excluded.
+
+1. Search by topic. To check the whole population, use `search` with `all: true` and `metadataOnly: true`. Keep the same filters and snapshot when paging.
+2. Check sender, recipients, date and thread. Follow the attachment ID if that is where the figures live.
+3. Open up to four different originals from one brain in a call. Use real IDs returned by the search in place of these examples.
+
+```json
+{"ids":["s_0123456789abcdef","s_fedcba9876543210"]}
+```
+
+Only a `read` item counts as a complete read. Open a `deferred` item individually with `id`. Resolve partial, unread, unavailable or superseded records before relying on them. Cite each original separately.
+
+The [SDK examples](https://github.com/levanify/agent-brain-sdk/blob/v0.1.0/docs/analysis.md#research-across-teams) show how to track evidence gaps and check changing responsibilities and permissions. The [benchmark report](https://github.com/levanify/agent-brain-sdk/blob/v0.1.0/evals/institution/RESEARCH.md) measures retrieval separately from the quality of the recommendation.
 
 ## Feed it on a schedule
 
@@ -120,8 +141,10 @@ Then ask the agent to "feed the brain", or schedule that where the agent runs.
 
 And one kind of [sign-in](/reference/settings#who-comes-in).
 
+For scans and photos, [connect Doc Parser](./doc-parser#with-brain) or [configure local OCR](https://github.com/levanify/agent-brain-sdk/blob/v0.1.0/docs/analysis.md).
+
 ## Limits
 
-- Pictures, scanned PDFs and spreadsheets are not read. Send them through [Doc Parser](./doc-parser) first, as the demo does.
+- Check unread files and partial extractions before claiming complete coverage.
 - No connections of its own to Microsoft 365 or Google.
 - Your app cannot make a brain for somebody. The person makes it once in the dashboard.
