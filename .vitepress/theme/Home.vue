@@ -8,10 +8,17 @@ and follow it. Ask me which products I want before you start.
 If there is an app in this folder, connect it too,
 so that people sign in once for everything.`;
 const copied = ref(false);
+const copyFailed = ref(false);
 const film = ref<HTMLVideoElement>();
 const started = ref(false);
 async function copy() {
-  await navigator.clipboard.writeText(prompt);
+  try {
+    await navigator.clipboard.writeText(prompt);
+    copyFailed.value = false;
+  } catch {
+    copyFailed.value = true;
+    return;
+  }
   copied.value = true;
   setTimeout(() => (copied.value = false), 2000);
 }
@@ -41,41 +48,52 @@ const lines = Array.from({ length: 18 }, (_, at) => {
         <path v-for="line in lines" :key="line" :d="line" />
       </svg>
       <div class="inner">
-        <div>
-          <h1>The AI workspace that you own</h1>
-          <p>
-            A chat with the products it works in: spreadsheets, tables, boards, websites and what your firm
-            knows. It is nine open-source SDKs. Run them all, or put one in the app you have.
-          </p>
+        <div class="intro">
+          <div class="kicker">Agent Kit &nbsp; / &nbsp; Open source</div>
+          <h1>Give your agents a workspace.</h1>
+          <p>Let agents check sources, edit spreadsheets and publish pages alongside your team. Choose from nine SDKs and run them on your servers.</p>
           <p class="go">
-            <a class="main" :href="withBase('/start/quick-start')">Run the demo</a>
-            <a href="#film" @click="film?.play()">Watch the film</a>
+            <a class="main" :href="withBase('/start/quick-start')">Run the demo &nbsp; →</a>
             <a :href="withBase('/start/choose')">Choose your SDKs</a>
           </p>
         </div>
-        <div class="prompt">
-          <p>
-            Give this to your coding agent
-            <button type="button" @click="copy">{{ copied ? "Copied" : "Copy" }}</button>
-          </p>
-          <pre>{{ prompt }}</pre>
+        <div class="cinema" id="film">
+          <div class="film">
+            <video
+              ref="film" :src="withBase('/film.mp4?v=011')" :poster="withBase('/film.jpg?v=011')" :controls="started" preload="none" playsinline
+              width="1920" height="1080" aria-label="Can we ship tomorrow? A product launch with Agent Kit" @play="started = true">
+              <track kind="captions" label="English" srclang="en" :src="withBase('/launch.vtt')" default />
+            </video>
+            <button v-if="!started" type="button" @click="film?.play()" aria-label="Play the 56-second launch demo">
+              <span>▶ &nbsp; Watch the demo &nbsp; 0:56</span>
+            </button>
+          </div>
+          <div class="film-note">
+            <span>Scripted model · Live SDK calls</span>
+            <a :href="withBase('/start/tour#launch')">Try this workflow ↗</a>
+          </div>
         </div>
       </div>
-      <div id="film" class="film">
-        <video
-          ref="film" :src="withBase('/film.mp4')" :poster="withBase('/film.jpg')" :controls="started" preload="none" playsinline
-          width="1920" height="1080" aria-label="Agent Kit in 99 seconds, with subtitles" @play="started = true"
-        />
-        <button v-if="!started" type="button" @click="film?.play()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" /></svg>
-          Watch the film <span>1:39</span>
-        </button>
+    </section>
+    <section class="inner install">
+      <div>
+        <div class="kicker">Quick start</div>
+        <h2>Start with one prompt</h2>
+        <p>Paste this into your coding agent. It will ask which products to install and connect them to your app.</p>
+        <a :href="withBase('/start/set-up')">See setup options →</a>
+      </div>
+      <div class="prompt">
+        <p>Setup prompt
+          <button type="button" @click="copy" aria-live="polite">{{ copied ? "Copied ✓" : "Copy prompt" }}</button>
+        </p>
+        <pre tabindex="0">{{ prompt }}</pre>
+        <p v-if="copyFailed" role="status">Select the text above to copy it manually.</p>
       </div>
     </section>
-
     <section class="inner">
-      <h2>Nine parts that fit, and work alone</h2>
-      <p><a :href="withBase('/project/releases')">Check releases, demo versions and upgrade notes</a></p>
+      <div class="kicker">SDK library</div>
+      <h2>Pick the parts you need</h2>
+      <p><a :href="withBase('/project/releases')">Releases and upgrade notes →</a></p>
       <ul class="sdks">
         <li v-for="[id, name, does, sign] in sdks" :key="id">
           <a :href="withBase(`/sdks/${id}`)">
@@ -88,14 +106,13 @@ const lines = Array.from({ length: 18 }, (_, at) => {
 
     <section class="inner beside">
       <div>
-        <h2>The agent works where you can see it</h2>
+        <h2>Check the work as it happens</h2>
         <p>
-          What it makes opens beside the chat: a real spreadsheet with live formulas, a real base, a real page.
-          You and your colleagues go on in the same file.
+          Select a cell to inspect the formula behind a pass rate, or open a task to change its owner. Your team can keep editing the same files after the conversation ends.
         </p>
         <p><a :href="withBase('/start/tour')">Take the tour</a></p>
       </div>
-      <img :src="withBase('/workspace.png')" width="2880" height="1620" loading="lazy" alt="The model open in Office, beside the page that made it" />
+      <img :src="withBase('/workspace.png')" width="2250" height="1380" loading="lazy" alt="Orbit QA spreadsheet open in Office beside the agent’s tool calls" />
     </section>
 
     <section class="inner three">

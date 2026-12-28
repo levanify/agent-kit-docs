@@ -2,7 +2,7 @@
 
 Spreadsheets, documents and slide decks that people and agents edit together. It opens and saves Excel, Word and PowerPoint files.
 
-[Source](https://github.com/levanify/agent-office-sdk) · [v0.1.0-beta.4](https://github.com/levanify/agent-office-sdk/releases/tag/v0.1.0-beta.4) · **Bun 1.5.0** and Docker · port 4100 · beta
+[Source](https://github.com/levanify/agent-office-sdk) · [v0.1.0-beta.8](https://github.com/levanify/agent-office-sdk/releases/tag/v0.1.0-beta.8) · **Bun 1.5.0** and Docker · port 4100 · beta
 
 **Use it when** the result has to be a file: a model with formulas, a report, a deck. Keep the original of every file that matters, because not every feature has been compared with Microsoft Office.
 
@@ -11,7 +11,7 @@ Spreadsheets, documents and slide decks that people and agents edit together. It
 You need [Bun](https://bun.sh) 1.5.0, exactly, and Docker for its Postgres.
 
 ```sh
-git clone https://github.com/levanify/agent-office-sdk.git
+git clone --branch v0.1.0-beta.8 https://github.com/levanify/agent-office-sdk.git
 cd agent-office-sdk
 bun install --frozen-lockfile
 bun --bun run --filter @office/app build
@@ -19,6 +19,12 @@ bun run start
 ```
 
 Open [localhost:4100](http://localhost:4100) and sign in with the owner key that it prints. Try it: choose **New**, then **Spreadsheet**. Type `120` in A1, `80` in A2 and `=SUM(A1:A2)` in A3.
+
+## Large workbooks
+
+Beta 8 can calculate workbooks with at least 1,000 formulas on the server using Rust. Smaller files and the browser use the regular engine. The release packages and Agent Kit demo include the compiled engine. For the source checkout above, install [Rust](https://rustup.rs) and run `bun --no-env-file --no-install packaging/engine.mjs` before starting the server to enable it. Without the build, the server uses its regular engine.
+
+Check the server startup message to see which engine loaded. In a standalone deployment, set `OFFICE_RUST_ENGINE=off` to disable it. Back up older installations and [review the account changes](/project/releases#before-you-upgrade) before upgrading.
 
 ## How an edit works
 

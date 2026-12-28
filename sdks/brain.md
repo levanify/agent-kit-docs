@@ -6,7 +6,7 @@ A place for what your team knows. People feed it emails, meetings and documents,
 
 **Use it when** answers are spread over many documents and mailboxes. For what one person's agents learned about them, use [Memory](./memory).
 
-This guide covers the standalone release. The [demo uses an earlier revision](/project/releases#which-code-does-the-demo-run).
+The [demo uses this release](/project/releases#which-code-does-the-demo-run). In a Harness chat, take the ranked source IDs from `search` and pass up to four in `open({ ids })` to read the supporting evidence.
 
 ## Start it
 

@@ -79,7 +79,7 @@ The client waits its turn and tries again by itself, for up to an hour (`timeout
 
 [Brain v0.1.0](./brain) reads spreadsheets directly. For photos, scans and PDF layout, start Doc Parser and set `AGENT_DOC_PARSER_URL` and `AGENT_DOC_PARSER_KEY` on the Brain server. Keep the key on the server.
 
-The [demo’s pinned Brain](/project/releases#which-code-does-the-demo-run) predates that integration. Its app sends extracted text to Brain in a separate step.
+The [demo](/project/releases#which-code-does-the-demo-run) separates parsing from ingestion so you can inspect the extracted figures before Brain indexes the text.
 
 ```ts
 const { text } = await parser.parse(name, bytes);

@@ -6,6 +6,7 @@ The demo starts all nine SDKs on your computer, signs you in once, and takes an 
 
 | | Why | Check |
 | --- | --- | --- |
+| Git and tar | fetch the SDKs and unpack the Office calculation engine | `git --version`, `tar --version` |
 | [Node](https://nodejs.org) 22.19 or later | runs almost everything | `node --version` |
 | [pnpm](https://pnpm.io) 10 | installs packages. `corepack enable` gives you one | `pnpm --version` |
 | [Docker](https://www.docker.com), running | Office's database, and Doc Parser | `docker info` |
@@ -16,11 +17,11 @@ You do **not** need an AI key. Without one, everything works except the chat and
 ## 1. Get it
 
 ```sh
-git clone --branch v0.1.0 https://github.com/levanify/agent-kit-demo-app.git
+git clone --branch v0.1.1 https://github.com/levanify/agent-kit-demo-app.git
 cd agent-kit-demo-app
 ```
 
-The nine SDKs are Git submodules in `sdks/`. The next command fetches the [revisions pinned by this release](/project/releases#which-code-does-the-demo-run). Omit `--branch v0.1.0` to follow the demo’s development branch.
+The nine SDKs are Git submodules in `sdks/`. The next command fetches the [revisions pinned by this release](/project/releases#which-code-does-the-demo-run). Omit `--branch v0.1.1` to follow the demo’s development branch.
 
 ## 2. Set it up
 

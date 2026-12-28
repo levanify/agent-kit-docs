@@ -2,7 +2,34 @@
 
 The demo is an AI workspace that you run yourself: a chat, and the products it works in. Everything in it is one of the nine SDKs, and each can be taken out.
 
-![The tour, after an annual report has gone through all nine SDKs](/story.png)
+## Can we ship tomorrow? {#launch}
+
+[Watch the 56-second demo](/#film). The recording uses a scripted model with real SDK calls in an isolated workspace. It compresses the run and shows one of the approval decisions. The example data is fictional. The voice and score were generated for the film.
+
+![The agent’s tool calls and the release checks workbook with the pass-rate formula selected](/workspace.png)
+
+### Try the launch with your own model
+
+Sign in to the [demo](/start/quick-start), add a model key under **Your kit**, and enable Brain, Tables, Office and Sites. Keep the test in a private workspace. Use the following two records in Brain, or paste them into a new chat and ask the agent to add them to Brain first.
+
+| Date | Record | Text |
+| --- | --- | --- |
+| June 8, 2026 | Orbit launch plan | Orbit ships Friday, June 12. Web and Android are approved subject to final tests. |
+| June 11, 2026 | Orbit QA report | Web passed 48 of 48 checks. Android passed 41 of 42. Android exports still fail on large projects. Lena Park owns the fix. Kai Chen owns web. |
+
+Start a new chat and ask the agent to reconcile the records.
+
+> Today is June 11, 2026. Can we ship Orbit tomorrow? Find the launch plan and the latest QA report in Brain. Open both sources, cite their dates and tell me what changed.
+
+Inspect **Brain → Open** to verify the source text. Then give the agent a decision.
+
+> Ship the web app. Hold Android. Create a tracker in Tables with an owner and next step for each platform. Build a QA workbook in Office with formulas for pass rates and blockers. Draft a private launch page in Sites. Ask me before publishing.
+
+Inspect the workbook. Web should show 100% and Android 97.6%, with one blocker. In **Review inputs**, verify the destination and sharing settings before choosing **Allow once**. You can deny the request and keep the draft. Your model may choose a different sequence of calls.
+
+The separate **Take the tour** example below runs its first eight steps without a model key.
+
+![The guided tour and sample annual report before analysis](/story.png)
 
 ## The three pages
 

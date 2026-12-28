@@ -4,8 +4,6 @@ What an agent can do in each product over MCP, in the words of the product. This
 
 An agent that may only read is not offered some of these, and never does more than its person can.
 
-This list describes the [demo’s pinned revisions](/project/releases#which-code-does-the-demo-run). For the standalone Brain release, see [research across records](/sdks/brain#research-across-records).
-
 ## Office
 
 14 tools. [About Office](/sdks/office)
@@ -14,7 +12,7 @@ This list describes the [demo’s pinned revisions](/project/releases#which-code
 | --- | --- | --- |
 | `search` | Find places across everything you may see. | query, where, type, after, limit, request, seen |
 | `fetch` | Read a file, part of one, or a folder. | **id**, what, place, places, filterView, duplicates, split, find, only, draft, revision, since, comparedWith, categories, after, limit, request, seen |
-| `download` | Get a link to the Office file, a PDF, a picture, a CSV, a TSV, an ODS, XLS or XLSB copy of a spreadsheet, or a DOC, ODT, RTF or HTML copy of a document. | delimited, **id**, pdfJob, mergeJob, slides, **format**, place, width, numbersOnly, toRefresh, revision, draft, after, limit, request, seen |
+| `download` | Get a link to the Office file, a PDF, a picture, a CSV, a TSV, an ODS, XLS or XLSB copy of a spreadsheet, or a DOC, ODT, RTF or HTML copy of a document. | delimited, **id**, mergeJob, slides, **format**, place, width, numbersOnly, toRefresh, revision, draft, after, limit, request, seen |
 | `open` | Show a file beside the conversation. | **id**, place, draft, request, seen |
 | `upload` | Get an address to send a file to. | **name**, **size**, in, **changeId**, request, seen |
 | `create` | Make a spreadsheet or deck or document or folder. | delimited, **type**, **title**, in, from, comparedWith, cameFrom, asNew, **changeId**, request, seen |
@@ -165,14 +163,15 @@ This list describes the [demo’s pinned revisions](/project/releases#which-code
 
 ## Brain
 
-6 tools. [About Brain](/sdks/brain)
+7 tools. [About Brain](/sdks/brain)
 
 | Tool | | Inputs |
 | --- | --- | --- |
-| `search` | Find what the team knows: claims with their sources, matching passages of the original emails, meetings and documents, and the people, companies and projects involved. | brain, query, history, limit |
-| `open` | Read one thing in full. | brain, **id** |
+| `search` | Find what the team knows: claims with their sources, matching passages of the original emails, meetings and documents, and the people, companies and projects involved. | brain, query, all, page, history, limit, kind, file, by, order, from, metadata, effectiveOn, subject, threadOf, to, cc, attachment, metadataOnly, snapshot, person, after, before, about, within, internal |
+| `entities` | What this brain knows by name: the kinds of thing it keeps apart and what each means, and the people, companies, projects, topics and others of each kind, with their other names, in how many documents they are and when last. | brain, type, words, page |
+| `open` | Use id for one record, or ids for up to four distinct source IDs. | brain, ids, id, around |
 | `related` | Walk the graph. | brain, **from**, to, hops |
-| `feed` | Give the brain originals to keep: emails, meeting notes or transcripts, documents, or a note of who met whom. | brain, **items** |
+| `feed` | Give the brain originals to keep: emails, meeting notes or transcripts, documents, or a note of who met whom. | brain, items, files |
 | `feeding_plan` | For scheduled or requested feeding runs. | brain, check, done |
 | `correct` | When the user says something the brain claims is wrong or out of date. | brain, **claim**, text, wrong, why |
 

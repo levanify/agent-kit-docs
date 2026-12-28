@@ -4,7 +4,7 @@ The documentation of Agent Kit, an AI workspace that you run yourself, and of th
 
 **Read it at [levanify.github.io/agent-kit-docs](https://levanify.github.io/agent-kit-docs/).**
 
-[![Watch the film: Agent Kit in 99 seconds](public/film-link.jpg)](https://levanify.github.io/agent-kit-docs/#film)
+[![Can we ship tomorrow? Watch the 56-second Agent Kit demo](public/film-link.jpg)](https://levanify.github.io/agent-kit-docs/#film)
 
 [Releases, demo versions and upgrade notes](https://levanify.github.io/agent-kit-docs/project/releases) · [Demo source](https://github.com/levanify/agent-kit-demo-app)
 
