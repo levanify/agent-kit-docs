@@ -30,17 +30,18 @@ git clone --branch v%tables% --depth 1 https://github.com/levanify/agent-tables-
 
 **Make a backup, and check that you can restore it.** Most databases change when the new version starts, and an older version cannot open them afterwards.
 
-### To Agent Kit %kit% and Access %access%
+### To Agent Kit 0.1 and Access 0.3
 
 Access now keeps the products and the permits. The settings that named them in Kit and Access are gone. In short:
 
 1. Note what `KIT_POLICY` allowed, and remove it. Access does not start while it is there.
 2. Update Access and Kit together. Products can follow later.
-3. Give a [permit](/integrate/kit#start-it) for each product and organization that should go on.
+3. Say that Memory is personal: `pnpm agent-access update memory --kind personal`. Otherwise it is open to every agent that may use all work products.
+4. Give a [permit](/integrate/kit#start-it) for each product and organization that should go on.
 
-Agents that are connected stay connected. Follow the exact steps of [Access](https://github.com/levanify/agent-access-sdk/blob/main/docs/self-hosting.md#from-02-to-03) and [Kit](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#upgrade), because one of them protects what is personal.
+Agents that are connected stay connected. Follow the exact steps of [Access](https://github.com/levanify/agent-access-sdk/blob/main/docs/self-hosting.md#from-02-to-03) and [Kit](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#upgrade).
 
-### To CRM %crm%
+### To CRM 0.3
 
 It takes organizations and people from Access, and agents use `/mcp` on port 4620. Link everybody who should keep their records **before** you upgrade: the new version cannot do it. [The steps](https://github.com/levanify/agent-crm-sdk#upgrading).
 

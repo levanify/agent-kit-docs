@@ -44,6 +44,7 @@ test("a page lists what the catalogue has, and leaves out kinds that have nothin
   assert.match(text, /begins with `tables_`/);
   // Texts of others stay text: no markup, no new column, no version.
   assert.match(text, /\| `edit_base` \| Changes &#60;b&#62;, 5&#37; &#124; of &#91;it&#93;\. \|/);
+  assert.ok(text.includes("- `POST /v1/:a{x|y}`"));
   assert.match(text, /### `one`\n\n- `makeOne`/);
   assert.match(text, /### `two`\n\n- `makeTwo`/);
   assert.doesNotMatch(text, /## Commands/);

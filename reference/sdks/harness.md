@@ -2,8 +2,123 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 3595a771f90b205e -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 1f67d76592983bdb -->
 
 # Harness: everything it offers
 
-Version 0.4.0 has no list yet. [Its repository](https://github.com/levanify/agent-harness-sdk) says what it offers. [About Harness](/sdks/harness)
+Version 0.4.0: 20 endpoints, 60 functions, 4 commands. [About Harness](/sdks/harness)
+
+Each entry has a test that fails when it breaks. [catalogue.json](https://github.com/levanify/agent-harness-sdk/blob/main/catalogue.json) names them.
+
+## HTTP endpoints
+
+Your own code calls these.
+
+- `GET /health`
+- `GET /v1/me`
+- `GET /v1/models`
+- `GET /v1/products`
+- `GET /v1/keys`
+- `PUT /v1/keys`
+- `DELETE /v1/keys/:type`
+- `GET /v1/connections`
+- `PUT /v1/connections/:name`
+- `DELETE /v1/connections/:name`
+- `GET /v1/conversations`
+- `POST /v1/conversations`
+- `GET /v1/conversations/:id`
+- `PATCH /v1/conversations/:id`
+- `DELETE /v1/conversations/:id`
+- `POST /v1/conversations/:id/messages`
+- `GET /v1/conversations/:id/images/:image`
+- `POST /v1/conversations/:id/interrupt`
+- `POST /v1/conversations/:id/requests/:request`
+- `GET /v1/conversations/:id/events`
+
+## Functions
+
+What the packages export.
+
+### `harness-core:`
+
+- `Engine`
+- `Engine.recover`
+- `Engine.createConversation`
+- `Engine.getConversation`
+- `Engine.listConversations`
+- `Engine.updateConversation`
+- `Engine.deleteConversation`
+- `Engine.send`
+- `Engine.answer`
+- `Engine.interrupt`
+- `Engine.image`
+- `Engine.idle`
+- `Engine.events`
+- `Engine.close`
+- `HarnessError`
+- `SessionLost`
+- `isLogEvent`
+- `memoryStore`
+- `effortFor`
+- `modelFor`
+- `applyEvent`
+
+### `harness-adapters:`
+
+- `claudeHarness`
+- `codexHarness`
+- `antigravityHarness`
+- `localHarnesses`
+- `localFolders`
+- `startGateway`
+- `dockerSandbox`
+- `sandboxed`
+
+### `harness-server:`
+
+- `createApp`
+- `createHarnessServer`
+- `createVault`
+- `openDatabase`
+- `projectOf`
+- `sqliteStore`
+
+### `harness-client:`
+
+- `createHarnessClient`
+- `HarnessClientError`
+- `applyEvent`
+- `imageFrom`
+- `createHarnessClient().me`
+- `createHarnessClient().models`
+- `createHarnessClient().keys`
+- `createHarnessClient().putKey`
+- `createHarnessClient().removeKey`
+- `createHarnessClient().connections`
+- `createHarnessClient().putConnection`
+- `createHarnessClient().removeConnection`
+- `createHarnessClient().products`
+- `createHarnessClient().conversations`
+- `createHarnessClient().createConversation`
+- `createHarnessClient().conversation`
+- `createHarnessClient().updateConversation`
+- `createHarnessClient().deleteConversation`
+- `createHarnessClient().send`
+- `createHarnessClient().answer`
+- `createHarnessClient().image`
+- `createHarnessClient().interrupt`
+- `createHarnessClient().events`
+
+### `harness-client/react:`
+
+- `useConversation`
+- `useImage`
+
+## Commands
+
+What you can run in a terminal.
+
+- `pnpm start`
+- `pnpm chat`
+- `pnpm install-antigravity`
+- `pnpm build-sandbox`

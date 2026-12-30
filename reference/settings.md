@@ -10,7 +10,7 @@ The same in every product. Set **exactly one** of these:
 | `HOST_APP_URL`, `HOST_APP_SECRET` | The people of your own app. [How](/sdks/access#use-the-sign-in-you-have) |
 | `OWNER_KEY` | You alone |
 
-On your own computer you can set none. The product then makes an owner key and prints it. CRM is different: it knows the first setting, and otherwise gives out [tokens of its own](https://github.com/levanify/agent-crm-sdk#keep-a-workspace-on-your-own-computer).
+On your own computer you can set none. The product then makes an owner key and prints it. CRM and Mail do not know the second one. Without Access, CRM gives out [tokens of its own](https://github.com/levanify/agent-crm-sdk#keep-a-workspace-on-your-own-computer).
 
 ## Each product
 
@@ -31,9 +31,9 @@ On your own computer you can set none. The product then makes an owner key and p
 | Video | 4800 | `ORIGIN` | `DATABASE` | `/healthz` |
 | Harness | 4700, and 4710 for its chat | `ORIGIN` | `HARNESS_DATA_DIR` | `/health` |
 | Doc Parser | 5001 | | nowhere | `/ready` |
-| Mail | 3000 | `MAIL_ORIGIN` | `MAIL_DB` | the page itself |
+| Mail | 3000 | `MAIL_ORIGIN` | `data/mail.sqlite` | the page itself |
 
-`PORT` sets another port, except in Office, where it is `OFFICE_PORT`. The page of each [SDK](/sdks/) links to all its settings.
+`PORT` sets another port, also in Office, whose container takes `OFFICE_PORT`. The page of each [SDK](/sdks/) links to all its settings.
 
 ## Kit
 

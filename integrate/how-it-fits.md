@@ -55,7 +55,7 @@ If the connection was removed or the permit was taken back, step 2 ends it.
 1. [One sign-in for all](./sign-in): start Access and connect your products to it.
 2. [One address for agents](./kit): start Kit, and connect Claude, ChatGPT or Codex once.
 3. [Work in products from your app](./your-app): make, read and change things for the person who is signed in.
-4. [Add a chat](./chat) and [show products in your app](./embed).
-5. [Make a product of your own](./your-product).
+4. [Add a chat](./chat).
+5. [Show products in your app](./embed).
 
-You can stop after any step.
+You can stop after any step, or [make a product of your own](./your-product).

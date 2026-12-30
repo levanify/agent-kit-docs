@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: aea2f0bda38dc7f6 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: f2df510b9f570d84 -->
 
 # CRM: everything it offers
 
-Version 0.3.0: 16 tools, 14 endpoints, 44 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
+Version 0.3.0: 16 tools, 14 endpoints, 46 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
 
 Each entry has a test that fails when it breaks. [catalogue.json](https://github.com/levanify/agent-crm-sdk/blob/main/catalogue.json) names them.
 
@@ -38,7 +38,7 @@ Agents call these over MCP. Through Agent Kit each name begins with `crm_`.
 Your own code calls these.
 
 - `GET /`
-- `GET /assets/:file{[\w-]+\.(?:css\|js)}`
+- `GET /assets/:file{[\w-]+\.(?:css|js)}`
 - `GET /health`
 - `GET /openapi.json`
 - `POST /mcp`
@@ -76,6 +76,7 @@ What the packages export.
 - `closed`
 - `day`
 - `filters`
+- `fold`
 - `isKind`
 - `kinds`
 - `linksOf`
@@ -101,6 +102,7 @@ What the packages export.
 - `closed`
 - `day`
 - `filters`
+- `fold`
 - `isKind`
 - `kinds`
 - `linksOf`

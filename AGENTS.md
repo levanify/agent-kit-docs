@@ -46,7 +46,12 @@ pnpm check                          # before you are done. CI runs the same
 | Samples in TypeScript compile, in JSON can be read, and for a terminal have right syntax | `tests/samples.test.ts` |
 | Nobody edits `reference/sdks/*.md` by hand, and they fit `versions.json` | `tests/reference.test.ts` |
 | The reference and the versions are those of the latest releases | At night |
+| A setting on the page of settings is one that the product reads | `tests/settings.test.ts`, for repositories next to this one |
 | The example app does what its page says | `tests/example.test.ts`, types |
 | The pages from before 30 December 2026 in `public/plan` are only linked from the page that says so. Do not change them | `tests/words.test.ts` for the links. The rest is judgment |
-| Short sentences and ordinary words. Say what a reader can do, not how it was built | Judgment |
-| Do not claim what nobody tried. Say so on the page | Judgment |
+
+These need judgment:
+
+- Short sentences and ordinary words. Say what a reader can do, not how it was built.
+- Do not claim what nobody tried. Say so on the page.
+- When a test or a rule looks wrong, or after three tries that failed, stop and say so in the pull request. Do not change the check.

@@ -73,11 +73,13 @@ export function isSealed(page: string): boolean {
 /** Texts come from other repositories, so nothing in them may become markup, or a version. */
 const plain = (text: string) =>
   text.replace(/[&<>|*_`[\]{}\\%]/g, (sign) => `&#${sign.charCodeAt(0)};`).replace(/\s+/g, " ");
-const code = (name: string) => `\`${name.replaceAll("`", "'").replaceAll("|", "\\|")}\``;
+const code = (name: string) => `\`${name.replaceAll("`", "'")}\``;
 
 function table(names: readonly string[], texts: Texts): string {
   if (!names.some((name) => texts[name])) return names.map((name) => `- ${code(name)}\n`).join("");
-  const rows = names.map((name) => `| ${code(name)} | ${plain(texts[name] ?? "")} |\n`);
+  const rows = names.map(
+    (name) => `| ${code(name).replaceAll("|", "\\|")} | ${plain(texts[name] ?? "")} |\n`,
+  );
   return `| | |\n| --- | --- |\n${rows.join("")}`;
 }
 /** `agent-tables-sdk createTables` is `createTables` of the package `agent-tables-sdk`. */

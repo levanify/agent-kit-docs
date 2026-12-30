@@ -272,6 +272,9 @@
   color: var(--vp-c-text-2);
   font-size: 14px;
 }
+.front h2 + p {
+  margin-top: 12px;
+}
 .sdks {
   list-style: none;
   display: grid;
