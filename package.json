@@ -9,13 +9,22 @@
   },
   "packageManager": "pnpm@10.11.1",
   "scripts": {
+    "check": "pnpm standard && pnpm lint && pnpm typecheck && pnpm build && pnpm test",
+    "standard": "node scripts/standard.mjs",
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p .",
+    "test": "node --test \"tests/*.test.ts\"",
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview"
+    "preview": "vitepress preview",
+    "versions": "node scripts/versions.ts && node scripts/reference.ts --released",
+    "reference": "node scripts/reference.ts",
+    "texts": "node scripts/texts.ts",
+    "links": "node scripts/links.ts"
   },
   "devDependencies": {
     "@agent-access/client": "file:vendor/agent-access-client-0.3.0.tgz",
-    "@agent-kit/product": "file:vendor/agent-kit-product-0.1.0.tgz",
     "@biomejs/biome": "2.6.12",
     "@fontsource-variable/geist": "6.0.0",
     "@types/node": "^26.6.12",

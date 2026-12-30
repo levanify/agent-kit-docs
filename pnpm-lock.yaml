@@ -11,9 +11,6 @@ importers:
       '@agent-access/client':
         specifier: file:vendor/agent-access-client-0.3.0.tgz
         version: file:vendor/agent-access-client-0.3.0.tgz
-      '@agent-kit/product':
-        specifier: file:vendor/agent-kit-product-0.1.0.tgz
-        version: file:vendor/agent-kit-product-0.1.0.tgz
       '@biomejs/biome':
         specifier: 2.6.12
         version: 2.6.12
@@ -35,10 +32,6 @@ packages:
   '@agent-access/client@file:vendor/agent-access-client-0.3.0.tgz':
     resolution: {integrity: sha512-qJ5TNheuHs1rmib6an8eCg3y1rZ5dw9EuTrv5vFt/XrOhdWsSUCDt1XcIXjOGtkW69dRtWqDmOFsAOssyb4+2w==, tarball: file:vendor/agent-access-client-0.3.0.tgz}
     version: 0.3.0
-
-  '@agent-kit/product@file:vendor/agent-kit-product-0.1.0.tgz':
-    resolution: {integrity: sha512-5lKfGKki9/hUtXBfik5F4czgtUWhH3dhGhXKd/CxpOH/SaseW5DOGaGf8c+CiYm6B492Io3/ks89dX4UCF2z+g==, tarball: file:vendor/agent-kit-product-0.1.0.tgz}
-    version: 0.1.0
 
   '@algolia/abtesting@1.34.0':
     resolution: {integrity: sha512-WAYJ70l3zp5G/GOcvQIMcCehLrFmMP6v3D2lbf+Ha28ZfWw/c9CwovW8HHiS3dSdEbTVRwNmkB+ZJzqEvAWkNA==}
@@ -1034,8 +1027,6 @@ packages:
 snapshots:
 
   '@agent-access/client@file:vendor/agent-access-client-0.3.0.tgz': {}
-
-  '@agent-kit/product@file:vendor/agent-kit-product-0.1.0.tgz': {}
 
   '@algolia/abtesting@1.34.0':
     dependencies:

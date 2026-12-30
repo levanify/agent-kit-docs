@@ -1,0 +1,17 @@
+{
+  "kit": "0.1.0",
+  "access": "0.3.0",
+  "harness": "0.4.0",
+  "brain": "0.5.0",
+  "memory": "0.9.0",
+  "tables": "0.9.0",
+  "office": "0.1.0",
+  "whiteboard": "0.7.0",
+  "sites": "0.5.0",
+  "kanban": "0.3.0",
+  "crm": "0.3.0",
+  "video": "0.3.0",
+  "doc-parser": "0.3.0",
+  "mail": "0.1.0",
+  "demo": "0.3.0"
+}
