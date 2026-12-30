@@ -1,15 +1,25 @@
 {
   "name": "agent-kit-docs",
   "private": true,
+  "version": "0.3.0",
+  "license": "Apache-2.0",
   "type": "module",
-  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@10.11.1",
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview"
   },
   "devDependencies": {
+    "@agent-access/client": "file:vendor/agent-access-client-0.3.0.tgz",
+    "@agent-kit/product": "file:vendor/agent-kit-product-0.1.0.tgz",
+    "@biomejs/biome": "2.6.12",
     "@fontsource-variable/geist": "6.0.0",
+    "@types/node": "^26.6.12",
+    "typescript": "7.1.2",
     "vitepress": "1.6.4"
   },
   "pnpm": {
