@@ -18,7 +18,8 @@ export function productsFor(people, person) {
       body: JSON.stringify(body),
     });
     const text = await response.text();
-    if (!response.ok) throw new Error(`${product} answered ${response.status}: ${text.slice(0, 400)}`);
+    if (!response.ok)
+      throw new Error(`${product} answered ${response.status}: ${text.slice(0, 400)}`);
     // Some answer a tool call with one server-sent event, others with plain JSON.
     return JSON.parse(/^data: (.*)$/m.exec(text)?.[1] ?? text);
   }

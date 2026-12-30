@@ -5,7 +5,8 @@ const sdk = (text: string, name: string) => ({ text, link: `/sdks/${name}` });
 const base = process.env.DOCS_BASE ?? "/agent-kit-docs/";
 export default defineConfig({
   title: "Agent Kit",
-  description: "Product SDKs and infrastructure for apps that people and AI agents work in together.",
+  description:
+    "Product SDKs and infrastructure for apps that people and AI agents work in together.",
   base,
   srcExclude: ["README.md"],
   cleanUrls: true,

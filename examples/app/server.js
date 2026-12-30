@@ -45,7 +45,8 @@ async function handle(request) {
     try {
       return goTo(await makeTable(productsFor(people, who.person.id)));
     } catch (error) {
-      if (error instanceof NotAllowed) return goTo(people.passes.page(error.resource, `${origin}/`));
+      if (error instanceof NotAllowed)
+        return goTo(people.passes.page(error.resource, `${origin}/`));
       throw error;
     }
   }
