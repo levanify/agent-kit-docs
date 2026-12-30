@@ -107,3 +107,41 @@
 .map path { fill: none; stroke: var(--vp-c-text-3); stroke-width: 1.5; }
 .wide .content-container { max-width: none !important; }
 .wide td:first-child { white-space: nowrap; }
+
+/* Architecture diagrams keep their labels readable on narrow screens. */
+.kit-figure {
+  margin: 28px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.kit-figure figcaption {
+  padding: 14px 18px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+.kit-figure figcaption span {
+  display: block;
+  color: var(--vp-c-brand-1);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.kit-figure > div { overflow-x: auto; background: #f6faf7; }
+.kit-figure > div:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: -2px; }
+.vp-doc .kit-figure img { width: 100%; min-width: 620px; border: none; border-radius: 0; }
+.vp-doc .kit-figure p {
+  margin: 0;
+  padding: 12px 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+.kit-quiz { margin: 10px 0; padding: 14px 18px; border-radius: 10px; background: var(--vp-c-bg-soft); }
+.kit-quiz summary { cursor: pointer; font-weight: 550; }
+.vp-doc .kit-quiz p { margin-bottom: 0; }
+@media print {
+  .kit-figure { break-inside: avoid; }
+  .vp-doc .kit-figure img { min-width: 0; }
+}

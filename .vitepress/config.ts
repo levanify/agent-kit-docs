@@ -37,6 +37,7 @@ export default defineConfig({
         text: "Integrate",
         items: [
           { text: "How it fits together", link: "/integrate/how-it-fits" },
+          { text: "Agent Kit architecture", link: "/integrate/architecture" },
           { text: "1. One sign-in for all", link: "/integrate/sign-in" },
           { text: "2. Work in products from your app", link: "/integrate/your-app" },
           { text: "3. Add a chat", link: "/integrate/chat" },

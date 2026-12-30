@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 355" role="img" aria-label="C4 system context. A person uses a chat host or a product UI. Kit delegates to products through Access.">
+<title>C4 system context. A person uses a chat host or a product UI. Kit delegates to products through Access.</title>
+<defs>
+ <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#427466" d="M0 0L8 4L0 8Z"/></marker>
+ <pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="#dbe5df"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f6faf7"/><rect width="100%" height="100%" fill="url(#dot)"/>
+<style>text{font:13px system-ui,sans-serif;fill:#243f38;text-anchor:middle}.title{font-size:15px;font-weight:650}.label{font-size:12px;font-weight:550;paint-order:stroke;stroke:#f6faf7;stroke-width:5;stroke-linejoin:round}.white{fill:white}.muted{fill:#46635b;font-size:12px}.tag{fill:#0a694d;font-weight:700;font-size:11px;letter-spacing:1.4px}</style>
+<rect x="20" y="26" width="155" height="60" rx="9" fill="#fff" stroke="#abc1b9"/>
+<text x="97.5" y="50" class="title">Contributor</text>
+<text x="97.5" y="70" class="muted">Person</text>
+<rect x="247" y="26" width="166" height="60" rx="9" fill="#e6eefc" stroke="#adc0df"/>
+<text x="330.0" y="50" class="title">Chat host</text>
+<text x="330.0" y="70" class="muted">External system</text>
+<rect x="485" y="26" width="155" height="60" rx="9" fill="#075d48" stroke="#075d48"/>
+<text x="562.5" y="50" class="title white">Agent Kit</text>
+<text x="562.5" y="70" class="white">MCP gateway</text>
+<rect x="20" y="255" width="155" height="60" rx="9" fill="#fff0d7" stroke="#d8b97c"/>
+<text x="97.5" y="279" class="title">Agent Access</text>
+<text x="97.5" y="299" class="muted">Identity and policy</text>
+<rect x="247" y="255" width="393" height="60" rx="9" fill="#e1f4ea" stroke="#8bc2ab"/>
+<text x="443.5" y="279" class="title">Product services</text>
+<text x="443.5" y="299" class="muted">Office · Sites · Tables · Whiteboard · Video · Brain · Memory</text>
+<path d="M175 56H246" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="211" y="48" class="label">asks</text>
+<path d="M413 56H484" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="449" y="48" class="label">MCP</text>
+<path d="M562 86V254" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="562" y="179" class="label">calls a tool</text>
+<path d="M97 86V130H330V254" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="208" y="124" class="label">edits in the web app</text>
+<path d="M485 72H457V201H338Q330 187 322 201H97V254" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="219" y="195" class="label">requests a product pass</text>
+<path d="M247 285H176" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="211" y="276" class="label">checks</text>
+</svg>

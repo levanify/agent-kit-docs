@@ -19,6 +19,8 @@ Each product is a server of its own with a web page for people, an address for a
 
 Doc Parser is not in the picture. It is a helper without people: your server sends it a file and gets text back.
 
+For a source-level tour of the gateway, SDKs and chat apps, follow a request through [Agent Kit architecture](./architecture).
+
 ## Four ideas to know
 
 **A person signs in once.** Open any product, and it asks Access who you are. If you are signed in there, you see nothing of it.

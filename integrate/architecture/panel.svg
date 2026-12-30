@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 769" role="img" aria-label="Sequence for a Kit-hosted Tables panel. The host bridges calls.">
+<title>Sequence for a Kit-hosted Tables panel. The host bridges calls.</title>
+<defs>
+ <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#427466" d="M0 0L8 4L0 8Z"/></marker>
+ <pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="#dbe5df"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f6faf7"/><rect width="100%" height="100%" fill="url(#dot)"/>
+<style>text{font:13px system-ui,sans-serif;fill:#243f38;text-anchor:middle}.title{font-size:15px;font-weight:650}.label{font-size:12px;font-weight:550;paint-order:stroke;stroke:#f6faf7;stroke-width:5;stroke-linejoin:round}.white{fill:white}.muted{fill:#46635b;font-size:12px}.tag{fill:#0a694d;font-weight:700;font-size:11px;letter-spacing:1.4px}</style>
+<rect x="8" y="17" width="140" height="38" rx="9" fill="#e6eefc" stroke="#adc0df"/>
+<text x="78.0" y="41" class="title">Panel</text>
+<path d="M78 55V750" stroke="#8da99e" stroke-dasharray="4 4"/>
+<rect x="176" y="17" width="140" height="38" rx="9" fill="#075d48" stroke="#075d48"/>
+<text x="246.0" y="41" class="title white">Host</text>
+<path d="M246 55V750" stroke="#8da99e" stroke-dasharray="4 4"/>
+<rect x="344" y="17" width="140" height="38" rx="9" fill="#fff0d7" stroke="#d8b97c"/>
+<text x="414.0" y="41" class="title">Kit</text>
+<path d="M414 55V750" stroke="#8da99e" stroke-dasharray="4 4"/>
+<rect x="512" y="17" width="140" height="38" rx="9" fill="#e1f4ea" stroke="#8bc2ab"/>
+<text x="582.0" y="41" class="title">Tables</text>
+<path d="M582 55V750" stroke="#8da99e" stroke-dasharray="4 4"/>
+<path d="M246 101H414" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="330.0" y="92" class="label">tables_read_base</text>
+<text x="17" y="105" class="tag">01</text>
+<path d="M414 149H582" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="498.0" y="140" class="label">read_base</text>
+<text x="17" y="153" class="tag">02</text>
+<path d="M582 197H414" fill="none" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="498.0" y="188" class="label">snapshot</text>
+<text x="17" y="201" class="tag">03</text>
+<path d="M414 245H246" fill="none" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="330.0" y="236" class="label">result + writable</text>
+<text x="17" y="249" class="tag">04</text>
+<path d="M246 293H414" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="330.0" y="284" class="label">resources/read</text>
+<text x="17" y="297" class="tag">05</text>
+<path d="M414 341H246" fill="none" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="330.0" y="332" class="label">HTML + UI metadata</text>
+<text x="17" y="345" class="tag">06</text>
+<path d="M78 389H246" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="162.0" y="380" class="label">ui/initialize</text>
+<text x="17" y="393" class="tag">07</text>
+<path d="M246 437H78" fill="none" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="162.0" y="428" class="label">host capabilities</text>
+<text x="17" y="441" class="tag">08</text>
+<path d="M78 485H246" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="162.0" y="476" class="label">initialized notice</text>
+<text x="17" y="489" class="tag">09</text>
+<path d="M246 533H78" fill="none" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="162.0" y="524" class="label">tool-result notice</text>
+<text x="17" y="537" class="tag">10</text>
+<path d="M78 581H246" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="162.0" y="572" class="label">tables_read_records</text>
+<text x="17" y="585" class="tag">11</text>
+<path d="M246 629H414" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="330.0" y="620" class="label">tools/call</text>
+<text x="17" y="633" class="tag">12</text>
+<path d="M414 677H582" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="498.0" y="668" class="label">read_records</text>
+<text x="17" y="681" class="tag">13</text>
+<path d="M582 725H78" fill="none" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="330.0" y="716" class="label">records via Kit and host</text>
+<text x="17" y="729" class="tag">14</text>
+</svg>
