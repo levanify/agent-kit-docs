@@ -1,0 +1,45 @@
+# What depends on other repositories and websites, so that it cannot stop a pull request.
+name: Nightly
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+jobs:
+  others:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Every other website that a page links to still answers
+        run: pnpm links
+      - name: No SDK has a newer release
+        if: always()
+        run: node scripts/versions.ts --check
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: The reference is what the releases offer
+        if: always()
+        run: node scripts/reference.ts --released --check
+      - name: Get the main branch of every repository
+        if: always()
+        run: |
+          names=$(node --input-type=module -e 'import { IDS, repositoryOf } from "./.vitepress/sdks.ts"; console.log(...IDS.map(repositoryOf))')
+          for name in $names agent-kit-new-template; do
+            git clone --quiet --depth 1 "https://github.com/levanify/$name.git" "../$name"
+          done
+      - name: Links to files and headings of other repositories
+        if: always()
+        run: node --test --test-name-pattern "another repository" tests/links.test.ts
