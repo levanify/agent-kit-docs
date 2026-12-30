@@ -29,7 +29,7 @@ const GONE: readonly Gone[] = [
   { word: /\bcorepack\b/i, why: "Node 26 does not have it: npm install --global pnpm@10.11.1" },
   { word: /\bNode(\.js)? (1\d|2[0-5])\b/, why: "Everything needs Node 26." },
   {
-    word: /levanify\/[\w-]+\/(releases\/tag|releases\/download|blob|tree)\/v\d|--branch v\d|-\d+\.\d+\.\d+\.tgz/,
+    word: /levanify\/[\w-]+\/(releases\/tag|releases\/download|blob|tree)\/v\d|--branch v\d|-\d+\.\d+\.\d+\.tgz|\[v\d+\.\d+\.\d+\]/,
     why: "Write %tables% for the version of Tables, so that `pnpm versions` changes it.",
   },
   {
