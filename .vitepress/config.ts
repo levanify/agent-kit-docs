@@ -5,7 +5,7 @@ const sdk = (text: string, name: string) => ({ text, link: `/sdks/${name}` });
 const base = process.env.DOCS_BASE ?? "/agent-kit-docs/";
 export default defineConfig({
   title: "Agent Kit",
-  description: "Nine open-source SDKs for apps that people and AI agents work in together.",
+  description: "Product SDKs and infrastructure for apps that people and AI agents work in together.",
   base,
   srcExclude: ["README.md"],
   cleanUrls: true,
@@ -44,6 +44,7 @@ export default defineConfig({
             target: "_blank",
             rel: "noopener",
           },
+          { text: "Managed architecture", link: "/integrate/managed" },
           { text: "Implementation plan", link: "/integrate/implementation" },
           { text: "1. One sign-in for all", link: "/integrate/sign-in" },
           { text: "2. Work in products from your app", link: "/integrate/your-app" },
@@ -55,7 +56,7 @@ export default defineConfig({
         ],
       },
       {
-        text: "The nine SDKs",
+        text: "SDKs",
         items: [
           { text: "At a glance", link: "/sdks/" },
           ...[
@@ -68,6 +69,10 @@ export default defineConfig({
             sdk("Whiteboard", "whiteboard"),
             sdk("Sites", "sites"),
             sdk("Doc Parser", "doc-parser"),
+            sdk("Kanban", "kanban"),
+            sdk("CRM", "crm"),
+            sdk("Video", "video"),
+            sdk("Mail review", "mail"),
           ],
         ],
       },
@@ -76,7 +81,7 @@ export default defineConfig({
         items: [
           { text: "Settings and ports", link: "/reference/settings" },
           { text: "API conventions", link: "/reference/api" },
-          { text: "Every agent tool", link: "/reference/tools" },
+          { text: "Managed agent tools", link: "/reference/tools" },
           { text: "Words we use", link: "/reference/words" },
         ],
       },

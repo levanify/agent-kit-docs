@@ -2,7 +2,7 @@
 
 Claude, GPT and Gemini in one conversation on your server, each in its own lab's program. Your app sees one conversation, one stream of events and one way to ask for approval.
 
-[Source](https://github.com/levanify/agent-harness-sdk) · [v0.1.0](https://github.com/levanify/agent-harness-sdk/releases/tag/v0.1.0) · Node 22.18 · server on port 4700, example chat on 4710
+[Source](https://github.com/levanify/agent-harness-sdk) · [v0.3.0](https://github.com/levanify/agent-harness-sdk/releases/tag/v0.3.0) · Node 22.18 · server on port 4700, example chat on 4710
 
 **Use it when** you want a chat or an agent in your app, and do not want to write the agent loop or bind yourself to one lab.
 

@@ -1,5 +1,9 @@
 # How it fits together
 
+::: tip Managed clients
+This example shows direct product connections. The current demo and Harness use the [managed architecture](./managed) with one Agent Kit MCP connection per app and organization.
+:::
+
 Each product is a server of its own with a web page for people, an address for agents, and its own data. Access tells all of them who somebody is.
 
 <svg class="map" viewBox="0 0 720 330" role="img" aria-label="Your app and Harness on top reach six products in the middle with passes from Access. All of them ask Access at the bottom who somebody is.">

@@ -18,13 +18,15 @@ That is all. The agent asks a few questions, starts the products you want, conne
 - What your company or team is called, and your name and email address.
 - Whether to run it on this computer or connect products on your server.
 
-You need Node 22.19 or later, pnpm 10 and Git, on macOS, Linux or WSL. Office and Doc Parser also need Docker.
+You need Node 24.15 or later, pnpm 10 and Git, on macOS, Linux or WSL. Office and Doc Parser also need Docker.
+
+For a remote managed installation, set `KIT_ORIGIN` to the public HTTPS origin of Agent Kit when registering the products. Apply the generated organization policy to Access and its matching gateway settings to Kit. See the [setup guide](https://github.com/levanify/agent-kit-demo-app/blob/v0.2.0/SETUP.md) for the files and order of operations.
 
 ## What stays with you
 
 - **Signing in.** The agent tells you which file has your owner key. You paste it once, in your browser.
 - **Keys for models.** You put them in a file yourself, and never in the chat.
-- **What agents may do.** Each person allows an app in each product themselves, and can take it back.
+- **What agents may do.** For managed connections, each person authorizes an app for one organization and can revoke it. Memory is a separate choice.
 
 ## Other prompts
 

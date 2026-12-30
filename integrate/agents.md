@@ -1,6 +1,22 @@
 # Connect Claude Code and others
 
-Any agent that speaks MCP can use any product. It works beside your app, with the same data.
+## One managed connection
+
+Configure the [Agent Kit gateway](./managed) with the products enabled for your organization. Give each client its own connection to `https://kit.example.com/mcp`, replacing the example domain with your gateway. Use an externally reachable HTTPS address for cloud clients. Keep product credentials on the server.
+
+| Client | Connection | First check |
+| --- | --- | --- |
+| Claude | Use a remote MCP connector where available, or generate a local plugin for a supported installation. | Choose the organization, review scopes and ask for recent shared work. |
+| Codex | Use the Kit MCP server or the generated local plugin. | Authorize Codex and reopen the same object by its stable identifier. |
+| ChatGPT | Use a remote MCP app in a workspace that allows it. | Verify tool visibility and text results before testing an embedded view. |
+| Demo and Harness | The launcher supplies the Kit endpoint to the walkthrough and the managed chat. | Check the organization and grant using the demo’s own account. |
+
+The gateway checkout can generate Claude and Codex bundles with `pnpm plugins https://kit.example.com/mcp`. See [installation](https://github.com/levanify/agent-kit/blob/v0.1.0-beta.5/docs/installation.md). Each client receives its own grant. No pass should be copied from one host to another. Connecting two clients to the same data does not transfer their chat history.
+
+List the [managed tools](/reference/tools). Revoke one app in Access, then check that only the other app can still open the object. Embedded panels depend on the host version and account policy. Keep text tools and editor links available.
+
+The following examples use direct, standalone product endpoints. A managed client already connected to Kit needs only the gateway.
+
 
 ## Claude Code
 

@@ -1,6 +1,6 @@
 # Tour of the demo
 
-The demo is an AI workspace that you run yourself: a chat, and the products it works in. Everything in it is one of the nine SDKs, and each can be taken out.
+The guided tour and chat both call [Agent Kit over MCP](/integrate/managed). Harness runs the model conversation. The tour uses a deterministic client so you can follow the same steps without a model.
 
 ## Can we ship tomorrow? {#launch}
 
@@ -27,7 +27,7 @@ Inspect **Brain → Open** to verify the source text. Then give the agent a deci
 
 Inspect the workbook. Web should show 100% and Android 97.6%, with one blocker. In **Review inputs**, verify the destination and sharing settings before choosing **Allow once**. You can deny the request and keep the draft. Your model may choose a different sequence of calls.
 
-The separate **Take the tour** example below runs its first eight steps without a model key.
+The separate **Take the tour** example below runs its product steps without a model key.
 
 ![The guided tour and sample annual report before analysis](/story.png)
 
@@ -41,19 +41,22 @@ The separate **Take the tour** example below runs its first eight steps without 
 
 ## From annual report to investment case
 
-Halden Capital looks at Nordvik Marine. Both are made up. The company's annual report goes through all nine SDKs. Every step uses what an earlier one made, and reads its own work back.
+Halden Capital looks at Nordvik Marine. Both are made up. The tour reads back what it creates. Steps that need a missing product or the Tables base can be skipped.
 
 | Step | What happens | What is checked |
 | --- | --- | --- |
-| **Access** | You signed in once. The app may work in six products as your agent | You are in the organization, and all six are allowed |
+| **Access** | You grant this app access to Agent Kit for one organization | The tour checks the organization and shows the products it can reach |
 | **Doc Parser** | The PDF becomes text, with its key figures as a table | Net debt to EBITDA works out at 1.6x, as the report says |
 | **Brain** | The report goes where the whole firm can ask about it | A question finds the lenders' limit, and its source |
 | **Tables** | The figures become records, beside the diligence tasks | A formula gives the same leverage for every year |
 | **Office** | A model with live formulas is built from the records in Tables | The leverage is the same again. EBITDA can fall by 47% before the loan is in breach |
 | **Whiteboard** | The tasks in Tables become the path to committee | One box for each task, and nothing overlaps |
-| **Sites** | The case becomes a page for the investment committee | It is live, it holds the dates, and it is private |
-| **Memory** | It remembers how you like your figures | A related question finds it |
-| **Harness** | A model answers from Brain and Tables by itself | The answer has the limit and the leverage |
+| **Sites** | The case becomes a private draft for the investment committee | Dates are present. Publishing requires a separate human decision |
+| **CRM** | An authorized workspace receives a company and deal | The deal opens with the current user’s access |
+| **Kanban** | A review task links to available evidence | The tour reads the task and follows the references as the viewer |
+| **Video** | A private review timeline is created | The same project opens again |
+| **Memory** | With personal consent, it remembers how you like your figures | A related question finds it |
+| **Harness** | A model uses the Kit tools for Brain and Tables with your grant | The answer has the limit and the leverage |
 
 Three programs work out the leverage. If one of them read a number wrong, its step turns red.
 
@@ -63,7 +66,7 @@ Three programs work out the leverage. If one of them read a number wrong, its st
 
 **Share something.** Open Tables as Mia, choose the base, press **Share** and add Ben. It appears for him at once. Take him off, and it is gone.
 
-**Take back what the app may do.** Choose the name of your organization at the bottom left, then **Your agents**, and remove a product. The next step that needs it says so.
+**Take back what the app may do.** Choose the name of your organization at the bottom left, then **Your agents**, and revoke the Kit connection. Further calls require authorization again.
 
 **Ask across products.** With a model key, try "Read the Nordvik Marine report in Brain, and put its three main risks on the committee board as sticky notes." Watch the board while it works.
 
@@ -71,8 +74,8 @@ Three programs work out the leverage. If one of them read a number wrong, its st
 
 | File | What it shows |
 | --- | --- |
-| [`server/story.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/story.ts) | One real call after another to every product |
-| [`server/reach.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/reach.ts) | How an app works in the other products for a person |
+| [`server/story.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/story.ts) | Walkthrough steps, checkpoints and read-back checks |
+| [`server/reach.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/reach.ts) | How the MCP client discovers and calls qualified tools |
 | [`server/app.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/app.ts) | Sign-in and Harness inside your own server |
 | [`server/services.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/services.ts) | The settings that each product is started with |
 | [`web/Chat.tsx`](https://github.com/levanify/agent-kit-demo-app/blob/main/web/Chat.tsx) | A whole chat, with approvals |

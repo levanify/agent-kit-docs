@@ -9,6 +9,11 @@ import { withBase } from 'vitepress'
 
 # Agent Kit architecture
 
+::: tip Release update
+The original review and plan capture the baseline before implementation. Follow the [managed architecture](/integrate/managed) for the current call path, [Mail review](/sdks/mail) for the new standalone beta and [release matrix](/project/releases) for version pins.
+:::
+
+
 <a :href="withBase('/plan/agent-kit-design-review.html')" target="_blank" rel="noopener"><strong>Read the architecture review and migration design ↗</strong></a> · [Implementation plan](./implementation)
 
 Suppose you add a row in Claude, then ask Codex to open the same table. What travels between the apps? The table’s ID is enough to find it again. Tables owns the rows and their history. Each app needs its own permission to read them.

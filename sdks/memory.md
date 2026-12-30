@@ -2,7 +2,7 @@
 
 One memory for each person, shared by every agent they use. Tell Claude Code something, and Codex knows it.
 
-[Source](https://github.com/levanify/agent-memory-sdk) · [v0.5.0](https://github.com/levanify/agent-memory-sdk/releases/tag/v0.5.0) · Node 22.12 · port 7490
+[Source](https://github.com/levanify/agent-memory-sdk) · [v0.8.0](https://github.com/levanify/agent-memory-sdk/releases/tag/v0.8.0) · Node 22.12 · port 7490
 
 **Use it when** an agent should know its user from one session, or one tool, to the next. For what a team knows, use [Brain](./brain).
 

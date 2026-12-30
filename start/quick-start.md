@@ -1,13 +1,13 @@
 # Run the demo
 
-The demo starts all nine SDKs on your computer, signs you in once, and takes an annual report through all of them. It takes about ten minutes, most of it waiting for downloads.
+The demo runs eight public products by default. You can run one, choose a set or add CRM if you have repository access. The [managed gateway](/integrate/managed) connects chat and the guided tour to the selected products. Mail runs separately.
 
 ## What you need
 
 | | Why | Check |
 | --- | --- | --- |
 | Git and tar | fetch the SDKs and unpack the Office calculation engine | `git --version`, `tar --version` |
-| [Node](https://nodejs.org) 22.19 or later | runs almost everything | `node --version` |
+| [Node](https://nodejs.org) 24.15 or later | runs almost everything | `node --version` |
 | [pnpm](https://pnpm.io) 10 | installs packages. `corepack enable` gives you one | `pnpm --version` |
 | [Docker](https://www.docker.com), running | Office's database, and Doc Parser | `docker info` |
 | About 8 GB of free memory | mostly for Doc Parser | |
@@ -17,13 +17,21 @@ You do **not** need an AI key. Without one, everything works except the chat and
 ## 1. Get it
 
 ```sh
-git clone --branch v0.1.1 https://github.com/levanify/agent-kit-demo-app.git
+git clone --branch v0.2.0 https://github.com/levanify/agent-kit-demo-app.git
 cd agent-kit-demo-app
 ```
 
-The nine SDKs are Git submodules in `sdks/`. The next command fetches the [revisions pinned by this release](/project/releases#which-code-does-the-demo-run). Omit `--branch v0.1.1` to follow the demo’s development branch.
+The SDKs are Git submodules in `sdks/`. The next command fetches the [revisions pinned by this release](/project/releases#which-code-does-the-demo-run). Omit `--branch v0.2.0` to follow the demo’s development branch.
 
 ## 2. Set it up
+
+To run only Tables and Kanban, set the selection in the terminal you will use for both setup and startup.
+
+```sh
+export DEMO_PRODUCTS=tables,kanban
+```
+
+Use `export DEMO_PRODUCTS=tables` for one product, `unset DEMO_PRODUCTS` for the public set or `export DEMO_PRODUCTS=all` for all nine including private CRM. Rerun setup when you add a product. Access, Kit, Harness and Doc Parser support the demo in each configuration.
 
 ```sh
 pnpm install
@@ -31,7 +39,7 @@ pnpm run setup
 pnpm run build
 ```
 
-Write `pnpm run setup`: plain `pnpm setup` is a command of pnpm itself. This installs and builds the nine SDKs, side by side. It takes a minute or two.
+Use `pnpm run setup` to fetch and build the selection. Plain `pnpm setup` configures pnpm itself.
 
 ## 3. Start it
 
@@ -56,9 +64,10 @@ Stop with Ctrl+C.
 
 1. Open [localhost:5200](http://localhost:5200).
 2. Choose **I run this server** and paste the owner key. You are Mia Holm of Halden Capital, a made-up investment firm.
-3. Choose **Take the tour**, and press **Run the analysis**.
+3. Authorize Agent Kit for this organization. Personal Memory requires an explicit choice.
+4. Choose **Take the tour**, and press **Run the analysis**.
 
-Each step turns green when its result has been read back and checked. Choose a step to see what it made, and press **Open the model**, **Open the board** and so on to work in it. [The tour](./tour) explains every step.
+Some steps require earlier outputs. The tour skips unavailable products. Each completed step turns green when its result has been read back and checked. Choose a step to see what it made, and press **Open the model**, **Open the board** and so on to work in it. [The tour](./tour) explains every step.
 
 ## 5. Add a model (optional)
 
@@ -76,7 +85,7 @@ OPENAI_API_KEY=…
 GEMINI_API_KEY=…
 ```
 
-The chat can now work in all products for you. It asks before each thing it does.
+Chat uses qualified tools from your current Kit connection. Review the arguments and any request for approval before continuing.
 
 ::: tip Gemini needs one more step
 Install the program it runs in: `cd sdks/agent-harness-sdk && pnpm install-antigravity`

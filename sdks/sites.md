@@ -2,7 +2,7 @@
 
 Small websites that any of your agents can build and change, with an address, a database and versions, on a server you own.
 
-[Source](https://github.com/levanify/agent-sites-sdk) · [v0.1.0](https://github.com/levanify/agent-sites-sdk/releases/tag/v0.1.0) · Node 22.19, Docker or Cloudflare · port 8787
+[Source](https://github.com/levanify/agent-sites-sdk) · [v0.4.0](https://github.com/levanify/agent-sites-sdk/releases/tag/v0.4.0) · Node 22.19, Docker or Cloudflare · port 8787
 
 **Use it when** you want a page or a shared list quickly: a trip plan, a sign-up form, a results table. If it needs server code, payments or email, build an app.
 

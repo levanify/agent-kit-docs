@@ -1,20 +1,39 @@
 # Releases and upgrades
 
-Choose a release to install one SDK. For a working example across all nine, start with the [demo v0.1.1](https://github.com/levanify/agent-kit-demo-app/releases/tag/v0.1.1) and follow the [quick start](/start/quick-start). The demo fixes each SDK to a particular commit so the same setup can be reproduced later.
+Install one SDK or use the [managed walkthrough](/integrate/managed). The [demo](https://github.com/levanify/agent-kit-demo-app/releases/tag/v0.2.0) pins a tested set. Mail is a separate evaluation. CRM requires repository access.
 
 ## SDK releases
 
+Use Agent Kit [v0.1.0-beta.5](https://github.com/levanify/agent-kit/releases/tag/v0.1.0-beta.5) for one MCP endpoint. The SDKs remain independently installable.
+
 | SDK | Release | What to try |
 | --- | --- | --- |
-| [Access](/sdks/access) | [v0.1.0](https://github.com/levanify/agent-access-sdk/releases/tag/v0.1.0) | Manage sign-in, groups and what each agent may do across products. |
-| [Harness](/sdks/harness) | [v0.1.0](https://github.com/levanify/agent-harness-sdk/releases/tag/v0.1.0) | Switch between Claude, GPT and Gemini in one conversation, with approvals for tool use. |
-| [Memory](/sdks/memory) | [v0.5.0](https://github.com/levanify/agent-memory-sdk/releases/tag/v0.5.0) | Give a person’s agents shared memory, with separate spaces for personal and organization work. |
-| [Brain](/sdks/brain) | [v0.1.0](https://github.com/levanify/agent-brain-sdk/releases/tag/v0.1.0) | Trace an answer across emails, meetings and attachments and cite the original records. |
-| [Doc Parser](/sdks/doc-parser) | [v0.1.0](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v0.1.0) | Turn PDFs, scans and Office files into text and tables with Docling. |
-| [Office](/sdks/office) | [v0.1.0-beta.8](https://github.com/levanify/agent-office-sdk/releases/tag/v0.1.0-beta.8) | Edit spreadsheets, documents and presentations together. PDF editing is in preview. |
-| [Tables](/sdks/tables) | [v0.4.0](https://github.com/levanify/agent-tables-sdk/releases/tag/v0.4.0) | Build shared bases, forms, dashboards and workflows. |
-| [Whiteboard](/sdks/whiteboard) | [v0.3.0](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v0.3.0) | Draw diagrams, map ideas and plan work together on a board. |
-| [Sites](/sdks/sites) | [v0.1.0](https://github.com/levanify/agent-sites-sdk/releases/tag/v0.1.0) | Build and update websites that keep their own data on your server. |
+| [Access](/sdks/access) | [v0.2.3](https://github.com/levanify/agent-access-sdk/releases/tag/v0.2.3) | Manage sign-in, groups and what each agent may do across products. |
+| [Harness](/sdks/harness) | [v0.3.0](https://github.com/levanify/agent-harness-sdk/releases/tag/v0.3.0) | Switch between Claude, GPT and Gemini in one conversation, with approvals for tool use. |
+| [Memory](/sdks/memory) | [v0.8.0](https://github.com/levanify/agent-memory-sdk/releases/tag/v0.8.0) | Give a person’s agents shared memory, with separate spaces for personal and organization work. |
+| [Brain](/sdks/brain) | [v0.4.0](https://github.com/levanify/agent-brain-sdk/releases/tag/v0.4.0) | Trace an answer across emails, meetings and attachments and cite the original records. |
+| [Doc Parser](/sdks/doc-parser) | [v0.2.0](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v0.2.0) | Turn PDFs, scans and Office files into text and tables with Docling. |
+| [Office](/sdks/office) | [v0.1.0-beta.11](https://github.com/levanify/agent-office-sdk/releases/tag/v0.1.0-beta.11) | Edit spreadsheets, documents and presentations together. PDF editing is in preview. |
+| [Tables](/sdks/tables) | [v0.8.0](https://github.com/levanify/agent-tables-sdk/releases/tag/v0.8.0) | Build shared bases, forms, dashboards and workflows. |
+| [Whiteboard](/sdks/whiteboard) | [v0.6.0](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v0.6.0) | Draw diagrams, map ideas and plan work together on a board. |
+| [Sites](/sdks/sites) | [v0.4.0](https://github.com/levanify/agent-sites-sdk/releases/tag/v0.4.0) | Build and update websites that keep their own data on your server. |
+| [Kanban](/sdks/kanban) | [v0.2.0](https://github.com/levanify/agent-kanban-sdk/releases/tag/v0.2.0) | Create a task and check links as a second viewer |
+| [CRM](/sdks/crm) | [v0.2.0](https://github.com/levanify/agent-crm-sdk/releases/tag/v0.2.0) | Reopen a deal with the current team permissions |
+| [Video](/sdks/video) | [v0.2.0](https://github.com/levanify/agent-video-sdk/releases/tag/v0.2.0) | Start a render and poll its original job |
+| [Mail](/sdks/mail) | [v0.1.0-beta.1](https://github.com/levanify/agent-mail-sdk/releases/tag/v0.1.0-beta.1) | Review a draft in the standalone private beta |
+
+## Verification scope
+
+| Check | What ran | What it establishes |
+| --- | --- | --- |
+| [Demo setup and policy](https://github.com/levanify/agent-kit-demo-app/blob/v0.2.0/test/managed.test.ts) | 15 demo unit tests, including all 511 nonempty product selections | Configured targets, Access grants, personal Memory isolation and removal of disabled endpoints |
+| Service startup | Each of the nine products on its own, then Tables, Brain and Kanban together | Expected discovery, consent and mixed task replay. The Office, Sites and Whiteboard tour steps skip when their Tables base is missing. |
+| [Demo integration](https://github.com/levanify/agent-kit-demo-app/blob/v0.2.0/test/integration/demo.test.ts) | 22 checks on the public set and 23 on the full set, including a new consent-change regression test | The walkthrough, sharing, revocation, private Memory replay, real Docling conversion and Harness calls with a scripted model |
+| [Gateway handoff](https://github.com/levanify/agent-kit/pull/6/checks) | The Chrome pilot, multi-product suite and public reference checks. The local two-user run also exercises CRM. | Editors, explicit Sites approval, viewer restrictions, access-checked links and tool fallback |
+| [Office beta](https://github.com/levanify/agent-office-sdk/pull/70/checks) | Linux checks across 12 test groups, an arm64 packaging rehearsal and 11 additional macOS files across verification runs | SDK tests, both calculation engines and recovery on supported test platforms. The beta has no production qualification. |
+| [Mail](/sdks/mail) | 31 synthetic API and browser tests | Provider behavior in fixtures. No real mailbox or outbound email was used. |
+
+The [managed walkthrough](/integrate/managed) explains where to add tests when a product changes. Configuration coverage does not establish end-to-end coverage for every combination. Validate live Gmail or Graph connections, desktop client builds, real model task selection, sustained load and recovery in the intended environment before a customer rollout.
 
 ## Before you upgrade
 
@@ -28,21 +47,17 @@ Choose a release to install one SDK. For a working example across all nine, star
 
 ## Which code does the demo run?
 
-All nine submodules and the [standalone installer](https://github.com/levanify/agent-kit-demo-app/blob/v0.1.1/kit/src/sdks.ts) in demo v0.1.1 use the exact commits behind the tags above. Office beta 8 names its package files `0.1.7`. Setup verifies the archive and the extracted WebAssembly engine against pinned SHA-256 hashes.
-
-With the GitHub CLI installed and signed in, run `pnpm check:releases` to compare both sets of pins with published GitHub releases, including prereleases. This is a read-only check.
-
-To see the revisions installed on your machine, run `git submodule status` in the demo checkout after setup. Use the [demo tool reference](/reference/tools) for that checkout. When connecting to another server, inspect its MCP tool list before using version-specific inputs.
+The demo pins exact commits in Git submodules and in `kit/src/sdks.ts`. Check these against published tags with `pnpm check:releases` from a checkout that has access to CRM. A user without that access can run the public products. Mail has a separate standalone beta and is outside the managed walkthrough.
 
 ## Install a specific version
 
 For example, to try [Brain’s research tools](/sdks/brain#research-across-records), clone its release tag and follow the instructions in that checkout.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/levanify/agent-brain-sdk.git
+git clone --branch v0.4.0 --depth 1 https://github.com/levanify/agent-brain-sdk.git
 cd agent-brain-sdk
 pnpm install --frozen-lockfile
 pnpm build
 ```
 
-Memory also publishes an [installable package](https://github.com/levanify/agent-memory-sdk/releases/download/v0.5.0/agent-memory-sdk.tgz). The [documentation release](https://github.com/levanify/agent-kit-docs/releases/tag/v0.1.1) preserves this guide alongside the [demo source](https://github.com/levanify/agent-kit-demo-app/tree/v0.1.1).
+Memory also publishes an [installable package](https://github.com/levanify/agent-memory-sdk/releases/download/v0.8.0/agent-memory-sdk.tgz). The [documentation release](https://github.com/levanify/agent-kit-docs/releases/tag/v0.2.0) preserves this guide alongside the [demo source](https://github.com/levanify/agent-kit-demo-app/tree/v0.2.0).

@@ -2,7 +2,7 @@
 
 Spreadsheets, documents and slide decks that people and agents edit together. It opens and saves Excel, Word and PowerPoint files.
 
-[Source](https://github.com/levanify/agent-office-sdk) · [v0.1.0-beta.8](https://github.com/levanify/agent-office-sdk/releases/tag/v0.1.0-beta.8) · **Bun 1.5.0** and Docker · port 4100 · beta
+[Source](https://github.com/levanify/agent-office-sdk) · [v0.1.0-beta.11](https://github.com/levanify/agent-office-sdk/releases/tag/v0.1.0-beta.11) · **Bun 1.5.0** and Docker · port 4100 · beta
 
 **Use it when** the result has to be a file: a model with formulas, a report, a deck. Keep the original of every file that matters, because not every feature has been compared with Microsoft Office.
 
@@ -11,7 +11,7 @@ Spreadsheets, documents and slide decks that people and agents edit together. It
 You need [Bun](https://bun.sh) 1.5.0, exactly, and Docker for its Postgres.
 
 ```sh
-git clone --branch v0.1.0-beta.8 https://github.com/levanify/agent-office-sdk.git
+git clone --branch v0.1.0-beta.11 https://github.com/levanify/agent-office-sdk.git
 cd agent-office-sdk
 bun install --frozen-lockfile
 bun --bun run --filter @office/app build

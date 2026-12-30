@@ -2,7 +2,7 @@
 
 A place for what your team knows. People feed it emails, meetings and documents, and any agent can ask it. It answers with sources, and notices when something changed.
 
-[Source](https://github.com/levanify/agent-brain-sdk) · [v0.1.0](https://github.com/levanify/agent-brain-sdk/releases/tag/v0.1.0) · Node 22.12 · port 4747
+[Source](https://github.com/levanify/agent-brain-sdk) · [v0.4.0](https://github.com/levanify/agent-brain-sdk/releases/tag/v0.4.0) · Node 22.12 · port 4747
 
 **Use it when** answers are spread over many documents and mailboxes. For what one person's agents learned about them, use [Memory](./memory).
 

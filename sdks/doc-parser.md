@@ -2,7 +2,7 @@
 
 Turns files into text that a model or a search can use: PDFs with their layout, tables, scans, photos of documents, Office files. [Docling](https://docling.ai) does the reading, on your own machine.
 
-[Source](https://github.com/levanify/agent-doc-parser-sdk) · [v0.1.0](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v0.1.0) · Docker, about 8 GB of memory · port 5001
+[Source](https://github.com/levanify/agent-doc-parser-sdk) · [v0.2.0](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v0.2.0) · Docker, about 8 GB of memory · port 5001
 
 **Use it when** people give you files and you need what is in them. It keeps nothing.
 

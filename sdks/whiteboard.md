@@ -2,7 +2,7 @@
 
 A board that people and agents draw on together: boxes, arrows, sticky notes, charts, mind maps, and diagrams from text.
 
-[Source](https://github.com/levanify/agent-whiteboard-sdk) · [v0.3.0](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v0.3.0) · Node 22.19 · port 4400
+[Source](https://github.com/levanify/agent-whiteboard-sdk) · [v0.6.0](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v0.6.0) · Node 22.19 · port 4400
 
 **Use it when** something is easier to see than to read: a process, a plan, a workshop.
 

@@ -51,7 +51,7 @@ const lines = Array.from({ length: 18 }, (_, at) => {
         <div class="intro">
           <div class="kicker">Agent Kit &nbsp; / &nbsp; Open source</div>
           <h1>Give your agents a workspace.</h1>
-          <p>Let agents check sources, edit spreadsheets and publish pages alongside your team. Choose from nine SDKs and run them on your servers.</p>
+          <p>Let agents check sources, edit spreadsheets and publish pages alongside your team. Choose the products you need and run them on your servers.</p>
           <p class="go">
             <a class="main" :href="withBase('/start/quick-start')">Run the demo &nbsp; →</a>
             <a :href="withBase('/start/choose')">Choose your SDKs</a>

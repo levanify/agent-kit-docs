@@ -1,13 +1,17 @@
 # Choose your SDKs
 
-Each SDK works alone. Take the ones you need and add others later.
+Choose a standalone SDK or use [Agent Kit](/integrate/managed) to connect selected products to one MCP endpoint.
 
 ## What do you want to do?
 
 | You want | Take |
 | --- | --- |
 | A chat in your app that can run Claude, GPT and Gemini | [Harness](/sdks/harness) |
-| One sign-in for several products, and control over agents | [Access](/sdks/access) |
+| One sign-in per agent app and organization | [Access](/sdks/access) and [Agent Kit](/integrate/managed) |
+| Project tasks and links to evidence | [Kanban](/sdks/kanban) |
+| Customer accounts and deals | [CRM](/sdks/crm) with repository access |
+| Review timelines and render jobs | [Video](/sdks/video) |
+| A standalone email client with human review | [Mail](/sdks/mail), outside the managed gateway |
 | Agents that remember a person from one tool to the next | [Memory](/sdks/memory) |
 | Answers from a team's emails, meetings and documents, with sources | [Brain](/sdks/brain) |
 | Lists of things with states, owners and dates. Forms. Automation | [Tables](/sdks/tables) |

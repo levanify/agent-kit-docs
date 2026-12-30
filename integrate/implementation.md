@@ -9,6 +9,11 @@ import { withBase } from 'vitepress'
 
 # Agent Kit implementation plan
 
+::: tip Release update
+The original review and plan capture the baseline before implementation. Follow the [managed architecture](/integrate/managed) for the current call path, [Mail review](/sdks/mail) for the new standalone beta and [release matrix](/project/releases) for version pins.
+:::
+
+
 <a :href="withBase('/plan/agent-kit-implementation-plan.html')" target="_blank" rel="noopener"><strong>Open the interactive plan</strong></a> · <a :href="withBase('/plan/agent-kit-design-review.html')" target="_blank" rel="noopener">Read the SDK review</a>
 
 <a :href="withBase('/plan/agent-kit-implementation-backlog.csv')" download>Download the CSV backlog</a> · <a :href="withBase('/plan/agent-kit-implementation-plan.md')" download>Download the plan in Markdown</a>
@@ -17,12 +22,12 @@ The plan covers **nine product SDKs, three supporting SDKs and 15 existing repos
 
 ## Where the architecture stands
 
-The [architecture guide](./architecture) traces the released gateway, demo and product implementations. The gateway at the reviewed revision supports seven products. [Kanban and CRM](./architecture#kanban-and-crm) bring the proposed total to nine. They already have MCP servers. They still require separate integration work.
+The [original architecture guide](./architecture) covers the seven-product baseline. The [current implementation](./managed#what-the-beta-implements) adds managed support for Kanban and CRM. The [Mail review](/sdks/mail) covers a separate HTTP-only beta.
 
 | Question | Decision |
 |---|---|
 | Do we need another repository? | No. Keep versioned contract fixtures and the compatibility runner in Agent Kit. Product-specific rules and data stay with the SDK that owns them. |
-| Can a customer install only CRM? | CRM runs standalone today. For the proposed managed installation, start Access, Kit and CRM. Add Harness for hosted chat. Other products remain optional. |
+| Can a customer install only CRM? | CRM runs standalone today. For a managed installation, start Access, Kit and CRM. Add Harness for hosted chat. Other products remain optional. |
 | How many times should a user sign in? | Once per client and selected organization for the approved products. An independent app needs its own grant. Preserve separate choices for personal Memory and publishing. |
 | Can a task expose a restricted deal? | Store an opaque reference. Recheck the current viewer’s rights at CRM when opening it. Never put hidden deal fields into the shared task. |
 | What happens if one product fails? | Keep unrelated tools usable. Show incomplete discovery and uncertain writes. Reconcile each step with product history before retrying. |
@@ -39,10 +44,10 @@ The [architecture guide](./architecture) traces the released gateway, demo and p
 | 05 · Products and UI | Exercise independent upgrades, versioned panels, tool-only fallback and the complete managed walkthrough. |
 | 06 · Qualification | Test real client versions, outages and restore procedures before a staged rollout. |
 
-Start with **B1–B3**. Then follow the dependencies in the <a :href="withBase('/plan/agent-kit-implementation-plan.html#work')" target="_blank" rel="noopener">work packages</a>. Continuous synchronization and a full interactive MCP Apps host inside the demo are conditional. Chat and scripted actions over MCP are in the core plan.
+For the original sequencing, start with **B1–B3** and follow the dependencies in the <a :href="withBase('/plan/agent-kit-implementation-plan.html#work')" target="_blank" rel="noopener">work packages</a>. Continuous synchronization and a full interactive MCP Apps host inside the demo are conditional. Chat and scripted actions over MCP are in the core plan.
 
 ## What remains to verify
 
-Nine products give **511 nonempty installation selections**. Generate each configuration, boot the nine singletons, then run mixed and full installations. Vary grants independently from installation. In an isolated copy of Kit with just the two proposed catalog entries added, all 511 selections parsed with the exact expected endpoints. This checks configuration only. Service startup, product permissions and workflow tests are separate gates.
+The [configuration tests](https://github.com/levanify/agent-kit-demo-app/blob/v0.2.0/test/managed.test.ts) generate **511 nonempty product selections** and check gateway endpoints, policy grants and personal Memory isolation. Runtime tests cover a smaller set. See the [release matrix](/project/releases#verification-scope) for the distinction.
 
 Before an existing CRM workspace joins, confirm its Access organization, member mappings and historical privacy review. Before claiming client support, record actual Claude, ChatGPT and Codex versions, account policies and behavior for tools, read-only views and interactive callbacks separately.
