@@ -116,10 +116,10 @@ Version ${version} has no list yet. [Its repository](https://github.com/levanify
     tools: isInKit(id)
       ? `Agents call these over MCP. Through Agent Kit each name begins with \`${id}_\`.`
       : "Agents call these over MCP.",
-    endpoints: "Your own code calls these.",
+    endpoints: "What the server answers: your own code, its own pages, and signing in.",
     functions: "What the packages export.",
     commands: "What you can run in a terminal.",
-    panels: "What a chat app can show beside the conversation. Each has the name of its tool.",
+    panels: "What a chat app can show beside the conversation, and what works in it.",
   };
   const sections = KINDS.filter((kind) => offers[kind].length).map((kind) => {
     const names = offers[kind];

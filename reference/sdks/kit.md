@@ -2,7 +2,7 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: cc7aeb5c53ca8873 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 9879e2609ea5ea3b -->
 
 # Agent Kit: everything it offers
 
@@ -22,7 +22,7 @@ Agents call these over MCP.
 
 ## HTTP endpoints
 
-Your own code calls these.
+What the server answers: your own code, its own pages, and signing in.
 
 - `GET /healthz`
 - `GET /.well-known/oauth-protected-resource/mcp`
@@ -65,6 +65,6 @@ What you can run in a terminal.
 
 ## Panels
 
-What a chat app can show beside the conversation. Each has the name of its tool.
+What a chat app can show beside the conversation, and what works in it.
 
 - `kit_home`

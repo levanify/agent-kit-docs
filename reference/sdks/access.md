@@ -2,7 +2,7 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 6c29bdafb56a1958 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 5faa5e4baee6e929 -->
 
 # Access: everything it offers
 
@@ -12,7 +12,7 @@ Each entry has a test that fails when it breaks. [catalogue.json](https://github
 
 ## HTTP endpoints
 
-Your own code calls these.
+What the server answers: your own code, its own pages, and signing in.
 
 - `GET /.well-known/oauth-authorization-server`
 - `GET /.well-known/openid-configuration`

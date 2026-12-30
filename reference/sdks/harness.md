@@ -2,7 +2,7 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 1f67d76592983bdb -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 4f39f9d83632b355 -->
 
 # Harness: everything it offers
 
@@ -12,7 +12,7 @@ Each entry has a test that fails when it breaks. [catalogue.json](https://github
 
 ## HTTP endpoints
 
-Your own code calls these.
+What the server answers: your own code, its own pages, and signing in.
 
 - `GET /health`
 - `GET /v1/me`

@@ -2,7 +2,7 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: f2df510b9f570d84 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 5eb84dfb82eb502c -->
 
 # CRM: everything it offers
 
@@ -35,7 +35,7 @@ Agents call these over MCP. Through Agent Kit each name begins with `crm_`.
 
 ## HTTP endpoints
 
-Your own code calls these.
+What the server answers: your own code, its own pages, and signing in.
 
 - `GET /`
 - `GET /assets/:file{[\w-]+\.(?:css|js)}`
@@ -129,6 +129,6 @@ What you can run in a terminal.
 
 ## Panels
 
-What a chat app can show beside the conversation. Each has the name of its tool.
+What a chat app can show beside the conversation, and what works in it.
 
 - `get`

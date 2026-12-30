@@ -2,7 +2,7 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: d4add11aef7d83af -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: c1d84e41f2de55a5 -->
 
 # Video: everything it offers
 
@@ -42,7 +42,7 @@ Agents call these over MCP. Through Agent Kit each name begins with `video_`.
 
 ## HTTP endpoints
 
-Your own code calls these.
+What the server answers: your own code, its own pages, and signing in.
 
 - `GET /healthz`
 - `GET /v1/openapi.json`
@@ -187,6 +187,6 @@ What you can run in a terminal.
 
 ## Panels
 
-What a chat app can show beside the conversation. Each has the name of its tool.
+What a chat app can show beside the conversation, and what works in it.
 
 - `open_video`
