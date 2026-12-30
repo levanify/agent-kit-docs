@@ -10,23 +10,21 @@ If there is an app in this folder, connect it too,
 so that people sign in once for everything.
 ```
 
-That is all. The agent asks a few questions, starts the products you want, connects your app and tells you where to open everything.
+The agent asks a few questions, starts the products you want, connects your app and tells you where to open everything.
 
 ## What it will ask
 
-- Which products you want. [Choose your SDKs](./choose) helps you decide.
+- Which products you want. [Choose your products](./choose) helps you decide.
 - What your company or team is called, and your name and email address.
-- Whether to run it on this computer or connect products on your server.
+- Whether to run it on this computer, or to connect products on your server.
 
-You need Node 24.15 or later, pnpm 10 and Git, on macOS, Linux or WSL. Office and Doc Parser also need Docker.
-
-For a remote managed installation, set `KIT_ORIGIN` to the public HTTPS origin of Agent Kit when registering the products. Apply the generated organization policy to Access and its matching gateway settings to Kit. See the [setup guide](https://github.com/levanify/agent-kit-demo-app/blob/v0.2.0/SETUP.md) for the files and order of operations.
+You need Node 26, pnpm and Git, on macOS, Linux or WSL. Office and Doc Parser also need Docker.
 
 ## What stays with you
 
 - **Signing in.** The agent tells you which file has your owner key. You paste it once, in your browser.
 - **Keys for models.** You put them in a file yourself, and never in the chat.
-- **What agents may do.** For managed connections, each person authorizes an app for one organization and can revoke it. Memory is a separate choice.
+- **What agents may do.** Each person decides that on a page of Access, and can take it back there.
 
 ## Other prompts
 
@@ -50,32 +48,20 @@ https://raw.githubusercontent.com/levanify/agent-kit-demo-app/main/SETUP.md
 ```txt
 In our app, add a button that makes a table in Agent Tables
 from the current order, for the person who is signed in.
-Read integrate/your-app.md and sdks/tables.md
-in https://github.com/levanify/agent-kit-docs first.
+Read integrate/your-app.md in
+https://github.com/levanify/agent-kit-docs first.
+```
+
+**Make a product of your own:**
+
+```txt
+Make a product for invoices that works in our Agent Kit. Start from
+https://github.com/levanify/agent-kit-new-template
+and read its AGENTS.md first.
 ```
 
 ## Without an agent
 
-The same program asks you the questions itself:
-
-```sh
-git clone https://github.com/levanify/agent-kit-demo-app.git
-cd agent-kit-demo-app
-pnpm install
-pnpm run kit ../agent-kit
-```
-
-Run it again to start everything, or to add products. `pnpm run kit --help` lists what else it can do.
-
-## What it makes
-
-| In the folder | |
-| --- | --- |
-| `agent-kit.json` | What you chose. It has no secrets, so a teammate who has it gets the same setup |
-| `.env` | Your keys for models |
-| `.agent-kit/` | Your data, secrets, logs and the products themselves. **Deleting it deletes your work** |
-| `settings/` | Only with a server: a file with settings for each product |
-
-Everything but the first is in `.gitignore`.
+The [guide for agents](https://github.com/levanify/agent-kit-demo-app/blob/main/SETUP.md) works for people too. It uses a program that gets the products, starts them and connects them.
 
 This is for your own computer. For other people, [put it on a server](/integrate/deploy).

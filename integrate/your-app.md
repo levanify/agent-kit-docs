@@ -1,35 +1,32 @@
-# 2. Work in products from your app
+# Work in products from your app
 
-Your app can create a base, write a spreadsheet or ask the brain for the person who is signed in. It needs three things: to be a project in Access, the person's yes, and a pass for each request.
+Your app can create a base, write a spreadsheet or ask Brain for the person who is signed in. It needs three things: to be known in Access, the person's yes, and a pass for each request.
 
-Do [step 1](./sign-in) first.
+Do [One sign-in for all](./sign-in) first.
 
 ## Install the client
 
-If your agent followed [the guide](/start/set-up), this is done.
-
-`@agent-access/client` is not on npm yet. Pack it once, and commit the file to your repository:
+If your agent followed [the guide](/start/set-up), this is done. `@agent-access/client` is not on npm yet. Take it from the release of Access, and commit the file to your repository:
 
 ```sh
-cd agent-access-sdk
-pnpm --filter @agent-access/client pack --pack-destination dist
-cd ../your-app
-mkdir -p vendor && cp ../agent-access-sdk/dist/agent-access-client-*.tgz vendor/
-pnpm add ./vendor/agent-access-client-*.tgz
+mkdir -p vendor
+curl -fL -o vendor/agent-access-client-%access%.tgz \
+  https://github.com/levanify/agent-access-sdk/releases/download/v%access%/agent-access-client-%access%.tgz
+pnpm add ./vendor/agent-access-client-%access%.tgz
 ```
 
 It has no dependencies and works in Node, Workers and browsers.
 
 ## Connect your app to Access
 
-If your agent or `pnpm run kit` [set it up](/start/set-up) with your app, this is done. Otherwise connect it like any product, in the folder of Access:
+In the folder of Access:
 
 ```sh
 pnpm agent-access connect --server http://localhost:8788 \
   --name "My app" --url http://localhost:3000 --agents none --out ../your-app/.env
 ```
 
-`--agents none` is for an app that agents do not reach. Otherwise give its MCP address.
+`--agents none` is for an app that agents do not reach. Should they reach it, then [make it a product](./your-product).
 
 ## Sign people in
 
@@ -64,13 +61,18 @@ The client speaks `Request` and `Response`, as Hono, Next.js and Workers do. For
 Nobody has allowed your app to work in Tables yet. See what is allowed, and link to the page where the person can say yes:
 
 ```ts
-const products = await people.passes?.reachable(who.person.id);
-// [{ name: "Tables", resource: "http://localhost:4500/mcp", allowed: null }, …]
-
-const link = people.passes?.page("http://localhost:4500/mcp", "http://localhost:3000/");
+export async function linkToAllow(person: string): Promise<string | undefined> {
+  const products = await people.passes?.reachable(person);
+  // [{ name: "Tables", resource: "http://localhost:4500/mcp", allowed: null }, …]
+  const tables = products?.find(({ name }) => name === "Tables");
+  if (!tables || tables.allowed) return undefined;
+  return people.passes?.page(tables.resource, "http://localhost:3000/");
+}
 ```
 
 Show the link as "Allow Tables". Access asks the person which organization it is for and what your app may do, then sends them back. They can take it back at any time under **Your agents**.
+
+**For several products, ask once.** Allow Agent Kit instead of each product: the same page then offers all of them. The tools have the names that they have in Kit, such as `tables_edit_base`.
 
 ## Make the call
 
@@ -78,49 +80,58 @@ This helper asks for a pass, sends the request, and says clearly what went wrong
 
 <<< ../examples/app/products.js
 
-The pass lasts ten minutes. Ask for one before each request and do not store it. The client reuses one that is still good.
+Ask for a pass before each request and do not store it. The client gives the same one again while it is good.
 
 ## Three real calls
-
-Here `products` is `productsFor(people, who.person.id)` from above.
 
 **Make a base in Tables.** Everything in one batch happens, or nothing does.
 
 ```ts
-const { base, revision, address } = await products.http("tables", "/bases", { title: "Hiring" });
-await products.http("tables", `/bases/${base}/edits`, {
-  revision,
-  says: "Set up applicants",
-  edits: [
-    { edit: "addTable", name: "Applicants", fields: [
-      { name: "Name", kind: "text" },
-      { name: "Stage", kind: "choice", options: ["New", "Interview", "Offer"] },
-    ] },
-    { edit: "addRecords", table: "Applicants", records: [{ values: { Name: "Ada", Stage: "New" } }] },
-  ],
-});
+import { productsFor } from "./products.js";
+
+export async function hiring(person: string): Promise<string> {
+  const products = productsFor(people, person);
+  const { base, revision, address } = await products.http("tables", "/bases", { title: "Hiring" });
+  await products.http("tables", `/bases/${base}/edits`, {
+    revision,
+    says: "Set up applicants",
+    edits: [
+      { edit: "addTable", name: "Applicants", fields: [
+        { name: "Name", kind: "text" },
+        { name: "Stage", kind: "choice", options: ["New", "Interview", "Offer"] },
+      ] },
+      { edit: "addRecords", table: "Applicants", records: [{ values: { Name: "Ada", Stage: "New" } }] },
+    ],
+  });
+  return address;
+}
 ```
 
 **Ask Brain.**
 
 ```ts
-const { brains } = await products.http("brain", "/brains");
-const { passages } = await products.http("brain", `/brains/${brains[0].id}/search`, {
-  query: "How long is the quote valid?",
-});
+export async function ask(person: string, query: string): Promise<unknown> {
+  const products = productsFor(people, person);
+  const { brains } = await products.http("brain", "/brains");
+  const { passages } = await products.http("brain", `/brains/${brains[0].id}/search`, { query });
+  return passages;
+}
 ```
 
-**Publish a site.** Sites has no `/v1`, so this goes over MCP.
+**Publish a site.** Sites has no HTTP API, so this calls a tool.
 
 ```ts
-const site = await products.tool("sites", "create_site", {
-  name: "Launch",
-  files: [{ path: "index.html", content: "<!doctype html><title>Launch</title><h1>Soon</h1>" }],
-});
-const live = await products.tool("sites", "publish_site", { site: site.slug });
+export async function launch(person: string): Promise<void> {
+  const products = productsFor(people, person);
+  const site = await products.tool("sites", "create_site", {
+    name: "Launch",
+    files: [{ path: "index.html", content: "<!doctype html><title>Launch</title><h1>Soon</h1>" }],
+  });
+  await products.tool("sites", "publish_site", { site: site.slug });
+}
 ```
 
-For a whole small app, read [`examples/app/server.js`](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js). For a longer example of each product, read [`server/story.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/story.ts).
+[Everything that each product offers](/reference/sdks/) has the names of all tools and addresses. For a whole small app, read [`examples/app/server.js`](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js).
 
 ## Good to know
 
@@ -128,6 +139,6 @@ For a whole small app, read [`examples/app/server.js`](https://github.com/levani
 - **An agent cannot do everything a person can.** It cannot share or delete for good, and it cannot make a brain. Let the person do that in the product.
 - **What an app makes belongs to the person it acts for.** They find it in the product at once.
 - **Send `revision` with a change.** If somebody changed the same thing since you read it, the change is refused. Read again and decide again.
-- **Try again safely.** Send your own `changeId` with a change. If the answer got lost, send the same request with the same `changeId`, and it is done only once.
+- **Try again safely.** [How to repeat a request](/reference/api#trying-again-after-a-lost-answer) without doing it twice.
 
 Next: [add a chat](./chat).

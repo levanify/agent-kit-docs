@@ -39,7 +39,7 @@ const sdks = [
   [
     "brain",
     "Brain",
-    "Research across team records with citations",
+    "What a team knows, answered with sources",
     "M12 5.5a3 3 0 0 0-5.4 1.2A3.2 3.2 0 0 0 5 12a3.4 3.4 0 0 0 2 5.6A2.8 2.8 0 0 0 12 18zm0 0a3 3 0 0 1 5.4 1.2A3.2 3.2 0 0 1 19 12a3.4 3.4 0 0 1-2 5.6 2.8 2.8 0 0 1-5 .4",
   ],
   ["memory", "Memory", "What agents remember about each person", "M6 4h12v16l-6-4-6 4zM9.5 9h5"],
@@ -73,6 +73,19 @@ const sdks = [
     "PDFs, scans and Office files, turned into text",
     "M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 15.5h5",
   ],
+  ["kanban", "Kanban", "Projects and tasks on a board", "M3 4h18v16H3zM8 4v10M15 4v7"],
+  [
+    "crm",
+    "CRM",
+    "People, companies, deals and follow-ups",
+    "M4 20v-2a8 6 0 0 1 16 0v2M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0",
+  ],
+  [
+    "video",
+    "Video",
+    "Short films, cut and commented on together",
+    "M3 5h12v14H3zM15 9l6-3v12l-6-3",
+  ],
 ];
 const lines = Array.from({ length: 18 }, (_, at) => {
   const y = (x: number) =>
@@ -101,7 +114,7 @@ const lines = Array.from({ length: 18 }, (_, at) => {
           <p>Let agents check sources, edit spreadsheets and publish pages alongside your team. Choose the products you need and run them on your servers.</p>
           <p class="go">
             <a class="main" :href="withBase('/start/quick-start')">Run the demo &nbsp; →</a>
-            <a :href="withBase('/start/choose')">Choose your SDKs</a>
+            <a :href="withBase('/start/choose')">Choose your products</a>
           </p>
         </div>
         <div class="cinema" id="film">
@@ -140,7 +153,7 @@ const lines = Array.from({ length: 18 }, (_, at) => {
     <section class="inner">
       <div class="kicker">SDK library</div>
       <h2>Pick the parts you need</h2>
-      <p><a :href="withBase('/project/releases')">Releases and upgrade notes →</a></p>
+      <p><a :href="withBase('/sdks/')">All SDKs</a> &nbsp; <a :href="withBase('/integrate/your-product')">Make one of your own</a></p>
       <ul class="sdks">
         <li v-for="[id, name, does, sign] in sdks" :key="id">
           <a :href="withBase(`/sdks/${id}`)">
@@ -165,13 +178,13 @@ const lines = Array.from({ length: 18 }, (_, at) => {
     <section class="inner three">
       <div>
         <h3>Bring your own models</h3>
-        <p>Claude, GPT and Gemini each run in their own lab's harness. Change between them in the middle of a chat.</p>
+        <p>Claude, GPT and Gemini each run in their own lab's program. Change between them in the middle of a chat.</p>
         <a :href="withBase('/integrate/chat')">Add a chat</a>
       </div>
       <div>
-        <h3>Decide what agents may do</h3>
-        <p>Each person allows an app in each product, and can take it back. Agents never see more than the person they work for.</p>
-        <a :href="withBase('/integrate/sign-in')">One sign-in for all</a>
+        <h3>Connect your agents once</h3>
+        <p>Claude, ChatGPT and Codex reach every product through one address. They never see more than the person they work for, and you can take it back.</p>
+        <a :href="withBase('/integrate/kit')">One address for agents</a>
       </div>
       <div>
         <h3>Keep the data with you</h3>

@@ -1,15 +1,30 @@
 # CRM
 
-[Release v0.2.0](https://github.com/levanify/agent-crm-sdk/releases/tag/v0.2.0) · [Managed architecture](/integrate/managed)
+People, companies, deals, conversations and follow-ups for investment and sales teams.
 
-CRM holds companies, deals and follow-ups. Its repository requires access. The public walkthrough can run without it.
+[Source](https://github.com/levanify/agent-crm-sdk) · [v%crm%](https://github.com/levanify/agent-crm-sdk/releases/tag/v%crm%) · Node 26 · port 4620 · [everything it offers](/reference/sdks/crm)
 
-## Choose the correct endpoint
+**Use it when** a team keeps contact with people and must not forget what it promised.
 
-Standalone clients use the CRM server's native interface. A managed Kit installation uses `/kit/mcp`, which presents unqualified names. Kit exposes `crm_get` and other actions to an authorized client.
+[Start it](https://github.com/levanify/agent-crm-sdk#try-it) · [Tools and HTTP API](https://github.com/levanify/agent-crm-sdk/blob/main/docs/integrations.md) · [Work with your organization](https://github.com/levanify/agent-crm-sdk#work-with-your-organization) · [Upgrade from 0.2](https://github.com/levanify/agent-crm-sdk#upgrading)
 
-Bind the workspace to the exact Access issuer, project and organization. Link each signed-in person to the correct CRM member, then check the member's role, team and record visibility on every request. Keep explicit linking under administrator control. Only the isolated demo provisions its synthetic owner on a fresh database.
+## Who sees what
 
-## Check the boundary
+CRM takes organizations and people from [Access](./access). Nobody has to be added or linked in CRM. Everybody in the organization sees all people and companies. For the rest:
 
-Create a private deal and add an opaque link to a task. A colleague with access only to the task can open the task and must be refused when resolving the deal. Test the same link after membership is removed. Do not copy deal details into a less restricted task.
+- **A deal** is for everybody until it has a team. Then only its team sees it.
+- **A conversation or task** that belongs to a deal needs access to that deal.
+- **A private note or task** is only for whoever made it.
+
+An agent never sees more than its person.
+
+## Good to know
+
+- A conversation and its follow-up are saved together, so none gets lost.
+- An agent reads a record and sends its `version` with a change. `history` shows every earlier version.
+
+## Limits
+
+- Made for small teams, on one server.
+- The steps of a pipeline cannot be changed. Records are archived, never deleted.
+- No connection to calendars or mailboxes.

@@ -1,82 +1,47 @@
-# 3. Add a chat
+# Add a chat
 
-Harness runs Claude, GPT and Gemini, each in its own lab's program, and gives your app one conversation with one stream of events. When a person has allowed your app to use Tables, the models can use it too. You write no code for that.
+[Harness](/sdks/harness) runs Claude, GPT and Gemini, each in its own lab's program, and gives your app one conversation with one stream of events. Connected to [Agent Kit](./kit), the models can use every product that the person allowed. You write no code for that.
 
-You can run Harness as a server of its own, or inside your Node server as the demo does.
+## The server
 
-## Inside your own server
+Run Harness as a server of its own, or inside your Node server.
 
-```ts
-import { readPeople } from "@agent-access/client";
-import { createHarnessServer, projectOf } from "@levanify/harness-server";
+- **Its own server:** set the three `AGENT_ACCESS_…` settings, and `KIT_MCP=https://kit.example.com/mcp`. The [README of Harness](https://github.com/levanify/agent-harness-sdk#start) has the steps.
+- **Inside yours:** `createHarnessServer` of `@levanify/harness-server` takes the same as options. The demo does this in [`server/app.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/app.ts).
 
-const origin = "http://localhost:3000";
-const people = readPeople(process.env, projectOf(origin));
+In Access, the address for agents of this project ends in **`/v1`**, not `/mcp`. Choosing Harness from the list of `connect` does that.
 
-const harness = await createHarnessServer({
-  people,
-  origin,
-  masterKey: process.env.HARNESS_MASTER_KEY!, // openssl rand -hex 32. It encrypts keys that people store.
-  dataDir: "./data/harness",
-  sharedKeys: [{ type: "anthropic", apiKey: process.env.ANTHROPIC_API_KEY! }],
-  trustedHosts: ["localhost:4500", "localhost:4100"], // Products on this computer or a private network.
-});
-
-// Every request that is not for your own pages goes on to it: /v1 and /access.
-const response = await harness.app.fetch(request);
-```
-
-In Access, the MCP address of this project ends in **`/v1`**, not `/mcp`.
-
-::: warning Name your products in `trustedHosts`
-Harness does not call addresses on your own computer or a private network unless you name them, as `host:port`. That is a protection. Without it, the models do not see your products.
+::: warning Name Kit in `HARNESS_TRUSTED_HOSTS`
+Harness does not call addresses on your own computer or a private network unless you name them, as `localhost:4600`. That is a protection. Without it, the models do not see your products.
 :::
 
 ## The page
 
-```tsx
-import { createHarnessClient } from "@levanify/harness-client";
-import { useConversation } from "@levanify/harness-client/react";
+`createHarnessClient` starts conversations and sends messages, and `useConversation` keeps a React page up to date. [Put it in your app](https://github.com/levanify/agent-harness-sdk#put-it-in-your-app) shows both. [`web/Chat.tsx`](https://github.com/levanify/agent-kit-demo-app/blob/main/web/Chat.tsx) of the demo is a whole chat.
 
-const client = createHarnessClient({ baseUrl: location.origin });
+Three things a page has to show:
 
-function Chat({ id }: { id: string }) {
-  const { view, running, send, answer, interrupt } = useConversation(client, id);
-  return view.turns.map((turn) => /* turn.items, turn.requests, turn.result */ null);
-}
+- **What was said**, and which tools were used.
+- **What waits for the person:** an approval, or a question. They allow it once, always, or not at all.
+- **How a turn ended:** done, failed with a message, or stopped.
 
-const { models } = await client.models();
-const { id } = await client.createConversation({ instructions: "You help a small bike company." });
-await client.send(id, { model: models[0].id, text: "Which tasks are late?" });
-```
-
-- `turn.items` has what was said and which tools were used.
-- `turn.requests` waits for a person: an approval, or a question. Reply with `answer(request.id, { type: "approval", decision: "allow" })`. The other decisions are `allow_always` and `deny`.
-- `turn.result` is there when the turn has ended: `completed`, `failed` with a message, or `interrupted`.
-
-The stream goes on where it was after a reload or a lost connection. [`web/Chat.tsx`](https://github.com/levanify/agent-kit-demo-app/blob/main/web/Chat.tsx) is a whole chat in about 250 lines.
+The stream goes on where it was after a reload or a lost connection.
 
 ## Tell the model what the person sees
 
-```ts
-await client.send(id, { model, text, context: "The user is looking at the base Fjord launch." });
-```
+Send `context` with a message, such as "The user is looking at the base Fjord launch." It is for the model only, and never looks like something that the person said.
 
-`context` is for the model only. It never looks like something that the person said.
-
-## Give it a memory and a brain
-
-Both are products like the others. Once allowed, the model gets their tools: `recall` and `remember` from Memory, `search` and `feed` from Brain. Tell it in the instructions when to use which, as the demo does:
+If you use Brain and Memory, say in the instructions when to use which:
 
 ```txt
-- brain: what the company knows. Look here before you answer questions about the company, and name the source.
-- memory: what you know about this user.
+- Brain: what the company knows. Look here before you answer questions about the company, and name the source.
+- Memory: what you know about this user.
 ```
 
 ## Before others use it
 
 - Use API keys. The labs do not allow personal logins behind a product for others.
-- `HARNESS_PRICES`, or `prices` in code, takes credits from an organization for your shared keys.
-- Read [what is tested and what is not](/sdks/harness#limits).
+- `HARNESS_PRICES` takes credits from an organization for your shared keys.
+- Read [what is tested and what is not](https://github.com/levanify/agent-harness-sdk#what-is-tested-and-what-is-not).
 
 Next: [show products in your app](./embed).
