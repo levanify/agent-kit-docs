@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 478" role="img" aria-label="A separate authorization decision when opening a CRM deal from a Kanban task">
+<title>A separate authorization decision when opening a CRM deal from a Kanban task</title>
+<defs>
+ <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#427466" d="M0 0L8 4L0 8Z"/></marker>
+ <pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="#dbe5df"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f6faf7"/><rect width="100%" height="100%" fill="url(#dot)"/>
+<style>text{font:13px system-ui,sans-serif;fill:#243f38;text-anchor:middle}.title{font-size:15px;font-weight:650}.label{font-size:12px;font-weight:550;paint-order:stroke;stroke:#f6faf7;stroke-width:5;stroke-linejoin:round}.white{fill:white}.muted{fill:#46635b;font-size:12px}.tag{fill:#0a694d;font-weight:700;font-size:11px;letter-spacing:1.4px}</style>
+<rect x="10" y="18" width="110" height="37" rx="9" fill="#fff" stroke="#7cab99"/>
+<text x="65" y="42" class="title">Host</text>
+<path d="M65 56V451" stroke="#8cae9f" stroke-dasharray="4 5"/>
+<rect x="141" y="18" width="110" height="37" rx="9" fill="#075d48" stroke="#7cab99"/>
+<text x="196" y="42" class="title white">Kit</text>
+<path d="M196 56V451" stroke="#8cae9f" stroke-dasharray="4 5"/>
+<rect x="272" y="18" width="110" height="37" rx="9" fill="#fff" stroke="#7cab99"/>
+<text x="327" y="42" class="title">Access</text>
+<path d="M327 56V451" stroke="#8cae9f" stroke-dasharray="4 5"/>
+<rect x="403" y="18" width="110" height="37" rx="9" fill="#fff" stroke="#7cab99"/>
+<text x="458" y="42" class="title">Kanban</text>
+<path d="M458 56V451" stroke="#8cae9f" stroke-dasharray="4 5"/>
+<rect x="534" y="18" width="110" height="37" rx="9" fill="#fff" stroke="#7cab99"/>
+<text x="589" y="42" class="title">CRM</text>
+<path d="M589 56V451" stroke="#8cae9f" stroke-dasharray="4 5"/>
+<text x="130.5" y="83" class="label">Open task</text>
+<path d="M65 91H196" stroke="#427466" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="261.5" y="122" class="label">Kanban pass</text>
+<path d="M196 130H327" stroke="#427466" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="327.0" y="161" class="label">Read task under board permissions</text>
+<path d="M196 169H458" stroke="#427466" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="327.0" y="200" class="label">Task and opaque reference</text>
+<path d="M458 208H196" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<text x="130.5" y="239" class="label">Show task</text>
+<path d="M196 247H65" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<text x="130.5" y="278" class="label">Follow link</text>
+<path d="M65 286H196" stroke="#427466" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="261.5" y="317" class="label">CRM pass</text>
+<path d="M196 325H327" stroke="#427466" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="392.5" y="356" class="label">Resolve the deal for this viewer</text>
+<path d="M196 364H589" stroke="#427466" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="392.5" y="395" class="label">Check member, role, team and privacy</text>
+<path d="M589 403H196" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<text x="130.5" y="434" class="label">Show result</text>
+<path d="M196 442H65" stroke="#427466" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<rect x="253" y="420" width="390" height="40" rx="8" fill="#fff0d7" stroke="#d8b97c"/><text x="448" y="445" class="muted">If denied, return “Unavailable” with no record details.</text>
+</svg>

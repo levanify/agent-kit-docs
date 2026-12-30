@@ -13,13 +13,13 @@
 <path d="M454 37H473V105" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
 <text x="473" y="82" class="label">Yes or uncertain</text>
 <rect x="14" y="106" width="184" height="60" rx="9" fill="#e1f4ea" stroke="#8bc2ab"/>
-<text x="106.0" y="130" class="title">Try again</text>
+<text x="106.0" y="130" class="title">Correct and retry</text>
 <text x="106.0" y="150" class="muted">Nothing reached the tool</text>
 <rect x="308" y="106" width="330" height="60" rx="9" fill="#fff0d7" stroke="#d8b97c"/>
-<text x="473.0" y="130" class="title">Does this operation deduplicate?</text>
-<text x="473.0" y="150" class="muted">Check the product and the original payload</text>
+<text x="473.0" y="130" class="title">Is replay safe for this action?</text>
+<text x="473.0" y="150" class="muted">An ID alone is insufficient</text>
 <path d="M405 166V206H175V251" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
-<text x="270" y="199" class="label">Yes, key preserved</text>
+<text x="270" y="199" class="label">Verified, same key and inputs</text>
 <path d="M540 166V251" fill="none" stroke="#427466" stroke-width="1.6"  marker-end="url(#arrow)"/>
 <text x="540" y="210" class="label">No or unsure</text>
 <rect x="14" y="252" width="298" height="60" rx="9" fill="#e1f4ea" stroke="#8bc2ab"/>

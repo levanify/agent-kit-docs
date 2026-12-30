@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Kit · Architecture review and migration design</title>
+<style>
+:root{--ink:#122d31;--muted:#47636a;--edge:#d6e3e1;--paper:#fff;--quiet:#f2f7f6;--mint:#006952;--blue:#2d6195;--warm:#945221;--bg:#fafcfb}
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.68 system-ui,sans-serif;-webkit-font-smoothing:antialiased}header{background:#0e3235;color:#fff;position:relative;overflow:hidden}header:after{content:"";position:absolute;pointer-events:none;top:0;right:0;width:48%;height:100%;background:radial-gradient(circle,#83e9c36e 1px,transparent 1.5px) 0 0/22px 22px;mask-image:linear-gradient(90deg,transparent,#000)}header .inner{max-width:1210px;margin:auto;padding:48px 36px;position:relative;z-index:1}h1{font-size:clamp(40px,5.7vw,74px);line-height:1.07;max-width:18ch;letter-spacing:-.056em;font-weight:580;margin:16px 0 21px}header p{color:#cae4df;font-size:18px;margin:0;max-width:64ch}header em{font-style:normal;color:#97f3cc}header .label,.num,nav b{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}header .label{color:#98edcb}
+.wrap{max-width:1210px;margin:auto;display:grid;grid-template-columns:224px minmax(0,1fr);gap:60px;padding:0 36px}nav{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;padding:46px 0 30px}nav b{color:var(--muted);display:block;margin:0 0 16px 10px}nav a{font-size:14px;text-decoration:none;display:block;color:var(--muted);padding:8px 10px;border-left:2px solid transparent}nav span{font:12px ui-monospace,monospace;margin-right:8px}nav a.current{border-color:var(--mint);color:var(--mint);background:#e1f4eb;font-weight:650}nav button{margin-top:30px;color:var(--ink);font:inherit;font-size:14px;background:var(--paper);border:1px solid #b4c9c6;border-radius:8px;padding:9px 14px;cursor:pointer}nav button:hover{border-color:var(--mint)}
+main{min-width:0;overflow-wrap:anywhere;max-width:844px}section{padding:45px 0 49px;border-bottom:1px solid var(--edge)}section:last-child{border:0}.num{color:var(--mint)}h2,h3{line-height:1.23;letter-spacing:-.035em;text-wrap:balance}h2{font-size:clamp(30px,3vw,40px);margin:7px 0 22px}h3{font-size:23px;margin:38px 0 12px}p{margin:14px 0}li{margin:10px 0}ol,ul{padding-left:24px}li::marker{font-weight:600;color:var(--mint)}strong{font-weight:650}a{color:var(--mint);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--blue)}code,pre{font: .91em/1.5 ui-monospace,monospace}code{background:#e7f0ef;border-radius:5px;padding:2px 4px}pre{background:#133539;color:#dbf4ea;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:12px}pre code{background:none;padding:0;font-size:inherit}
+.scroll{overflow:auto;border:1px solid var(--edge);border-radius:12px;margin:22px 0}table{border-collapse:collapse;width:100%;min-width:576px;background:var(--paper);font-size:15px;line-height:1.53}th,td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--edge)}th{background:#e6f1ec;color:#204839;font-size:13px}td:first-child{font-weight:600;min-width:125px;width:23%}tr:last-child td{border:0}td strong{color:var(--mint)}tr:hover td{background:#f4f9f6}#decision td:nth-child(2){width:23%}
+figure{margin:30px 0;padding:24px;background:var(--paper);border:1px solid var(--edge);border-radius:15px;box-shadow:0 5px 18px #0a493c06}figcaption{font-weight:650;font-size:18px;letter-spacing:-.02em;margin-bottom:18px}.lane{display:flex;gap:10px}.box{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:center;padding:15px 12px;border-radius:10px;background:#eef3f2;line-height:1.35}.box strong{font-size:16px}.box span{font-size:14px;margin-top:4px}.dark{background:#123f42;color:white}.sky{background:#e8f1fe;color:#1d4777}.warm{background:#fff1dc;color:#78421b}.green{background:#dcf5e8;color:#0b533e}.edge{text-align:center;font-size:13px;color:var(--muted);margin:10px 0;font-weight:550}footer{font-size:14px;color:var(--muted);margin-top:18px;line-height:1.5}.bar{display:grid;grid-template-columns:110px 1fr 62px;align-items:center;margin:13px 0;gap:8px;font-size:14px}.bar strong{text-align:right;font-variant-numeric:tabular-nums}.bar b,.legend i{display:block;background:#08745b;height:9px;border-radius:0 4px 4px 0;margin:3px 0}.legend{font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:18px;border-radius:3px;vertical-align:middle;margin-right:14px}.bar .alt,.legend .alt{background:#6b95c4}.chips{display:flex;gap:7px;flex-wrap:wrap}.chips a{color:var(--mint);font-size:14px;border-radius:7px;border:1px solid var(--edge);background:#fff;padding:5px 10px;text-decoration:none}.chips a:hover{border-color:var(--mint)}#sdks h3{border-top:1px solid var(--edge);padding-top:24px}.revisions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.revisions a{font-size:14px;display:flex;justify-content:space-between;gap:6px;text-decoration:none;padding:9px;background:#fff;border:1px solid var(--edge);border-radius:6px}
+@media(max-width:990px){.wrap{display:block;padding:0 22px}main{max-width:none}nav{position:static;display:flex;flex-wrap:wrap;max-height:none;gap:3px;padding:24px 0 0}nav b,nav button{display:none}nav a{padding:6px 10px;font-size:13px;background:#e9f3ef;border-radius:5px}header .inner{padding:38px 22px}}
+@media(max-width:640px){body{font-size:16px}.wrap{padding:0 16px}section{padding:34px 0}nav a span{display:none}figure{padding:16px}.lane{flex-direction:column;gap:5px}.box{padding:10px}.box strong{font-size:15px}.box span{font-size:13px}.revisions{display:block}.revisions a{margin:6px 0}.bar{grid-template-columns:85px 1fr 50px;font-size:13px}.bar strong{font-size:12px}.scroll{border-radius:8px}th,td{padding:10px}pre{padding:14px}}
+@media print{body{background:white;font-size:11pt}*{print-color-adjust:exact}header .inner{padding:24px}h1{font-size:36pt}header p{font-size:12pt}nav{display:none}.wrap{padding:0;display:block}main{max-width:none}section{padding:20px 0}h2{font-size:22pt}h3{font-size:16pt}h2,h3,.num{break-after:avoid}pre,figure,tr{break-inside:avoid}.scroll{overflow:visible}table{font-size:10pt;min-width:0}td,th{padding:8px}.lane{flex-direction:row}}
+</style></head>
+<body>
+<div style="background:#f2f7f6;border-bottom:1px solid #d6e3e1;padding:12px 5%;display:flex;flex-wrap:wrap;gap:8px 22px;font:600 14px/1.5 system-ui,sans-serif"><a style="color:#185549" href="../">Agent Kit Docs</a><a style="color:#185549" href="../integrate/architecture">Architecture guide</a><a style="color:#185549" href="../integrate/implementation">Implementation plan →</a></div>
+<header><div class="inner"><div class="label">Agent Kit &nbsp; / &nbsp; Engineering review</div>
+<h1>Architecture review <em>&amp; migration design</em></h1>
+<p>One MCP connection per app. Independent product releases. A traceable path from a user’s request to the change that actually committed.</p></div></header>
+<div class="wrap"><nav aria-label="Sections"><b>Contents</b><a href="#decision"><span>01</span> Decision</a><a href="#risks"><span>02</span> Priority findings</a><a href="#demo"><span>03</span> Demo migration</a><a href="#monitoring"><span>04</span> Monitoring</a><a href="#contracts"><span>05</span> MCP & APIs</a><a href="#scale"><span>06</span> Capacity</a><a href="#sdks"><span>07</span> All twelve SDKs</a><a href="#apps"><span>08</span> MCP Apps</a><a href="#roadmap"><span>09</span> Delivery order</a><a href="#evidence"><span>10</span> Evidence</a><button onclick="window.print()">Print or save PDF</button></nav><main><section id="decision"><div class="num">Part 01</div><h2>Decision</h2><p><strong>Keep one public MCP gateway, one identity service and independently deployed products.</strong> The division of responsibility fits a modular platform. Product teams can own permissions, domain rules, storage and their best UI. The current beta needs shared rules for upgrades, retries, monitoring and host behavior before it can support frequent independent releases with confidence.</p>
+<p><strong>What I verified.</strong> A local integration of all seven products returned 101 unique tool names to both a Harness-connected test client and a separate OAuth client with equivalent grants. The second client reopened work created by the first. Separate tests show why discovery and retries deserve special attention. A gateway can forward a withdrawn tool, and an identical Video comment submitted twice created two notes.</p>
+<p>The most useful change is to make <strong>the demo exercise the exact contract that external clients use</strong>. That creates a working reference implementation for the whole stack and exposes incompatibilities during development. Preserve the ability to install a single product without a gateway. For a managed deployment, use the same gateway path whether one or seven products are enabled.</p>
+<p><strong>Two new products.</strong> The seven-product measurements below describe the released gateway at this snapshot. <a href="#sdk-kanban">Kanban</a> and <a href="#sdk-crm">CRM</a> were reviewed separately. See the <a href="https://levanify.github.io/agent-kit-docs/integrate/implementation">nine-product implementation plan</a> for the updated sequence, owners and acceptance tests.</p>
+<h3>Scorecard against the eight objectives</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Objective</th>
+  <th>Assessment</th>
+  <th>What would make it dependable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 · Install any subset</td>
+  <td><strong>Partial</strong></td>
+  <td>Products are separable and Kit accepts a subset. Bring setup, project registration, package pins and the demo under one product inventory.</td>
+</tr>
+<tr>
+  <td>2 · One sign-in per client app</td>
+  <td><strong>Close for Kit</strong></td>
+  <td>A single app-to-Kit authorization covers selected work products in one organization. Make this the demo path and show the difference between availability, consent and actual object access.</td>
+</tr>
+<tr>
+  <td>3 · Add new products</td>
+  <td><strong>Good foundation</strong></td>
+  <td>Extend a small registration record and pass a conformance suite. Stop requiring new dispatch branches, a second panel implementation or edits to unrelated apps.</td>
+</tr>
+<tr>
+  <td>4 · Monitor every action</td>
+  <td><strong>Largest gap</strong></td>
+  <td>Record attempts, policy decisions and authoritative business outcomes with linked IDs. Separate telemetry from durable audit. Cover direct traffic and background actions.</td>
+</tr>
+<tr>
+  <td>5 · Maintainability</td>
+  <td><strong>Good local patterns</strong></td>
+  <td>Keep domain code separate. Consolidate duplicated integration logic, especially consent plumbing, metadata, error translation and the panel bridge.</td>
+</tr>
+<tr>
+  <td>6 · Independent MCP and API updates</td>
+  <td><strong>At risk</strong></td>
+  <td>Version action semantics and UI payloads. Refresh or retire cached routes, handle paging and test both directions of version skew.</td>
+</tr>
+<tr>
+  <td>7 · MCP Apps across hosts</td>
+  <td><strong>Promising beta</strong></td>
+  <td>Use one host-neutral bridge, product-owned views, scoped callbacks, structured fallback and a real-client acceptance matrix.</td>
+</tr>
+<tr>
+  <td>8 · Cross-product workflows</td>
+  <td><strong>Design needed</strong></td>
+  <td>Resolve references under the viewer’s current rights. Checkpoint each operation separately. Test a shared task pointing at a restricted deal.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What scales today.</strong> Product teams can develop separately. Durable work lives outside the gateway. Replicas still need consistent routing during rollouts. Neither property guarantees capacity under heavy traffic. Access, product storage, tool discovery size and user-interface polling determine real throughput. No production workload or availability target was supplied. Treat the load calculations below as planning examples.</p>
+<h3>Target architecture</h3>
+<figure><figcaption>01 / Target architecture</figcaption><div class="lane"><div class="box sky"><strong>Claude · Codex · ChatGPT</strong><span>Client-managed MCP and OAuth</span></div><div class="box sky"><strong>Demo chat → Harness</strong><span>Provider adapter + local proxy</span></div></div><div class="edge">↓ &nbsp;Same MCP resource · independent client grants</div><div class="lane"><div class="box dark"><strong>Agent Kit</strong><span>Home, discovery, delegation, scoped routing and UI resources</span></div></div><div class="edge">↓ &nbsp;Verify identity, mint a target pass, check it again</div><div class="lane"><div class="box warm"><strong>Agent Access</strong><span>Organization, consent, policies and short-lived passes</span></div><div class="box green"><strong>Product services</strong><span>Office · Tables · Sites · Whiteboard · Video · Brain · Memory</span></div></div><div class="edge">↓ &nbsp;Products authorize, execute and persist</div><div class="lane"><div class="box "><strong>Product-owned storage</strong><span>Revisions, objects and receipts</span></div><div class="box "><strong>Internal workers</strong><span>Doc Parser, rendering, indexing</span></div></div><footer>Access authorizes the connection. Each product authorizes the object. Capture monitoring at each boundary.</footer></figure>
+<p>There are two gateways on the demo chat path. Harness’s local proxy gives vendor processes temporary endpoints, supplies credentials and adapts tool schemas. The Kit gateway exposes an authorized MCP catalog, routes calls and serves UI resources. Both are useful. Only the second one is the public product gateway.</p>
+<ul>
+<li><strong>Clients</strong> own conversations, user interaction and presentation. External apps can share product work by ID. Only Harness owns a cross-model conversation log inside the self-hosted chat.</li>
+<li><strong>Access</strong> owns identity, organization membership, grants, consent and short-lived target credentials. Keep it independent of product schemas.</li>
+<li><strong>Kit</strong> owns product discovery, namespacing, delegation, contract compatibility, Home and common failure handling. Keep domain transactions and long-running jobs out.</li>
+<li><strong>Products</strong> own validation, authorization on objects, revisions, retries, durable results and business events. Every supported transport should reach the same action boundary.</li>
+<li><strong>Monitoring</strong> observes each boundary. It must not become a synchronous network dependency for ordinary tool calls.</li>
+</ul>
+<p><a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/server.ts#L214">Gateway</a> · <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/directory/connections.ts#L385">Delegation</a> · <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/harnesses/src/gateway.ts#L62">Harness proxy</a> · <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/server.ts#L104">Harness mode</a></p>
+<h3>How a customer adds a product</h3>
+<p><a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L42">Kit’s catalog</a> already separates a small set of trusted product facts from <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/docs/product-contract.md#L9">self-described tools</a>. The set of known products is fixed in code. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L93">Configuration</a> chooses a nonempty subset by its exact MCP URLs. I tested the configuration parser with all 127 possible nonempty subsets. This is a good basis for installations of different sizes. The demo and CLI still need a consistent way to create those installations.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Decision</th>
+  <th>Owner</th>
+  <th>Example for adding an eighth product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Which products are supported?</td>
+  <td>Release inventory</td>
+  <td>Register a stable name, supported SDK revision, deployment recipe, dependencies, UI namespace, privacy class and contract versions. Check uniqueness before release.</td>
+</tr>
+<tr>
+  <td>Which services are installed?</td>
+  <td>Deployment</td>
+  <td>Pick the subset. Resolve prerequisites, storage, migrations, backups and readiness. Allow a customer to supply a registered external service. Generate only the selected URLs and project registrations.</td>
+</tr>
+<tr>
+  <td>Which organization may use it?</td>
+  <td>Access policy</td>
+  <td>Bind the exact target to the Kit project, organizations and allowed scopes. Reapply policy before enabling discovery. Never accept addresses supplied by model output.</td>
+</tr>
+<tr>
+  <td>Which user and app consented?</td>
+  <td>Access connection</td>
+  <td>An explicit selection stays fixed. A work wildcard can include future eligible work products. Keep personal data opt-in. Show the effective permissions during consent.</td>
+</tr>
+<tr>
+  <td>What may this person do now?</td>
+  <td>Product</td>
+  <td>Publish eligible tools, check each delegated credential and enforce the role, share, revision and operation. Handle revoked grants even when the client has an old list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A useful acceptance rule.</strong> Adding product eight should involve its own implementation, a reviewed registration, deployment settings and tests. Existing products should need no source changes. Run the new product alone and with the full set. Disable it while a client is connected, then re-enable it against the same data. Confirm that other products retain their names, state and permissions. Treat deletion of stored data as a separate, deliberate operation.</p>
+</section><section id="risks"><div class="num">Part 02</div><h2>Findings in priority order</h2><p><strong>Release priority</strong> here means the point by which a change should be made. The probes used disposable local fixtures against the real gateway code. They demonstrate behavior under specific inputs. They do not establish data loss or an authorization failure in a live deployment.</p>
+<h3>1. A removed tool can still be dispatched</h3>
+<p><strong>Before independent rollouts · reproduced.</strong> I listed an editable Tables tool, removed it from a simulated product’s advertised Kit set, listed again and invoked the former name. The refreshed list omitted it. The gateway still forwarded the call once. In a second probe, the product added a required argument and the gateway forwarded an older call until rediscovery.</p>
+<p><a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/contract.ts#L70">createMemory</a> keeps connection-specific lists, but merges route facts into a process-wide product map without removing old facts. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L262">find</a> learns only on a miss. An old entry can outlive a list replacement or a change in policy metadata. A new list on another connection can also overwrite facts for the same name. Authorization still runs at the product. This is a contract-consistency defect, particularly where a direct product has looser requirements than Kit.</p>
+<p><strong>Change.</strong> Use one bounded, immutable discovery snapshot per connection, product and supported contract generation. Replace its complete route set atomically. Include effective scopes and a generation or expiry. On a miss or expiry, refresh through the ordinary authorized path. Treat a successful omission or unsupported version as a withdrawal. Retain a separately marked last-known display list for transient outages only. A stale display list must never supply mutation authority. Enforce hard preconditions for delegated writes in the product as well.</p>
+<p><strong>Acceptance.</strong> Warm one instance with yesterday’s catalog. Remove a tool, tighten a required argument and narrow a grant. Repeat against a second cold instance, another connection and the original warm instance. After refresh all must agree, with zero product mutations for disallowed calls. A TTL alone cannot guarantee instant withdrawal across replicas. Use product enforcement and explicit rollout sequencing for immediate changes.</p>
+<h3>2. A repeated call can be a second write</h3>
+<p><strong>Before automatic retries · reproduced.</strong> The gateway’s <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/server.ts#L73">instructions</a> encourage identical retries. Its <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/server.ts#L198">error path</a> is more careful. A transport timeout, an MCP error and a rejected edit have different implications. The panel <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/bridge.js#L124">waits 30 seconds</a> while the product call budget is <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L131">50 seconds</a>. A panel can give up while the original operation is still running.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Write pattern</th>
+  <th>Existing guarantee</th>
+  <th>Safe response after uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Tables edit</td>
+  <td><a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/action.ts#L30">ownId</a> hashes the action and canonical request, including the supplied change ID. Edit batches exclude revision. <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/bases.ts#L757">Storage</a> deduplicates by base, author and internal ID.</td>
+  <td>Replay the identical request with the original ID. Changed inputs can produce another write even with the same external ID.</td>
+</tr>
+<tr>
+  <td>Whiteboard edit</td>
+  <td><a href="https://github.com/levanify/agent-whiteboard-sdk/blob/b62fd521b02d0cca215466a478da50b7c27c98ec/packages/server/src/boards.ts#L581">Board storage</a> compares a previously recorded request and can reject different content under a reused ID.</td>
+  <td>Keep exactly the same logical request. Reconcile conflicts before a new edit.</td>
+</tr>
+<tr>
+  <td>Office edit</td>
+  <td><a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/actions/perform.ts#L183">Request handling</a> and <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/actions/edit.ts#L141">edit evidence</a> use request identity, prior observations and checks on what still stands.</td>
+  <td>Preserve the operation’s request and evidence. Respect any additional approval or changed-read response.</td>
+</tr>
+<tr>
+  <td>Sites publication</td>
+  <td><a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/src/sites/versions.ts#L284">Conditional publish</a> checks the reviewed draft and live pointers.</td>
+  <td>Read current pointers to confirm what happened. Reapprove any changed target.</td>
+</tr>
+<tr>
+  <td>Video comment or creation</td>
+  <td><a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/store.ts#L183">Comments</a> and projects have server-generated identities. A comment checks the cut revision but does not advance it. Two identical submissions against the real Video service in memory produced two notes in my test.</td>
+  <td>Reconcile first. Two identical calls can create two notes at one revision.</td>
+</tr>
+<tr>
+  <td>Brain and Memory</td>
+  <td>Source keys, fact rules and visibility govern their individual operations.</td>
+  <td>Use their documented identifiers. Do not assume every mutation accepts a universal replay key.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Change.</strong> Declare the retry rule per action, for example read, replay with key, reconcile, or asynchronous job. Default an undeclared mutation to reconcile. Use one stable logical operation ID, separate per-attempt IDs, and a normalized input fingerprint. For new replayable writes, atomically persist a receipt with the effect. Reject mismatched reuse and recheck permission before returning an old result. Preserve existing product semantics through adapters. A revision guards against stale state. It cannot generally prevent duplicate creation.</p>
+<p><strong>A replay experiment.</strong> I opened an empty Tables base through Kit and added an Orders table with a caller-supplied change ID. The first call returned revision 1. Replaying the same request returned revision 1. I then changed the table name in the add operation to Invoices, supplied the current revision and reused the external ID. The result was revision 2. A fresh read showed both tables. This is why a recovery path must retain the complete original request, even when the caller has a change ID.</p>
+<p><strong>Documentation correction.</strong> The published walkthrough’s claim that reusing the same supplied Tables ID with a changed payload can simply return the old edit misses the action-layer hash. The storage key is derived first. Update <a href="https://github.com/levanify/agent-kit-docs/blob/313a4f90ebe33229c0d178b62705b4268155ce35/integrate/architecture.md#L259">the walkthrough</a> when implementing this change.</p>
+<h3>3. New panel aliases can silently route to the wrong product</h3>
+<p><strong>Before onboarding another panel · reproduced with a synthetic collision.</strong> Two fixture products each advertised a plain panel callback named <code>show</code>. Kit listed both aliases. The call went to Office, the first matching owner, despite a second valid owner. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L351">route</a> checks configured prefixes, then the first matching plain alias. This is a future collision risk. It does not mean the current products both use that example name.</p>
+<p><strong>Change.</strong> Use product-qualified names for model and panel calls. Give panels a mapping from local action IDs to the names exposed by the current host, so that direct MCP and Kit can both work. During migration keep legacy aliases only if unique, reject ambiguous ownership before dispatch and expose a diagnostic. Check reserved prefixes, <code>kit_home</code>, app-only visibility and the composed catalog in CI. Bind callbacks in the host to the initiating view and authorized tool set. Visibility is a presentation constraint, never a substitute for authorization.</p>
+<p><a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/mcp/kit.ts#L16">Office aliases</a> · <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/actions.ts#L36">Video aliases</a> · <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/pilot/video.mjs#L22">Existing pilot uniqueness check</a></p>
+<h3>4. Discovery can look complete while tools are missing</h3>
+<p><strong>Before larger catalogs · reproduced.</strong> A fixture returned a valid first page with <code>nextCursor</code> and a second page containing the edit tool. Kit returned page one only, no cursor and <code>partial: false</code>. A warm-list probe then returned HTTP 503 from the product. Kit retained its remembered list, logged a failed lookup and again reported <code>partial: false</code>. Keeping descriptions available is useful, but callers cannot distinguish a cached catalog from a live service.</p>
+<p><a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L248">learn</a> and <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L286">resource listing</a> issue one request. The downstream <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L134">RPC adapter</a> uses a fixed protocol version, per-request POSTs, JSON or an SSE reply and no general-purpose negotiated session. This is a practical profile for controlled products. It is a poor assumption for an arbitrary third-party MCP server.</p>
+<p><strong>Change.</strong> Document that profile. Either enforce one complete page through a producer test or follow cursors with page, item, byte and time limits. A truncated list must signal incompleteness. Bound the combined response in addition to each product’s 32 MiB limit. Track fresh, cached, unavailable, incompatible and unauthorized states internally. Never reveal products that were not authorized. Preserve scope-aware, per-connection fallback and the existing partial-success behavior for independent product failures.</p>
+<h3>5. Current logs cannot answer who changed what</h3>
+<p><strong>Before promising full monitoring · reproduced.</strong> In a local fixture I called <code>tools/list</code>, <code>resources/list</code>, <code>kit_home</code> and a direct named Tables tool. The gateway emitted one successful tool record. Successful Home fan-out, lists and resources did not appear as distinct actions. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/server.ts#L129">The handler</a> returns early for Home. The named-call logger records product, tool, connection, elapsed time, outcome and sometimes a short code. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/server.ts#L206">codeOf</a> derives that code from human-readable text.</p>
+<p>This is reasonable low-content operator logging. It cannot establish whether a timed-out edit committed, distinguish an interactive panel from an agent using the same credential, or trace direct APIs and background work. The fix belongs in several small boundaries, described under <strong>Monitoring and audit</strong>.</p>
+<h3>6. The demo currently teaches a second integration pattern</h3>
+<p><strong>Before positioning it as the reference app · confirmed by code.</strong> The <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/access.ts#L109">setup script</a> authorizes the sample user product by product. <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/app.ts#L37">createApp</a> embeds Harness without its Kit option. <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/reach.ts">reach</a> calls direct HTTP and MCP and parses one SSE data line. <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/story.ts#L358">The guided story</a> publishes by slug alone. This can work directly, while Kit requires three extra reviewed inputs.</p>
+<p>The demo’s normal chat already uses MCP through Harness. The difference is <strong>which servers it connects to</strong>. Changing a URL alone leaves per-product consent, connection filters, view selection and scripted story actions inconsistent. The migration below removes that divergence.</p>
+</section><section id="demo"><div class="num">Part 03</div><h2>Demo migration to one MCP endpoint</h2><p><strong>Target behavior.</strong> From a customer’s perspective the demo, Claude and Codex are three clients of the same Kit installation. All three discover the same eligible product actions for equivalent grants, use product-qualified tool names and share the same durable objects. They keep separate client identities and revocable credentials. A user switching apps can reopen work without copying credentials or chat transcripts.</p>
+<figure><figcaption>02 / Proposed demo request path</figcaption><div class="lane"><div class="box sky"><strong>Person in the demo</strong><span>Browser session with the demo via Access</span></div></div><div class="edge">↓ &nbsp;One Access consent for the Kit resource</div><div class="lane"><div class="box "><strong>Harness turn</strong><span>Vendor program calls a namespaced tool</span></div><div class="box "><strong>Scripted walkthrough</strong><span>A deterministic MCP client calls the same tool</span></div></div><div class="edge">↓ &nbsp;Server obtains an app-to-Kit pass for this person</div><div class="lane"><div class="box dark"><strong>POST /mcp · agent-kit</strong><span>One connection, authorized discovery and qualified action names</span></div></div><div class="edge">↓ &nbsp;Access delegates for the exact product · 60 s pass</div><div class="lane"><div class="box green"><strong>Product action</strong><span>Verify the pass and check object rights, then return a typed result</span></div></div><footer>The external apps enter directly at Kit with their own OAuth tokens. Product credentials remain server-side.</footer></figure>
+<p>External hosts use the MCP OAuth flow. The demo can reuse the first-party <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/client/src/people.ts#L95">People interface</a> and its Access project to obtain a pass for Kit. The MCP resource, scopes, tool behavior and product checks stay the same. There is no need to implement a second interactive OAuth client in the demo or send a browser cookie to Kit.</p>
+<h3>Step 1 · Make setup repeatable</h3>
+<ol>
+<li><strong>Choose one product inventory.</strong> Begin with one selected product such as Tables. Add optional Office, Whiteboard, Sites, Brain, Memory and Video. Distinguish the chat service, gateway and optional parser from user-facing products. Represent an external service by its exact registered address. Use the inventory to generate deployment settings and labels. Let the running products describe their own tools.</li>
+<li><strong>Upgrade a tested set together for the initial cutover.</strong> The demo <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/kit/src/sdks.ts#L13">pins</a> differ from the Kit <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/pilot/revisions.txt">pilot pins</a> for all seven overlapping SDKs. The Access CLI <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/cli/src/products.ts#L19">defaults</a> include Harness and omit Video and Kit. The <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/settings.ts#L29">demo order</a> fixes six products. Add the gateway as a separate service, update compatible SDK pins and submodules, and provide a fresh-install and upgrade test. Preserve project and storage IDs.</li>
+<li><strong>Bootstrap Access in two stages.</strong> Start or connect to Access, register or reuse the demo app, Kit and chosen product projects via <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/kit/src/setup.ts#L26">setUp</a>. Use the returned IDs to produce the gateway policy. <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/config.ts#L77">Access reads policy at startup</a>. Apply it via a controlled reload or restart before obtaining consent. Avoid a circular startup dependency and avoid rotating existing secrets on ordinary retries.</li>
+<li><strong>Start Kit separately.</strong> Extend <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/services.ts">services.ts</a> to pass only Kit’s project credentials, its canonical origin, enabled product MCP URLs and any explicit publication setting. Use the same URLs as Access registration. The health check should distinguish process readiness, valid configuration and downstream availability. Advanced single-product users can continue to deploy a standalone SDK.</li>
+<li><strong>Replace fixture grants.</strong> Remove the six-product consent loop for the managed profile. Show the <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/portal/personal.tsx#L291">Access consent page</a> for the demo project → Kit resource. Use one user action for the allowed work set. Keep private Memory and publication explicit, even in the tour. When a service is absent, skip its demonstration with a reason.</li>
+</ol>
+<h3>Step 2 · Use the existing Harness mode</h3>
+<p>The embedded demo calls a library. Passing <code>KIT_MCP</code> to an arbitrary parent process alone will not set the embedded server option. The standalone <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/main.ts#L92">Harness launcher</a> maps the environment variable. The demo’s separate <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/kit/src/products.ts#L150">installer launcher</a> should provide that variable for the standalone profile. The embedded app must pass the option to <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/server.ts#L67">createHarnessServer</a> itself.</p>
+<pre><code class="language-ts">// Proposed integration sketch. Keep existing identity, keys and data settings.
+const harness = await createHarnessServer({
+  ...existingOptions,
+  kit: registeredKitResource, // exact canonical origin + &quot;/mcp&quot;
+})
+
+// Only after the grant belongs to the selected organization.
+const conversation = await client.createConversation({
+  organization: selectedOrganizationId,
+  connections: [&quot;agent-kit&quot;],
+  approval: &quot;ask&quot;,
+  instructions: kitAwareInstructions,
+})
+</code></pre>
+<p><a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/products.ts#L20">productsOf</a> filters by exact URL and names the one connection <code>agent-kit</code>. <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/products.ts#L44">connectedProducts</a> checks the organization, asks for a pass and rechecks the current organization. In this mode <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/server.ts#L104">the server</a> ignores saved custom endpoints. New manual connections are <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/app.ts#L254">rejected</a>. Keep the existing credential proxy. Remove unnecessary per-product trusted-host exceptions from this profile. If Kit fails, show a reconnect or outage state. Never silently switch back to direct product credentials.</p>
+<p><strong>What worked through the proxy.</strong> In the seven-product fixture I used <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/app.ts#L36">the demo’s identity setup</a>, <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/people.ts#L19">Harness’s project description</a>, its real connection resolver and <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/harnesses/src/gateway.ts#L77">a temporary proxy grant</a>. A test MCP client connected to the temporary URL. It required no product-specific address, OAuth token or provider key. Another OAuth client connected directly to Kit. Revoking the temporary grant made the local URL return 404 while the other client could still read the base.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Compared across both paths</th>
+  <th>Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Authorized tool names</td>
+  <td>101 unique names on each side, including 10 app-only entries.</td>
+</tr>
+<tr>
+  <td>Tool metadata and Tables panel</td>
+  <td>All tool metadata matched. Both paths returned identical resource contents for the Tables panel. This checks delivery. The demo still needs a host if it is to display the panel.</td>
+</tr>
+<tr>
+  <td>Input schemas</td>
+  <td>67 input schemas differed as serialized strings. Ignoring object key order left six structural differences. The <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/harnesses/src/tool-schemas.ts#L76">proxy</a> adapts multi-type declarations for vendor compatibility.</td>
+</tr>
+<tr>
+  <td>Payload</td>
+  <td>The direct serialized tools array occupied 187,838 bytes. The proxy version occupied 188,304 bytes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The six structurally different entries were <code>office_fetch</code>, its app alias <code>fetch</code>, <code>office_session</code>, <code>sites_query_data</code>, <code>brain_search</code> and <code>brain_feed</code>. Test representative valid, invalid and nullable inputs against both forms. Different syntax alone does not establish a behavior change. Compare the accepted requests, product outcome and approval semantics. Check whether each actual provider hides app-only entries from the model.</p>
+<h3>Step 3 · Fix the chat assumptions</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Current dependency</th>
+  <th>Migration and acceptance check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/app.ts#L75">API and settings</a> expose one permission page per product. <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/web/Kit.tsx">Kit settings</a> also offer arbitrary servers.</td>
+  <td>Show one Kit connection and an explicit organization. Keep installed, reachable, consented and currently available as separate states. Hide inactive custom-server controls. A product’s browser URL is navigation data.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/web/Chat.tsx#L57">Chat</a> maps the MCP server to a product URL. <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/web/Chat.tsx#L294">madeIn</a> scans printed tool output for an address.</td>
+  <td>Map the verified server and qualified tool name to the product. Prefer a structured, validated artifact reference from a successful call. If a vendor adapter exposes text only, show a manual Open action or requery the selected ID through Kit. Never navigate based solely on arbitrary model text.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/core/src/engine.ts#L267">Existing conversations</a> can pin old server names. The demo currently selects <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/web/Chat.tsx#L82">the first organization</a>.</td>
+  <td>Bind explicitly to the organization that authorized Kit. Offer an opt-in conversation migration or start a new conversation. Preserve history. Reset remembered tool approvals and invalidate native session bindings on cutover. A prior subset or empty connection list must not silently expand to every authorized product.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/server/story.ts#L449">Guided chat check</a> expects two server names.</td>
+  <td>Require one server named <code>agent-kit</code> and successful Brain and Tables actions. Assert the resulting answer and product reads. A tool merely being offered or attempted is insufficient.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/web/Workspace.tsx">Workspace</a> embeds full editors in frames.</td>
+  <td>Keep human navigation if useful. To show MCP Apps, implement a host bridge for resources, capabilities and scoped callbacks. Merely wiring Harness to Kit will not render a panel.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subsets per conversation.</strong> One gateway collapses the old product-level connection toggles into a single server. For the first release, expose a single connect toggle and manage product consent in Access. If per-chat narrowing is required, enforce a server-side allowlist on discovery, Home, resources, aliases, callbacks and calls. Filter by intersection with the authorized set. Hiding a button or editing a prompt does not enforce policy. Do not migrate a restricted chat into a broader grant without a choice.</p>
+<h3>Step 4 · Move the guided story too</h3>
+<p>Use a small server-side MCP client backed by the same authenticated Kit connection for deterministic walkthrough steps. Share URL validation, grant resolution and request instrumentation with the Harness path. Use an MCP library for initialization, events and responses. Avoid hand-parsing SSE. Scripted fixtures need no model turn. Keep customer-facing chat tools and deterministic walkthroughs distinguishable in the audit trail.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Current step</th>
+  <th>Proposed Kit path</th>
+  <th>What can break</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Read a PDF and feed Brain</td>
+  <td>Doc Parser remains internal. Use <code>brain_feed</code>, <code>brain_search</code>, <code>brain_open</code>.</td>
+  <td>The feed schema and textual evidence differ from direct HTTP. Adapt the batch shape and verify a cited source by ID.</td>
+</tr>
+<tr>
+  <td>Build the base</td>
+  <td><code>tables_create_base</code>, <code>tables_edit_base</code>, <code>tables_read_records</code></td>
+  <td>Retain base ID, typed fields, revision and a stable retry identity.</td>
+</tr>
+<tr>
+  <td>Model the figures</td>
+  <td><code>office_create</code>, <code>office_fetch</code>, <code>office_edit</code>, <code>office_open</code></td>
+  <td>Preserve request and seen evidence. Check calculated cells before declaring success.</td>
+</tr>
+<tr>
+  <td>Draw the plan</td>
+  <td><code>whiteboard_create_board</code>, <code>whiteboard_edit_board</code>, <code>whiteboard_read_board</code>, <code>whiteboard_check_board</code></td>
+  <td>Check the returned revision, frame count and board diagnostics.</td>
+</tr>
+<tr>
+  <td>Create the site</td>
+  <td><code>sites_create_site</code>, <code>sites_write_data</code>, <code>sites_query_data</code>, <code>sites_get_site</code>, <code>sites_preview_site</code></td>
+  <td>Stop at preview by default. Only after approval send <code>sites_publish_site</code> with site, version, expected_draft and expected_live. Null represents the first live pointer.</td>
+</tr>
+<tr>
+  <td>Save a preference</td>
+  <td><code>memory_remember</code>, then <code>memory_recall</code></td>
+  <td>Skip cleanly without personal consent. Keep personal results out of shared demo outputs.</td>
+</tr>
+<tr>
+  <td>Final chat</td>
+  <td>Harness → Kit → Brain and Tables</td>
+  <td>Explicit organization, one server, qualified actions and no direct product fallback. Add Video as an optional step for installations that enable it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before replacing assertions on HTTP JSON, add stable result fields where the MCP result currently contains prose. Contract-test every step against discovery. Keep browser sign-in, deployment, health checks, native editor operations and Doc Parser service calls on their appropriate interfaces. The common rule is that <strong>all demo agent product actions enter through Kit MCP</strong>.</p>
+<h3>Step 5 · Prove parity before retiring direct mode</h3>
+<ol>
+<li>Run a clean install with Tables only, a mixed subset without Memory, a Memory-enabled installation and all seven products. Verify Home, discovery and missing optional services.</li>
+<li>Connect the demo and a second client as the same person and organization. Create a test base in one, edit it in the other and reopen by ID. Induce a concurrent conflict. Verify the edit once in product history.</li>
+<li>Switch the active client’s organization. Test a missing grant, viewer downgrade, separate personal consent, revoked grant and a still-open panel. The other app’s independent connection should continue when only the first app is revoked.</li>
+<li>Capture outbound agent traffic in the fixture. Assert that neither Harness nor the story contacts a product endpoint directly. Verify Kit still reaches the target and that credentials never appear in event output.</li>
+<li>Roll out to new conversations first. Preserve old records, attach an explicit migration choice, and retire old grants only after successful cutover. Roll back by restoring the prior reviewed release and restoring connections through consent where needed. Never dual-submit live writes.</li>
+</ol>
+</section><section id="monitoring"><div class="num">Part 04</div><h2>Monitoring and audit</h2><p><strong>Define “every action” at a boundary you operate.</strong> You can account for every request received by Kit and every effect committed in an instrumented product. Only a host you control can report its own model choices, approval prompts, cancellations and tool attempts that never reached the server. Third-party apps may not reveal whether a person clicked a panel button, a model invoked a tool or a host retried it. An OAuth app identity identifies the connection. It cannot prove the initiating actor.</p>
+<figure><figcaption>03 / Example timeline after a lost reply</figcaption><div class="lane"><div class="box sky"><strong>Attempt 1 · Kit</strong><span>Dispatched the write</span></div><div class="box green"><strong>Product transaction</strong><span>Committed revision 14 + event</span></div></div><div class="edge">↓ &nbsp;Reply lost</div><div class="lane"><div class="box warm"><strong>Client sees unknown outcome</strong><span>Preserve the operation ID and original parameters</span></div></div><div class="edge">↓ &nbsp;Only for a replayable action</div><div class="lane"><div class="box sky"><strong>Attempt 2 · Kit</strong><span>Same operation, new attempt</span></div><div class="box green"><strong>Product receipt</strong><span>Return revision 14 without a second effect</span></div></div><div class="edge">↓ &nbsp;Join by operation ID</div><div class="lane"><div class="box dark"><strong>Audit view</strong><span>2 attempts · 1 commit · 1 recovered result</span></div></div><footer>A timeout is a fact about a request. The receipt proves the business outcome.</footer></figure>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Boundary</th>
+  <th>Events to capture</th>
+  <th>Authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Harness or owned host</td>
+  <td>Turn, tool proposal, approval decision, dispatch, cancellation, response</td>
+  <td>Owns interaction and observed transport state only</td>
+</tr>
+<tr>
+  <td>Kit</td>
+  <td>Incoming method, discovery summary, resource read, Home and child requests, routing, refusal, attempted dispatch and observed result</td>
+  <td>Owns what crossed the gateway, including failures before a product was reached</td>
+</tr>
+<tr>
+  <td>Access</td>
+  <td>Grant change, application, tenant, target, allow or deny, scope decision</td>
+  <td>Owns identity and policy, without recording credentials</td>
+</tr>
+<tr>
+  <td>Product action handler</td>
+  <td>Authorized read or denied request, domain validation, object references, committed revision or refusal</td>
+  <td>Owns the actual business result across MCP, HTTP and first-party paths</td>
+</tr>
+<tr>
+  <td>Background worker</td>
+  <td>Job accepted, started, completed, failed, canceled, superseded</td>
+  <td>Owns effects after the chat request ends, including renders, workflows, parsing and indexing</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Start with a small event contract</h3>
+<p>Illustrative fields for a completed business change follow. IDs are opaque. Attribute the actor only when supplied by a trusted source.</p>
+<pre><code class="language-json">{
+  &quot;v&quot;: 1, &quot;event&quot;: &quot;action.committed&quot;, &quot;eventId&quot;: &quot;evt_3&quot;,
+  &quot;time&quot;: &quot;2026-05-01T10:15:01Z&quot;,
+  &quot;traceId&quot;: &quot;trace_a&quot;, &quot;parentId&quot;: &quot;dispatch_2&quot;,
+  &quot;operationId&quot;: &quot;op_9&quot;, &quot;attemptId&quot;: &quot;try_2&quot;,
+  &quot;organization&quot;: &quot;org_a&quot;, &quot;connection&quot;: &quot;con_a&quot;,
+  &quot;client&quot;: &quot;demo&quot;, &quot;initiator&quot;: &quot;unknown&quot;,
+  &quot;product&quot;: &quot;tables&quot;, &quot;action&quot;: &quot;edit_base&quot;,
+  &quot;objectRef&quot;: &quot;opaque_7&quot;, &quot;revision&quot;: 14,
+  &quot;outcome&quot;: &quot;committed&quot;, &quot;durationMs&quot;: 38
+}
+</code></pre>
+<ul>
+<li><strong>Correlate.</strong> Carry trace context through internal HTTP and job messages. Generate trusted IDs at ingress. Link an owned Harness turn or approved panel interaction when available. Keep the stable logical operation separate from the transport attempt and the unique event. Pass IDs and JSON-RPC IDs are insufficient. Mark uncertain outcomes explicitly.</li>
+<li><strong>Persist.</strong> For mutations write a small outbox record in the same transaction as the product change, or extend an existing durable change log that already provides that guarantee. A background sender publishes at least once. Consumers deduplicate by event ID. A repeated request may have two attempts but one committed effect.</li>
+<li><strong>Cover reads and refusals.</strong> They may never open a mutation transaction. Route them to a durable audit journal when completeness is required. Define per-deployment behavior if the journal is unavailable. A compliance profile can require durable admission before sensitive operations. If ordinary telemetry is best effort, expose any gaps and avoid promising complete audit coverage.</li>
+<li><strong>Reconcile.</strong> A timeout in Kit and a later product commit are compatible observations. Preserve both and group them by operation. A scheduled check flags orphaned starts, stalled jobs, missing receipts and outbox backlog. A user must be able to ask whether an action took effect without replaying it.</li>
+<li><strong>Protect privacy.</strong> Exclude arguments, full output, tokens, prompts, titles and private facts by default. Scope access by organization and purpose, redact or omit Memory object references, set retention, and keep per-user identifiers out of metric labels. Separate sensitive audit records from sampled diagnostic traces. Trace IDs never grant access.</li>
+</ul>
+<p><strong>Small first implementation.</strong> Add structured events and optional OpenTelemetry export at Kit ingress and product action boundaries. Use the existing database for an outbox and a single consumer before considering a message broker. Track request rate, rejection codes, unknown write outcomes, duplicate suppression, p95/p99 latency, degraded discovery, active polling and oldest unsent event. Test loss of the collector during a write, duplicate delivery, replay and eventual reconciliation.</p>
+</section><section id="contracts"><div class="num">Part 05</div><h2>Versioning and agent experience</h2><h3>One action, multiple interfaces</h3>
+<p>Use the <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/action.ts#L10">Tables action pattern</a> as the preferred starting point for new functionality. A typed definition supplies inputs, roles, side effects, handler and transport adapters. <a href="https://github.com/levanify/agent-whiteboard-sdk/blob/b62fd521b02d0cca215466a478da50b7c27c98ec/packages/server/src/action.ts#L19">Whiteboard</a> and <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/actions.ts#L44">Video</a> already have related patterns. Preserve product-specific models and richer domain engines. A compact agent tool can compose several low-level operations. Do not force every internal HTTP route into a public tool.</p>
+<figure><figcaption>04 / Recommended product implementation</figcaption><div class="lane"><div class="box sky"><strong>HTTP API</strong><span>Route and status mapping</span></div><div class="box sky"><strong>MCP</strong><span>Tool name and schema</span></div><div class="box sky"><strong>Human UI</strong><span>Session and input mapping</span></div></div><div class="edge">↓ &nbsp;Translate caller and input</div><div class="lane"><div class="box dark"><strong>Typed product action</strong><span>Authorization · validation · preconditions · retry policy</span></div></div><div class="edge">↓ &nbsp;Run once inside the product boundary</div><div class="lane"><div class="box "><strong>Domain engine</strong><span>Plan and apply the change</span></div><div class="box "><strong>Persistence</strong><span>State, history and audit outbox</span></div></div><div class="edge">↓ &nbsp;Return one typed outcome</div><div class="lane"><div class="box green"><strong>Program</strong><span>JSON or HTTP status</span></div><div class="box green"><strong>Agent</strong><span>Brief text + structured data</span></div><div class="box green"><strong>Panel</strong><span>Versioned view model</span></div></div><footer>A transport may offer fewer capabilities. All routes share the same domain rules.</footer></figure>
+<p>A <strong>shared wire specification, fixtures and a test runner</strong> are more important than a shared runtime framework. Adopt a tiny optional helper for repeated TypeScript code only where it removes duplication. Maintain separate versions for MCP transport support, the Kit metadata contract, product action schemas, and the panel payload. Independent product release numbers alone cannot convey those distinctions.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Part of the contract</th>
+  <th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Discovery</td>
+  <td>Stable names, product ID, scope, read/write behavior, retry policy, supported metadata version, optional launch/view mapping and expected result schema. Reject contradictory flags and unknown mandatory versions.</td>
+</tr>
+<tr>
+  <td>Results</td>
+  <td>Preserve concise model-readable text. Add validated structured fields for object references, revision, pagination and status. Keep view-only payloads in appropriate metadata, with a fallback when a host drops it. Preserve images and other content blocks.</td>
+</tr>
+<tr>
+  <td>Errors</td>
+  <td>Return stable machine-readable codes, outcome certainty, optional retry delay and recovery instructions. Keep compatibility text during migration. Never classify an unexpected backend error as a known no-op solely because it arrived as <code>isError</code>.</td>
+</tr>
+<tr>
+  <td>Changes</td>
+  <td>Add optional fields compatibly. Introduce a new name or contract version for incompatible changes. Support a defined overlap window and monitor usage before removal. Explicitly version callback inputs and panel bundles.</td>
+</tr>
+<tr>
+  <td>Tests</td>
+  <td>Run producer fixtures on each SDK change, then exercise the latest and previous supported gateway against candidate products and vice versa. Include a rolling upgrade with an open panel and a previous tool list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three concrete adapter problems.</strong> <a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/src/mcp/tool.ts#L86">Sites</a> and <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/mcp/mcp-door.ts#L35">Office</a> return structured results. <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/mcp.ts#L42">Tables</a> and <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/mcp.ts#L65">Video</a> frequently send JSON as text. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/brain.js#L24">Brain</a> and <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/memory.js#L48">Memory</a> panel scripts recognize IDs in prose with regular expressions. A change in punctuation, identifier shape or content ordering can break a panel without changing the tool name. Introduce typed result fields incrementally and retain the text path for compatible hosts.</p>
+<p><strong>Test the packaged client too.</strong> The reviewed sources use multiple versions of the Access client. <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/package.json#L11">Harness</a>, <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/package.json#L12">Tables</a>, <a href="https://github.com/levanify/agent-whiteboard-sdk/blob/b62fd521b02d0cca215466a478da50b7c27c98ec/packages/server/package.json#L12">Whiteboard</a>, <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/package.json#L8">Office</a>, <a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/package.json#L17">Sites</a> and <a href="https://github.com/levanify/agent-brain-sdk/blob/9fb45522e711ab44019258d0074008aa89735f8b/package.json#L19">Brain</a> reference a 0.1.0 archive. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/package.json#L21">Kit</a> and <a href="https://github.com/levanify/agent-memory-sdk/blob/f86d13e57b9343b8b53c5dd29f275e8b91b7daa1/package.json#L38">Memory</a> reference 0.2.0. <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/package.json#L31">Video</a> references 0.2.2. The <a href="https://github.com/levanify/agent-kit-demo-app/blob/e1f564957256eec66030fa17142a45bfb3c9e1ea/package.json#L26">demo</a> links a checkout. Distinct versions are normal during independent releases. A pilot that injects one shared People object implementation into several product factories can miss packaging drift. Add a smoke test that boots each shipped process with its own dependencies and exercises consent, delegation, revocation and personal flags.</p>
+<h3>Optimize for the agent’s decisions</h3>
+<ol>
+<li><strong>Keep Home cheap and predictable.</strong> It is a good entry point for recent work. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L411">recent</a> sends only 200 characters of a query accepted up to 500, then sorts all results by date and keeps 30. A strong match in a quiet product can disappear. Use a consistent visible query limit and preserve per-product relevance for searches, for example by interleaving ranked lists. Sort by date for recent work. Never fold Memory results into general search.</li>
+<li><strong>Budget tools.</strong> Measure authorized model tool count, serialized schemas, description size and tool-selection accuracy by client. Keep the high-value task verbs and focused schema lookup tools. Prefer domain-level batches to hundreds of field setters. Use host-native deferred loading only where tested. A single untyped <code>execute</code> tool would lose useful schemas and approval granularity.</li>
+<li><strong>Test the names a model actually sees.</strong> <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L370">publicTools</a> prefixes the tool name, while product descriptions and error messages can still refer to unqualified siblings. For example, <a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/src/mcp/tool.ts#L97">Sites recovery text</a> points to <code>get_site</code>. Test that every suggested action resolves to an available qualified name. Use structured next-action references for generated guidance.</li>
+<li><strong>Measure task completion.</strong> Maintain a small evaluation set covering find, open, edit, recover a conflict, resume from a different app, refuse an unsafe publish and distinguish private knowledge from shared evidence. Record correct first tool, invalid calls, turns to completion, duplicate effects and schema bytes. Compare a one-product and a full deployment before increasing the catalog.</li>
+</ol>
+<h3>Release gates</h3>
+<ul>
+<li><strong>Every producer change</strong> · validate discovery, at least one valid and one invalid call, read-only and revoked identities, scope versus effect, result and error shape, deterministic replay where promised, and tool/panel resource references.</li>
+<li><strong>Every gateway change</strong> · run the <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/tests/resilience.test.ts">resilience</a> and <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/tests/panels.test.ts">panel</a> tests, a version-skew matrix and composed-name checks. Test partial outages, pagination, unreadable responses, cross-connection cache behavior, a lost reply after commit, and a restart before a panel callback.</li>
+<li><strong>Every compatible release set</strong> · run the <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/pilot/scenarios.ts">Office and Sites pilot</a>, <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/pilot/expanded.mjs">expanded pilot</a>, and a full catalog check across all enabled products together. The existing <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/.github/workflows/check.yml">gateway CI</a> is valuable but pins a single set. An independent product release should trigger its own consumer-contract check before reaching installations.</li>
+<li><strong>Deployment</strong> · roll out additive producer support before enabling a new gateway capability. For breaking changes, deploy a dual reader first, switch producers behind a compatibility gate, observe old readers, then retire the old form. Keep a tested rollback set and a list of versions the operator actually installed.</li>
+</ul>
+</section><section id="scale"><div class="num">Part 06</div><h2>Capacity and fault tolerance</h2><h3>What all seven products returned</h3>
+<p>The combined pilot used all seven products, explicit Memory consent and no publication scope. The writer could read and write. The viewer could read. Home and app-only tool entries are counted separately. The two clients with write access received the same set of names through two different client grants.</p>
+<figure><figcaption>05 / Observed tool entries across seven products</figcaption><div class="legend">Writer &nbsp; <i></i> &nbsp; Viewer &nbsp; <i class="alt"></i></div><div class="bar"><span>Video</span><div><b style="width:92%"></b><b class="alt" style="width:48%"></b></div><strong>23 / 12</strong></div><div class="bar"><span>Tables</span><div><b style="width:64%"></b><b class="alt" style="width:44%"></b></div><strong>16 / 11</strong></div><div class="bar"><span>Whiteboard</span><div><b style="width:60%"></b><b class="alt" style="width:44%"></b></div><strong>15 / 11</strong></div><div class="bar"><span>Office</span><div><b style="width:56%"></b><b class="alt" style="width:16%"></b></div><strong>14 / 4</strong></div><div class="bar"><span>Sites</span><div><b style="width:48%"></b><b class="alt" style="width:28%"></b></div><strong>12 / 7</strong></div><div class="bar"><span>Brain</span><div><b style="width:28%"></b><b class="alt" style="width:16%"></b></div><strong>7 / 4</strong></div><div class="bar"><span>Memory</span><div><b style="width:12%"></b><b class="alt" style="width:4%"></b></div><strong>3 / 1</strong></div><div class="bar"><span>Home</span><div><b style="width:4%"></b><b class="alt" style="width:4%"></b></div><strong>1 / 1</strong></div><div class="bar"><span>UI aliases</span><div><b style="width:40%"></b><b class="alt" style="width:20%"></b></div><strong>10 / 5</strong></div><footer>App-only callbacks appear only in the UI aliases row. The host determines which tools actually reach a model.</footer></figure>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Installation and grants</th>
+  <th>Entries available to models, including Home</th>
+  <th>App-only entries</th>
+  <th>Total</th>
+  <th>Serialized tools array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Seven products · write</td>
+  <td>91</td>
+  <td>10</td>
+  <td><strong>101</strong></td>
+  <td>187,838 bytes</td>
+</tr>
+<tr>
+  <td>Seven products · read</td>
+  <td>51</td>
+  <td>5</td>
+  <td><strong>56</strong></td>
+  <td>95,488 bytes</td>
+</tr>
+<tr>
+  <td>Five products · write</td>
+  <td>65</td>
+  <td>6</td>
+  <td>71</td>
+  <td>98,694 bytes</td>
+</tr>
+<tr>
+  <td>Five products · read</td>
+  <td>40</td>
+  <td>3</td>
+  <td>43</td>
+  <td>54,356 bytes</td>
+</tr>
+<tr>
+  <td>Office + Sites · publish enabled</td>
+  <td>29</td>
+  <td>4</td>
+  <td>33</td>
+  <td>92,516 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The five-product installation included Tables, Whiteboard, Video, Brain and Memory. The separate Office and Sites pilot enabled publication, so its counts cannot simply be added to the others. The byte counts measure JSON-serialized tool definitions. Actual context consumption depends on the host, its handling of app visibility and deferred loading, and the tokenizer. Even a small installation can have a large schema payload. Test real selections and task completion before trimming useful guidance.</p>
+<h3>Where work multiplies</h3>
+<p><a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L323">collect</a> starts a separate connection attempt for every configured product in parallel, even if a user has only a few grants. A denied delegation stops before calling that product. Each allowed delegation creates a short-lived pass via <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/directory/connections.ts#L423">a database batch</a>. Product verification rechecks policy. This protects revocation and creates real write load in Access even when the user is only browsing.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Operation</th>
+  <th>Observed or derived cost</th>
+  <th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Warm named Tables list call</td>
+  <td>Observed two Access agent checks and one delegation.</td>
+  <td>A single product read depends on Access multiple times.</td>
+</tr>
+<tr>
+  <td>Warm Home across seven</td>
+  <td>Observed seven delegations and nine agent checks.</td>
+  <td>Measure the cost of each newly added service independently.</td>
+</tr>
+<tr>
+  <td>Warm Home across five</td>
+  <td>Observed five delegations and four agent checks, including Kit. Three products listed objects. Brain and Memory supplied launch entries.</td>
+  <td>Home should avoid opening unrelated product connections once capability metadata is known. Never derive permission from stale metadata.</td>
+</tr>
+<tr>
+  <td>Discovery across P configured products, A allowed</td>
+  <td>Baseline of one Kit check, P delegation attempts and A product verifications for full single-page discovery. Initialization and other host requests can add traffic.</td>
+  <td>Seven allowed products give a baseline of 15 Access calls. In the combined test window I observed seven delegations, nine agent checks and two directory calls. Measure the whole flow because products can perform additional checks. A single endpoint request can issue multiple SQL statements.</td>
+</tr>
+<tr>
+  <td>Harness in Kit mode</td>
+  <td><a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/src/products.ts#L56">Pass callback</a> can also call Access for reachable products on each request. The <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/client/src/access.ts#L141">client</a> caches ordinary app passes.</td>
+  <td>Benchmark the embedded chat separately from an external MCP host.</td>
+</tr>
+<tr>
+  <td>A thousand visible panels</td>
+  <td><a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/bridge.js#L210">Polling</a> at 5.5 to 30 seconds with one read per interval implies roughly 182 to 33 reads/second before latency, extra fetches or idle suspension.</td>
+  <td>At the warm named-call rate, that alone suggests roughly 546 to 100 Access operations/second. These are planning estimates. Actual throughput needs a load test.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What I would change first.</strong> Add a list of currently eligible target references to the identity or discovery path, then issue actual passes only for authorized work. If measurements justify it, batch discovery decisions under one verified identity and transaction. Preserve target-bound credentials, revalidation and immediate revocation on every product call. Never forward an upstream bearer token to several products. Add jitter to polling, consolidate identical lookups within an authorization boundary and avoid refreshing invisible panels.</p>
+<p><strong>Failure controls.</strong> Keep partial responses for healthy products and explicit unknown outcomes. Add per-tenant and per-product in-flight limits, a queue bound, cancellation propagation and a single end-to-end deadline. Start with proxy limits and small process-local limits. Return a retry hint for overload before dispatch. Degrade an unhealthy product independently. If Access cannot confirm an agent, fail closed. The <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L337">six-second collection wrapper</a> can finish waiting before Access finishes work. Work can continue after a timeout. Make the deadline visible to each layer. A circuit breaker should never convert an authorization refusal into a successful cached response.</p>
+<h3>Scale each state owner differently</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Keep now</th>
+  <th>Trigger for a different design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Kit</td>
+  <td>Multiple stateless instances after fixing snapshot behavior, with bounded per-instance caches.</td>
+  <td>High discovery cost or inconsistent catalogs during deploys. Add generation checks before shared caching.</td>
+</tr>
+<tr>
+  <td>Access</td>
+  <td>HA service backed by one authoritative database design for managed installations. Test failover and revocation explicitly.</td>
+  <td>Delegation writes, cleanup or identity queries dominate p95. Batch, index and measure before changing credential semantics.</td>
+</tr>
+<tr>
+  <td>Tables, Whiteboard, Video</td>
+  <td>Single writer per store, tested backups and sticky ownership of live state.</td>
+  <td>Write contention, restart requirements or multiple active processes. Partition by tenant or object, or introduce a shared transactional store and coordinated notifications. Never just point several live writers at copied SQLite files.</td>
+</tr>
+<tr>
+  <td>Harness</td>
+  <td>One owner of a live conversation, durable log and defined restart recovery.</td>
+  <td>Multiple workers need lease or partition ownership, distributed event delivery and a shared durable store. Test two competing turns and a failed worker.</td>
+</tr>
+<tr>
+  <td>Brain, Memory, Office, Sites</td>
+  <td>Use their server storage options for shared installations. Retain local modes for personal use.</td>
+  <td>Profile connection pools, file bandwidth, worker contention, migrations, hot objects and provider quotas. A shared database alone does not coordinate live sessions or schedulers.</td>
+</tr>
+<tr>
+  <td>Doc Parser and long-running work</td>
+  <td>Separate compute from interactive operations. Bound concurrent requests and expose job states.</td>
+  <td>Queue age grows, jobs are lost on restart, or retries amplify load. Add durable job IDs, leases and a retry budget.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Capacity experiment before an availability promise.</strong> Compare one, five and seven authorized products, plus synthetic future catalogs. Run cold and warm discovery, Home, reads, conflicts and writes at increasing concurrency. Repeat with denied products, an unavailable product, a slow Access database, two Kit replicas on different releases and a dropped reply after commit. Record tails, successful operations per second, memory, queue age, Access reads and writes per user action, and visible tool quality. Set numeric SLOs from the expected customer workload. Require zero duplicate committed effects for advertised replayable writes, zero unauthorized data returned and no silent partial result.</p>
+</section><section id="sdks"><div class="num">Part 07</div><h2>Review of all twelve SDKs</h2><div class="chips"><a href="#sdk-access">Access</a><a href="#sdk-harness">Harness</a><a href="#sdk-office">Office</a><a href="#sdk-sites">Sites</a><a href="#sdk-tables">Tables</a><a href="#sdk-whiteboard">Whiteboard</a><a href="#sdk-video">Video</a><a href="#sdk-brain">Brain</a><a href="#sdk-memory">Memory</a><a href="#sdk-doc-parser">Doc Parser</a><a href="#sdk-kanban">Kanban</a><a href="#sdk-crm">CRM</a></div><h3 id="sdk-access">Access</h3>
+<p><strong>Keep</strong> the <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/directory/identity.ts#L27">principal model</a>, per-project resources, human/agent separation, exact target verification and <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/directory/connections.ts#L430">rechecking of issued scopes</a>. They are the strongest foundations for a shared organization.</p>
+<p><strong>Change</strong> the consent experience for users in multiple organizations. <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/auth/index.ts#L403">Consent rendering</a> can assemble choices before filtering by the chosen organization. <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/directory/connections.ts#L113">Submission</a> filters again. Show the effective choices when switching organizations, then revalidate at submission. The connection key includes person, client and project. A new choice can replace an earlier organization for the same client. Make that clear or explicitly design simultaneous organization bindings.</p>
+<p>Work products are <a href="https://github.com/levanify/agent-access-sdk/blob/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6/packages/core/src/auth/pages.tsx#L365">checked by default</a>. The optional wildcard includes future work products only. Keep personal Memory and publication separate. A work-product toggle is distinct from a product role or a file share. One sign-in per app should mean one consent flow for a declared set with normal refresh and revocation.</p>
+<h3 id="sdk-harness">Harness</h3>
+<p><strong>Keep</strong> the <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/core/src/engine.ts#L381">event log and bounded handoff</a>, native adapters and isolated credential proxy. The existing <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/server/test/server.test.ts#L535">Kit-mode test</a> covers URL pinning and organization changes.</p>
+<p><strong>Change</strong> approval and session invalidation to account for meaningful changes in the eligible Kit tool set. <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/core/src/policy.ts#L9">Remembered decisions</a> currently use server, URL and tool name. If semantics change at a stable URL, require renewed approval for widened effects. Keep product grants independent. Check app-only visibility through each provider adapter. <a href="https://github.com/levanify/agent-harness-sdk/blob/13df9454549342887d0fdfb633f4e6451f8809aa/packages/harnesses/src/tool-schemas.ts#L51">Schema rewriting</a> handles type compatibility and does not itself implement an MCP Apps host.</p>
+<h3 id="sdk-office">Office</h3>
+<p><strong>Keep</strong> document-specific engines behind shared <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/actions/perform.ts">server actions</a>, explicit read evidence and <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/mcp/mcp-door.ts#L35">structured output</a>. The <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/mcp/file-view.ts#L4">HTML resource</a> uses a content-derived address.</p>
+<p><strong>Change</strong> the cost of discovery and alias portability. <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/mcp/tool-list.ts#L137">Tool descriptions</a> include substantial type-specific guidance. Introduce concise primary descriptions with discoverable edit details where tasks permit it. Test sheet, deck and document edits with an N−1 panel, exact revisions, edits on a draft and a lost response. Keep <a href="https://github.com/levanify/agent-office-sdk/blob/a9d526341616369c76b7213223d7492321c19ead/packages/server/src/store/action-use.ts">usage tracking</a> separate from per-action audit.</p>
+<h3 id="sdk-sites">Sites</h3>
+<p><strong>Keep</strong> <a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/src/mcp/tool.ts#L71">strict schemas</a>, distinct draft and live versions, explicit publication scope, guarded updates, and platform <a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/src/ports.ts">ports</a>. Publication is an excellent example of a high-impact operation requiring a named reviewed version.</p>
+<p><strong>Change</strong> enforcement so the reviewed-state requirement is also guaranteed at the delegated product boundary. The <a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/src/mcp/tools/sites.ts#L300">definition</a> marks the parameters required for Kit but the product input permits omission for direct use. A valid scope and matching pointers establish permission and freshness. Human approval of specific content is a separate decision. If that is mandatory, bind a confirmation to the exact version and pointers in a trusted workflow. Test the first publish, changed pointers and a rollback that preserves live data.</p>
+<h3 id="sdk-tables">Tables</h3>
+<p><strong>Keep</strong> <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/actions.ts#L120">one action catalog</a>, shared <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/api.ts#L36">HTTP and OpenAPI generation</a>, <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/bases.ts#L530">role-filtered edits</a> and path-level conflict detection. Independent edits can succeed without blindly overwriting intervening work.</p>
+<p><strong>Change</strong> the visibility of replay semantics and the dependence on text-encoded JSON. Include stable mutation and history references in results. Test role changes during polling, omitted and empty values, a changed payload with the same change ID, and a replay after a committed write. Track <a href="https://github.com/levanify/agent-tables-sdk/blob/cbcb056ab83842fec71c8f11f8a149122aa6c6f6/packages/server/src/automation.ts">workflow execution</a> separately from the originating row edit.</p>
+<h3 id="sdk-whiteboard">Whiteboard</h3>
+<p><strong>Keep</strong> the <a href="https://github.com/levanify/agent-whiteboard-sdk/blob/b62fd521b02d0cca215466a478da50b7c27c98ec/packages/server/src/boards.ts#L560">object-aware conflict guard</a>, role checks, undo and snapshots. Share compatibility tests with Tables, especially for <a href="https://github.com/levanify/agent-whiteboard-sdk/blob/b62fd521b02d0cca215466a478da50b7c27c98ec/packages/server/src/kit.ts">Kit metadata</a>. The board’s distinct geometry and conflict logic should remain local.</p>
+<p><strong>Change</strong> preview and callback evolution. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/whiteboard.js#L246">The Kit panel</a> matches preview and snapshot revisions. Preserve that rule when moving the panel to Whiteboard. Test independent moves, overlapping edits, stale images, private notes, permission loss and live reconnection. Measure image generation and payload cost at realistic board sizes.</p>
+<h3 id="sdk-video">Video</h3>
+<p><strong>Keep</strong> the <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/actions.ts#L44">shared actions</a>, server-side roles, <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/store.ts#L219">revision-guarded export</a> and ability to start a render outside a long MCP request.</p>
+<p><strong>Change</strong> mutation deduplication and job durability before scaling render workers. <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/actions.ts#L90">Running and failure state</a> lives in the process. A restart can lose progress and multiple processes have separate busy flags. Persist job ID, revision, status and retry state. Allow only the correct revision to attach its export. Replace the fixed <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/src/mcp.ts#L24">studio-v1 URI</a> on incompatible changes, and test opening an old panel after upgrade.</p>
+<h3 id="sdk-brain">Brain</h3>
+<p><strong>Keep</strong> <a href="https://github.com/levanify/agent-brain-sdk/blob/9fb45522e711ab44019258d0074008aa89735f8b/src/core/db.ts#L17">brain-scoped SQL</a>, original evidence, <a href="https://github.com/levanify/agent-brain-sdk/blob/9fb45522e711ab44019258d0074008aa89735f8b/src/core/search.ts">retrieval</a> and separate <a href="https://github.com/levanify/agent-brain-sdk/blob/9fb45522e711ab44019258d0074008aa89735f8b/src/server/worker.ts">worker</a> processing. Preserve provenance instead of treating generated claims as source text.</p>
+<p><strong>Change</strong> result contracts for sources, passages, warnings, pagination and follow-up IDs. Keep prose useful for a model and add structured metadata for applications. Treat <a href="https://github.com/levanify/agent-brain-sdk/blob/9fb45522e711ab44019258d0074008aa89735f8b/src/core/audit.ts#L5">audit notes</a> as business events, and add read and denial coverage separately. Load-test large brains, pending parser work and additional worker concurrency before multiplying workers.</p>
+<h3 id="sdk-memory">Memory</h3>
+<p><strong>Keep</strong> the independent <a href="https://github.com/levanify/agent-memory-sdk/blob/f86d13e57b9343b8b53c5dd29f275e8b91b7daa1/src/server/callers.ts#L48">personal delegation check</a>, <a href="https://github.com/levanify/agent-memory-sdk/blob/f86d13e57b9343b8b53c5dd29f275e8b91b7daa1/src/core/engine.ts#L60">connection view and per-user writer</a>, compact three-tool surface, mute behavior and separation from shared Home search.</p>
+<p><strong>Change</strong> how private results are represented and monitored. Use structured IDs in <a href="https://github.com/levanify/agent-memory-sdk/blob/f86d13e57b9343b8b53c5dd29f275e8b91b7daa1/src/server/mcp.ts#L30">recall</a> and a privacy-specific telemetry policy. Trace an access decision or operation without retaining facts, queries or inferred topics. Verify organization switching, mute, forget and restoration across clients. Keep deliberate sharing into a document or Brain as a separate user decision.</p>
+<h3 id="sdk-doc-parser">Doc Parser</h3>
+<p><strong>Keep</strong> the <a href="https://github.com/levanify/agent-doc-parser-sdk/blob/b90b1cac118427866f2ae7b35961cd084098c78b/packages/client/src/index.ts#L91">small client</a>, external worker pool, clear unreadable/unavailable/refused outcomes and <a href="https://github.com/levanify/agent-doc-parser-sdk/blob/b90b1cac118427866f2ae7b35961cd084098c78b/compose.yaml">Redis-backed deployment</a>. The parser is an internal dependency. Exposing it as another general chat tool would add little value.</p>
+<p><strong>Change</strong> capacity governance. Bound file size and in-flight work per tenant before submission, carry a job reference through polling and propagate cancellation where supported. The <a href="https://github.com/levanify/agent-doc-parser-sdk/blob/b90b1cac118427866f2ae7b35961cd084098c78b/docs/design.md">design</a> uses a shared service key. Keep file authorization at the originating product and introduce workload identity or isolated pools for deployments needing stronger accounting. Test partial extraction, a worker disappearing, sustained overload and one large tenant competing with smaller jobs.</p>
+<h3 id="sdk-kanban">Kanban</h3>
+<p><strong>Keep</strong> project history, optimistic revisions and scoped retry identifiers. Preserve direct operation and the Access-backed server. The standalone suite passed eight tests and its browser check. An MCP probe saw six reader tools and eight writer tools. Zero passed the reviewed gateway’s v1 metadata parser.</p>
+<p><strong>Change</strong> the <a href="https://github.com/levanify/agent-kanban-sdk/blob/c2c22cbe61cdda981f94f8ed46a89f00da158d9b/src/tools.ts">operation declarations</a> so Kit can classify reads, commits and inbox mutations. Require an expected revision and request ID for delegated commits. Verify assignment beyond the first 1,000 directory entries, keep inbox data out of Home, and distinguish a board task from its external links. Test a packaged server with Kit on 4600 and a separate Kanban port.</p>
+<h3 id="sdk-crm">CRM</h3>
+<p><strong>Keep</strong> the <a href="https://github.com/levanify/agent-crm-sdk/blob/c16c844a4779e709672a65dc053fddec3c74131e/src/store.ts">transactional store</a> as the authority for current roles, deal teams, private tasks and receipts. One interaction and an optional follow-up can commit together. The standalone suite passed 15 tests and its browser smoke test. An HTTP MCP probe saw 16 editor tools and six viewer tools, all recognized by the v1 parser. Identical replay succeeded, changed input under the same key failed and a viewer could not force a write.</p>
+<p><strong>Change</strong> the managed authentication boundary. Bind one CRM workspace to one Access organization. Use explicit member mappings and intersect delegated and local privileges on every operation. The <a href="https://github.com/levanify/agent-crm-sdk/blob/c16c844a4779e709672a65dc053fddec3c74131e/src/tools.ts">standalone catalog</a> already prefixes names. Offer unprefixed actions at the managed endpoint so Kit prefixes each exactly once. Bound record scans before expanding beyond small pilots. Rehearse the offline privacy review on a copy before connecting historical records.</p>
+<p><strong>Prove the workflow.</strong> Create an approved shared Kanban task with a reference to a restricted CRM deal. Only CRM may reveal the current deal, after authenticating the viewer. Verify a board-only viewer sees no preview. On a lost board reply, reconcile the task without creating a second CRM interaction. Do not copy notes or deal values to board content, telemetry or Home.</p>
+</section><section id="apps"><div class="num">Part 08</div><h2>MCP Apps and host compatibility</h2><p><strong>Recommendation.</strong> Keep Home in Kit. Give each product ownership of its specific view, structured payload, actions and tests. Start with the four <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/index.ts#L32">Kit-built panels</a>. A practical intermediate step is to publish their view bundles with the product while Kit still serves them. The long-term goal is the same product-owned MCP App working directly and through Kit. Avoid reimplementing business rules in the gateway.</p>
+<p><strong>What to share.</strong> One small bridge or supported MCP Apps library should handle initialization, capability negotiation, request correlation, timeout and teardown, host context, sizing, retry classification and accessibility. Keep rendering local to the product. Today <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/bridge.js#L270">Kit</a>, <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/workspace.html#L197">Home</a>, <a href="https://github.com/levanify/agent-sites-sdk/blob/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0/packages/core/src/mcp/preview/view.ts#L134">Sites</a> and <a href="https://github.com/levanify/agent-video-sdk/blob/9a69467c856c4cd51f261be1516a9516ec4f0b05/public/panel.html#L174">Video</a> have distinct implementations. Wrap host-specific extensions in adapters. Preserve the product’s CSP and metadata. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/views.ts#L31">The current display wrapper</a> replaces the nested OpenAI view block, so a future product hint could disappear. Merge understood fields deliberately and check both direct and gateway renderings.</p>
+<p><strong>How to degrade safely.</strong> A host may offer tools alone, tools with a read-only resource, or interactive callbacks. Always return enough text for the user to continue. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/workspace.html#L135">Home</a> uses a message capability to ask chat to open an item. Keep a visible manual fallback and use structured open targets from trusted product declarations. Treat file names, text and retrieved data as untrusted content. A title must never become authority to execute a write. Render a separate confirmation for high-impact actions.</p>
+<p>A <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/bridge.js#L217">Tables or Whiteboard poll</a> can recheck access while a user edits. Brain and Memory rely on subsequent actions or refresh in their current scripts. Define an explicit policy for clearing stale data when a grant expires, on foregrounding and on teardown. Keep unsaved user text recoverable without retaining unauthorized product content. Host-cached copies already delivered cannot be remotely erased by the gateway.</p>
+<h3>Follow a Tables panel across a host boundary</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Message or event</th>
+  <th>Who owns the next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 · <code>tools/list</code></td>
+  <td><a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/products.ts#L370">Kit</a> advertises <code>tables_read_base</code> with <code>_meta.ui.resourceUri</code>. Today the URI includes a digest of the shared shell, bridge and Tables script. Product-owned views are checked against their registered URI prefix.</td>
+</tr>
+<tr>
+  <td>2 · <code>tools/call</code> and <code>resources/read</code></td>
+  <td>The host calls the tool and can fetch its view independently. <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/server.ts#L115">Kit</a> authorizes access and returns the HTML resource with its content security policy. The host controls caching, placement and frame isolation.</td>
+</tr>
+<tr>
+  <td>3 · <code>ui/initialize</code></td>
+  <td>The <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/bridge.js#L307">panel bridge</a> negotiates capabilities, announces initialization, receives input, result and host context notifications and reports size. In an owned host, associate each frame with its originating session, resource and allowed calls.</td>
+</tr>
+<tr>
+  <td>4 · A user edits a value</td>
+  <td>The <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/src/apps/tables.js#L12">Tables script</a> sends <code>tables_edit_base</code> through the bridge to the host. The host enforces its own approval policy and calls Kit. Kit and Tables repeat their checks. The panel never needs product credentials.</td>
+</tr>
+<tr>
+  <td>5 · A result or teardown arrives</td>
+  <td>On success the view refreshes data. Preserve unsaved input through a conflict. Treat an unknown outcome separately from a definite refusal. A closed frame must stop polling and discard late messages.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to roll out a new view.</strong> Ship an immutable URI for each incompatible bundle, retain the previous release through the supported overlap window and keep old callbacks callable only under their original validated contract. Check that an old URI still resolves on every replica. A hash prevents cache collisions but does not retain old content. If the view is unavailable, offer a fresh open by object ID, preserve any unsaved draft locally and require confirmation before a new write. When moving a Kit-built view into a product, serve both URI namespaces during migration and compare task results in direct and gateway modes.</p>
+<h3>Host acceptance matrix</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Surface</th>
+  <th>Verify separately on each supported build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Claude Desktop</td>
+  <td>Remote sign-in, read-only tools, Home, plain and qualified callbacks, inline dimensions, edits, text-only fallback and reconnect. A Claude Code test is independent evidence.</td>
+</tr>
+<tr>
+  <td>Codex app</td>
+  <td>Marketplace and direct MCP setup, OAuth refresh, structured data, hidden app-only tools, callback permissions, size changes and reopen after host restart. The Harness Codex app-server adapter is a different surface.</td>
+</tr>
+<tr>
+  <td>ChatGPT</td>
+  <td>Eligible workspace’s custom app setup, scopes and actual action policy, UI entry points, placement, manual fallback, callbacks and reconnect. Test separately from Codex.</td>
+</tr>
+<tr>
+  <td>Demo + Harness</td>
+  <td>Same MCP discovery and product effects for equivalent grants. If implementing an MCP Apps host, isolate frames and exercise resource reading, message checks, callback allowlists, late responses and teardown in the browser.</td>
+</tr>
+<tr>
+  <td>Tools-only client</td>
+  <td>Complete a task by ID with no UI resource, no host-specific extension and no dependency on a message being sent back to chat.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For all interactive hosts also verify an old resource URI after deployment, missing metadata, identical retry after a lost reply, revocation while typing and denial of unrelated callbacks. Keep a matrix by client, version, operating system and capability with observed results and dates. The <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/README.md">gateway README</a> and <a href="https://github.com/levanify/agent-kit/blob/318b83d3264d95c47d9acea76e5db3918d9b5835/docs/office-pilot.md">acceptance checklist</a> distinguish browser simulation from real host validation. This review does not certify native host support.</p>
+</section><section id="roadmap"><div class="num">Part 09</div><h2>Delivery order</h2><div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Order</th>
+  <th>Small, independently reviewable change</th>
+  <th>Exit condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>Preserve the gateway probes as regression tests. Replace merge-only routing, detect alias ambiguity, prevent silent truncation and qualify retry instructions.</td>
+  <td>Warm and cold deployments agree. No retired dispatch, ambiguous callback or false-complete discovery.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Introduce an optional action outcome and retry schema. Instrument Kit and one product, preferably Tables, end to end.</td>
+  <td>A lost response, retry and one committed effect reconcile to the same logical operation.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Align deployment pins, add Kit registration and replace demo chat’s product connections.</td>
+  <td>Tables-only demo works through one consent. Old chats cannot gain access accidentally.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Move the guided story to Kit MCP and update assertions, approvals, product indicators and degraded behavior.</td>
+  <td>No direct agent fallback. All seven product contracts can coexist, including opt-in Memory.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Roll out product audit and panel contracts one SDK at a time. Add old/new release tests, real-host checks and discovery budgets.</td>
+  <td>A product can release independently without requiring a simultaneous gateway or UI update.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Benchmark, then address observed storage or worker limits.</td>
+  <td>Operational limits, restore procedures and customer-facing SLOs are tested per deployment profile.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>First proposed PR.</strong> Keep the change small enough to review in one sitting. Add regression tests for catalog replacement, unknown contract versions, duplicate aliases and cursor handling to the gateway. Correct the cache and dispatch behavior under the existing version-1 contract. After the first instrumentation change, put the demo’s Tables-only path behind an explicit Kit configuration. These steps do not require merging the repositories, replacing every database or introducing a new plugin runtime.</p>
+</section><section id="evidence"><div class="num">Part 10</div><h2>Evidence and limits</h2><h3>What ran</h3>
+<p>I used disposable copies of the source revisions below, synthetic people and isolated stores. The local runs used Node 24.22.3, Bun 1.5.0 for Office, a temporary PostgreSQL 16 container for Office and Chromium for browser checks. The combined fixture joined the two existing pilots and called the real Harness connection resolver and temporary credential proxy. In this fixture a test MCP client played the role of the provider. No model generated the requests.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Check</th>
+  <th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Gateway configuration</td>
+  <td>All <strong>127</strong> nonempty subsets of the seven known products parsed with exactly the selected endpoints. This checks configuration only. It does not install every combination.</td>
+</tr>
+<tr>
+  <td>Nine-product configuration exercise</td>
+  <td>In an isolated copy of the same Kit revision, I added just the two catalog entries and product names. All <strong>511</strong> nonempty selections parsed with exactly the chosen endpoints. This tests the configuration parser only. Kanban and CRM still need their own managed integrations.</td>
+</tr>
+<tr>
+  <td>Seven-product composition</td>
+  <td>The Harness resolver returned one target. A client using its temporary proxy and a separate OAuth client saw the same <strong>101 distinct names</strong> with equivalent permissions. The first created a Tables base. The second reopened it by ID. Metadata, the Tables panel resource, replay and local proxy revocation were checked separately. This checks the proposed integration boundary. The demo itself still uses its existing implementation.</td>
+</tr>
+<tr>
+  <td>Expanded pilot</td>
+  <td>Passed cross-client Tables replay, conflicts and undo, board movements and conflicts, Video isolation and panel edits, Brain evidence and deduplication, viewer restrictions, personal Memory consent, mute, person and organization isolation.</td>
+</tr>
+<tr>
+  <td>Office and Sites pilot</td>
+  <td>Passed browser sign-in, OAuth discovery and PKCE, embedded spreadsheet, deck and document edits, restart, token refresh, stale edits, sharing and downgrade, Sites preview, disable and re-enable, and independent revocation. Publication scope was enabled here.</td>
+</tr>
+<tr>
+  <td>Gateway tests</td>
+  <td>Type checking and <strong>44 of 44</strong> tests passed using Playwright’s matching headless Chromium. Earlier runs with the system Chromium had variable timeouts and a polling assertion failure. All 18 panel cases also passed separately on the matching browser. Keep timing and backoff checks in CI.</td>
+</tr>
+<tr>
+  <td>Harness</td>
+  <td><strong>139 passed</strong> across core, server and the gateway and schema adapter tests. Live provider and desktop integrations remain unverified.</td>
+</tr>
+<tr>
+  <td>Access</td>
+  <td>Initially 263 passed, 11 skipped and one CLI timeout, with a Node suite setup failure. Rerunning the two affected files with pinned pnpm and a longer timeout passed all eight tests in those files. The Access PostgreSQL and Share dialog paths need separate validation.</td>
+</tr>
+<tr>
+  <td>Doc Parser</td>
+  <td>All <strong>14</strong> client tests passed. Full conversion workers and production queues were outside this exercise.</td>
+</tr>
+<tr>
+  <td>Focused diagnostics</td>
+  <td>Six gateway probes with fixture products exposed stale dispatch, changed requirements, page truncation, callback collisions, cached availability and logging coverage. A separate test against the Video service in memory confirmed two comments after identical submissions. A diagnostic completing successfully can demonstrate a defect.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How to reproduce and interpret the evidence</h3>
+<p>Start from the revisions below in sibling checkouts. Follow the gateway workflow to install dependencies and build Office, then run <code>pnpm check</code>, <code>pnpm pilot</code> and <code>pnpm suite</code> from Agent Kit. The companion probe archive contains the additional fixtures for this review, setup notes and expected observations. Source links are pinned to the reviewed revisions and require repository access.</p>
+<p>Seven of the eight gateway pilot dependency pins matched the workspace. Office was at <code>a9d526341</code> in the workspace, while the pilot file named <code>fbc77b894</code>. Use the workspace revisions for a direct comparison. These runs do not cover the entire Office test factory, a full video render, inference quality, a production identity deployment or live vendor apps.</p>
+<h3>Source snapshots</h3>
+
+<p>The review covers the source and tests of twelve SDKs, the gateway, demo and docs at the pinned revisions below. It focuses on integration boundaries, failures, growth and independent deployment. It is not a line-by-line review of every document engine, a production capacity measurement, a security assessment, or a live test of third-party desktop applications. No customer data, real provider keys or public deployments were needed for these checks.</p>
+<div class="revisions"><a href="https://github.com/levanify/agent-kanban-sdk/tree/c2c22cbe61cdda981f94f8ed46a89f00da158d9b">agent-kanban-sdk<code>c2c22cbe6</code></a><a href="https://github.com/levanify/agent-crm-sdk/tree/c16c844a4779e709672a65dc053fddec3c74131e">agent-crm-sdk<code>c16c844a4</code></a><a href="https://github.com/levanify/agent-access-sdk/tree/ed6c0dc9d8d7325bfafeedbe3ddfb56247258fe6">agent-access-sdk<code>ed6c0dc9d</code></a><a href="https://github.com/levanify/agent-brain-sdk/tree/9fb45522e711ab44019258d0074008aa89735f8b">agent-brain-sdk<code>9fb45522e</code></a><a href="https://github.com/levanify/agent-doc-parser-sdk/tree/b90b1cac118427866f2ae7b35961cd084098c78b">agent-doc-parser-sdk<code>b90b1cac1</code></a><a href="https://github.com/levanify/agent-harness-sdk/tree/13df9454549342887d0fdfb633f4e6451f8809aa">agent-harness-sdk<code>13df94545</code></a><a href="https://github.com/levanify/agent-kit/tree/318b83d3264d95c47d9acea76e5db3918d9b5835">agent-kit<code>318b83d32</code></a><a href="https://github.com/levanify/agent-kit-demo-app/tree/e1f564957256eec66030fa17142a45bfb3c9e1ea">agent-kit-demo-app<code>e1f564957</code></a><a href="https://github.com/levanify/agent-kit-docs/tree/313a4f90ebe33229c0d178b62705b4268155ce35">agent-kit-docs<code>313a4f90e</code></a><a href="https://github.com/levanify/agent-memory-sdk/tree/f86d13e57b9343b8b53c5dd29f275e8b91b7daa1">agent-memory-sdk<code>f86d13e57</code></a><a href="https://github.com/levanify/agent-office-sdk/tree/a9d526341616369c76b7213223d7492321c19ead">agent-office-sdk<code>a9d526341</code></a><a href="https://github.com/levanify/agent-sites-sdk/tree/1f22c9843ca3ccacdf5d8263d45a3457b59f97a0">agent-sites-sdk<code>1f22c9843</code></a><a href="https://github.com/levanify/agent-tables-sdk/tree/cbcb056ab83842fec71c8f11f8a149122aa6c6f6">agent-tables-sdk<code>cbcb056ab</code></a><a href="https://github.com/levanify/agent-video-sdk/tree/9a69467c856c4cd51f261be1516a9516ec4f0b05">agent-video-sdk<code>9a69467c8</code></a><a href="https://github.com/levanify/agent-whiteboard-sdk/tree/b62fd521b02d0cca215466a478da50b7c27c98ec">agent-whiteboard-sdk<code>b62fd521b</code></a></div>
+</section></main></div>
+<script>
+const sections=Array.from(document.querySelectorAll('section')),links=Array.from(document.querySelectorAll('nav a'))
+function mark(){let i=0;sections.forEach((s,n)=>{if(s.getBoundingClientRect().top<130)i=n});links.forEach((a,n)=>a.classList.toggle('current',n===i))}
+window.addEventListener('scroll',mark,{passive:true});mark()
+</script></body></html>
