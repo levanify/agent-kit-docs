@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 1398058dcf395fee -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 904aec3fedb74e41 -->
 
 # Mail: everything it offers
 
-Version 0.1.0: 20 endpoints, 16 functions, 3 commands. [About Mail](/sdks/mail)
+Version 0.2.0: 20 endpoints, 16 functions, 3 commands. [About Mail](/sdks/mail)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-mail-sdk/blob/main/catalogue.json) names them.
 

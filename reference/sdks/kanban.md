@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 6c991017f17e3577 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 418f03f0fbc94696 -->
 
 # Kanban: everything it offers
 
-Version 0.3.0: 11 tools, 18 endpoints, 45 functions, 2 commands, 28 panels. [About Kanban](/sdks/kanban)
+Version 0.4.0: 11 tools, 19 endpoints, 47 functions, 2 commands, 28 panels. [About Kanban](/sdks/kanban)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-kanban-sdk/blob/main/catalogue.json) names them.
 
@@ -32,6 +32,7 @@ Agents call these over MCP. Through Agent Kit each name begins with `kanban_`.
 
 What the server answers: your own code, its own pages, and signing in.
 
+- `GET /healthz`
 - `GET /favicon.ico`
 - `GET /app.js`
 - `GET /style.css`
@@ -55,105 +56,29 @@ What the server answers: your own code, its own pages, and signing in.
 
 What the packages export.
 
-### `Kanba`
-
 - `Kanban`
-
-### `KanbanErro`
-
 - `KanbanError`
-
-### `requireTha`
-
 - `requireThat`
-
-### `chang`
-
 - `change`
-
-### `edi`
-
 - `edit`
-
-### `filter`
-
 - `filters`
-- `text`
-- `column`
-- `kind`
-- `priority`
-- `assignee`
-- `label`
-- `cycle`
-- `parent`
-- `blocked`
-- `overdue`
-- `archived`
-- `dueBy`
-- `closed`
-
-### `i`
-
 - `id`
-
-### `ke`
-
 - `key`
-
-### `default`
-
 - `defaults`
-
-### `selec`
-
 - `select`
-
-### `repor`
-
 - `report`
-
-### `Kanban.clos`
-
+- `Kanban.open`
+- `Kanban.ping`
 - `Kanban.close`
-
-### `Kanban.fo`
-
 - `Kanban.for`
-
-### `workspace.ge`
-
 - `workspace.get`
-
-### `workspace.commi`
-
 - `workspace.commit`
-
-### `workspace.concern`
-
 - `workspace.concerns`
-
-### `workspace.unrea`
-
 - `workspace.unread`
-
-### `workspace.inbo`
-
 - `workspace.inbox`
-
-### `workspace.markRea`
-
 - `workspace.markRead`
-
-### `workspace.lis`
-
 - `workspace.list`
-
-### `workspace.searc`
-
 - `workspace.search`
-
-### `workspace.histor`
-
 - `workspace.history`
 
 ### `edit`
@@ -168,6 +93,22 @@ What the packages export.
 - `move`
 - `archive`
 - `comment`
+
+### `filter`
+
+- `text`
+- `column`
+- `kind`
+- `priority`
+- `assignee`
+- `label`
+- `cycle`
+- `parent`
+- `blocked`
+- `overdue`
+- `archived`
+- `dueBy`
+- `closed`
 
 ## Commands
 

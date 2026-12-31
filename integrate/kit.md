@@ -17,6 +17,20 @@ pnpm agent-access permit tables --to "Acme" --scopes read,write
 
 Start Kit with `kit.env` following the [installation guide](https://github.com/levanify/agent-kit/blob/main/docs/installation.md). Permits take effect immediately. You can also manage permits—including per-group permits—from the **Products** page of an organization in Access.
 
+### Permit a product for everybody {#everybody}
+
+If people make their own organizations, you don't have to permit a product for each of them:
+
+```sh
+pnpm agent-access standard tables --scopes read,write             # every organization made from now on
+pnpm agent-access standard tables --scopes read,write --existing  # also those that are there already
+pnpm agent-access standard tables --scopes none                   # stop for new ones
+```
+
+You can still change or end the permit of one organization. `--existing` also gives the product back to organizations where you had ended it.
+
+### Add another product
+
 Kit doesn't keep its own product registry. To add another product, connect it in Access and grant a permit—Kit picks it up right away with no config changes or restarts.
 
 ## Connect a chat app

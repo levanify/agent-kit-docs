@@ -34,18 +34,26 @@ const offers: Catalogue = readCatalogue(
   JSON.stringify({
     tools: { edit_base: ["a: b"] },
     endpoints: { "POST /v1/:a{x|y}": ["a: b"] },
-    functions: { "one makeOne": ["a: b"], "two makeTwo": ["a: b"] },
+    functions: {
+      Base: ["a: b"],
+      "Base.open": ["a: b"],
+      "one makeOne": ["a: b"],
+      "two makeTwo": ["a: b"],
+    },
     panels: { edit_base: ["a: b"] },
   }),
 );
 test("a page lists what the catalogue has, and leaves out kinds that have nothing", () => {
   const text = page("tables", "1.2.3", offers, { edit_base: "Changes <b>, 5% | of [it]." });
-  assert.match(text, /Version 1\.2\.3: 1 tool, 1 endpoint, 2 functions, 1 panel\./);
+  assert.match(text, /Version 1\.2\.3: 1 tool, 1 endpoint, 4 functions, 1 panel\./);
   assert.match(text, /begins with `tables_`/);
   // Texts of others stay text: no markup, no new column, no version.
   assert.match(text, /\| `edit_base` \| Changes &#60;b&#62;, 5&#37; &#124; of &#91;it&#93;\. \|/);
   assert.ok(text.includes("- `POST /v1/:a{x|y}`"));
-  assert.match(text, /### `one`\n\n- `makeOne`/);
+  assert.match(
+    text,
+    /What the packages export\.\n\n- `Base`\n- `Base\.open`\n\n### `one`\n\n- `makeOne`/,
+  );
   assert.match(text, /### `two`\n\n- `makeTwo`/);
   assert.doesNotMatch(text, /## Commands/);
 });
@@ -57,7 +65,7 @@ test("an SDK without a catalogue still has a page", () => {
     { id: "tables", version: "1.2.3", offers },
     { id: "sites", version: "2.0.0", offers: undefined },
   ]);
-  assert.match(all, /\| \[Tables\]\(\.\/tables\) \| 1\.2\.3 \| 1 \| 1 \| 2 \| +\| 1 \|/);
+  assert.match(all, /\| \[Tables\]\(\.\/tables\) \| 1\.2\.3 \| 1 \| 1 \| 4 \| +\| 1 \|/);
   assert.match(all, /\| \[Sites\]\(\.\/sites\) \| 2\.0\.0 \| no list yet \|/);
 });
 test("a change of one letter breaks the seal", () => {

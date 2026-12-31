@@ -12,11 +12,11 @@ Move on to a server once the output is good enough to send to a colleague.
 
 [Deploy Access, Kit, and those two products to a server](./deploy). Before inviting anyone else, verify three things:
 
-1. Restore a backup from scratch.
+1. Restore [a backup](./data#backups) from scratch.
 2. Sign in as a second user, share an item, and revoke sharing.
 3. Remove that user in Access and confirm they lose access everywhere within a minute.
 
-The server starts fresh—items you created on your local machine won't transfer automatically.
+The server starts fresh—items you created on your local machine won't transfer automatically. This is also the moment to [choose where the data goes](./data), because changing it later is hard.
 
 ## 3. Onboard your team
 
@@ -50,4 +50,4 @@ Adding the next product takes one command and a [permit](./kit#start-it). Nobody
 
 ## Leaving Agent Kit
 
-All of your work stays in standard files and databases on your own servers. Office exports standard Excel, Word, and PowerPoint files, and Tables exports CSV and Excel. Underlying databases are standard SQLite and Postgres that any compatible tool can open. Revoke permits in Access, and agents lose access immediately.
+All of your work stays in standard files and databases on your own servers. Office exports standard Excel, Word, and PowerPoint files, and Tables exports CSV and Excel. The databases are Postgres, and SQLite in Access and Sites if you chose no server. Tools for Postgres can open what is on a Postgres server. Revoke permits in Access, and agents lose access immediately.

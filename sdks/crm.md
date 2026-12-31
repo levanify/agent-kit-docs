@@ -25,6 +25,7 @@ Agents never see more than the user they act for.
 
 ## Limitations
 
-- Designed for small teams running on a single server.
+- Designed for small teams.
+- Several copies of the server need a [Postgres server](/integrate/data). The built-in database is for one, and also refuses the commands `pnpm member` and `pnpm privacy` while CRM runs.
 - Pipeline stages are fixed, and records are archived rather than permanently deleted.
 - No built-in calendar or email sync.

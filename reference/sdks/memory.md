@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: a7bc7f179590711a -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 594d3c68e4324fd4 -->
 
 # Memory: everything it offers
 
-Version 0.9.0: 3 tools, 28 endpoints, 6 functions, 17 commands, 1 panel. [About Memory](/sdks/memory)
+Version 0.10.0: 3 tools, 28 endpoints, 6 functions, 17 commands, 1 panel. [About Memory](/sdks/memory)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-memory-sdk/blob/main/catalogue.json) names them.
 
@@ -57,20 +57,9 @@ What the server answers: your own code, its own pages, and signing in.
 
 What the packages export.
 
-### `MemoryClien`
-
 - `MemoryClient`
-
-### `MemoryHttpErro`
-
 - `MemoryHttpError`
-
-### `conversatio`
-
 - `conversation`
-
-### `signI`
-
 - `signIn`
 
 ### `server:`

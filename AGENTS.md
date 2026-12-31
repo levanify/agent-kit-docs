@@ -17,6 +17,7 @@ pnpm check                          # before you are done. CI runs the same
 | --- | --- |
 | Start with the demo or an agent | `start/` |
 | How the parts work together | `integrate/` |
+| Databases, files, backups, and how to go back | `integrate/data.md`. Other pages link to it and do not repeat it. The order of an upgrade is in `project/releases.md` |
 | One SDK: what it is for, its limits, links to its documents | `sdks/<id>.md`. How to use it in detail belongs in the repository of the SDK |
 | The version of an SDK | `versions.json`, by `pnpm versions`. In a page write `%tables%` for the version of Tables |
 | What an SDK offers | `catalogue.json` in its repository. `pnpm reference` writes `reference/sdks/` from it |

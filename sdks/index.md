@@ -23,6 +23,7 @@ Every SDK runs independently. Combine them with Access for single sign-in, and c
 ## What every SDK shares
 
 - **Self-hosted by default.** Everything you create stays on your servers. Model providers only see what you explicitly send to them.
+- **No database to install.** Every product except Office has its database built in, and [can use a Postgres server](/integrate/data) instead.
 - **No AI key required to start.** Adding a model key unlocks chat in Harness, automatic labels and facts in Brain, fact extraction in Memory, and AI fields in Tables.
 - **Flexible sign-in.** Run solo with an owner key, share with a team via Access, or plug into your own app's authentication.
 - **Least-privilege agents.** An agent can never see or do more than the user it acts for.

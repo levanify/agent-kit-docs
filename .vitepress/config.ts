@@ -37,6 +37,7 @@ const MENU = [
       { text: "Build your own product", link: "/integrate/your-product" },
       { text: "Connect a single product", link: "/integrate/agents" },
       { text: "Deploy to a server", link: "/integrate/deploy" },
+      { text: "Data and backups", link: "/integrate/data" },
       { text: "Roll out to a team", link: "/integrate/roll-out" },
       { text: "Troubleshooting", link: "/integrate/troubleshooting" },
     ],

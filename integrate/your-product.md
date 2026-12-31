@@ -42,4 +42,6 @@ To bring an existing service into Agent Kit:
 3. Add contract checks that fail if a tool schema change would break existing callers.
 4. Report agent actions to Access so administrators have a complete audit trail.
 
+If your product needs a database, [`@agent-kit/database`](https://github.com/levanify/agent-kit/blob/main/docs/database.md) gives it what ours use: Postgres built in or on a server with the same SQL, migrations that run once, and large files in the database or in a bucket. It isn't on npm. Take `agent-kit-database-….tgz` from the [release of Kit](https://github.com/levanify/agent-kit/releases/tag/v%kit%). The template doesn't use it yet: it keeps its data in a SQLite file.
+
 Read the [product contract](https://github.com/levanify/agent-kit/blob/main/docs/product-contract.md) for the full specification. [Agent Video](https://github.com/levanify/agent-video-sdk) is the smallest complete reference implementation.

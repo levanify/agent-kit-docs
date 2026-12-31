@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: c5782dd330ce3c5e -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 03961a25d405e855 -->
 
 # Agent Kit: everything it offers
 
-Version 0.1.0: 3 tools, 3 endpoints, 10 functions, 1 command, 1 panel. [About Agent Kit](/integrate/kit)
+Version 0.2.0: 3 tools, 3 endpoints, 17 functions, 1 command, 1 panel. [About Agent Kit](/integrate/kit)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-kit/blob/main/catalogue.json) names them.
 
@@ -56,6 +56,19 @@ What the packages export.
 ### `@agent-kit/product/testing`
 
 - `showPanel`
+
+### `@agent-kit/database`
+
+- `openDatabase`
+- `roleStep`
+- `isSqlite`
+- `FILES_STEP`
+- `openFiles`
+- `bucketFrom`
+
+### `@agent-kit/database/testing`
+
+- `testDatabase`
 
 ## Commands
 

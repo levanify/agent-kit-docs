@@ -26,9 +26,41 @@ Each SDK's README covers installation. To check out a specific release, clone it
 git clone --branch v%tables% --depth 1 https://github.com/levanify/agent-tables-sdk.git
 ```
 
-## Before you upgrade
+## The demo {#the-demo}
 
-**Back up your data and verify that you can restore it.** Most products run automatic database migrations on startup, and older versions won't be able to read a migrated database.
+The [demo](/start/quick-start) %demo% and its setup program install the version before of most products, such as Access 0.3, Kit 0.1, and Tables 0.9. [`kit/pins.json`](https://github.com/levanify/agent-kit-demo-app/blob/main/kit/pins.json) has the full list. Agents have the same tools in both, and products keep their data differently: in the demo, Tables, Whiteboard, Kanban, CRM, Video, and Harness still use SQLite files. What these pages say about Postgres is for the versions in the table above.
+
+## Upgrade {#upgrade}
+
+1. **[Make a backup](/integrate/data#backups) of everything, and verify that you can restore it.** Most products change their database when a new version starts, and the older version can't read it after that.
+2. Upgrade **Access first, then Kit, then the products** one at a time.
+3. After each one, sign in and open something that was there before.
+4. If something is wrong, [go back to the version before](/integrate/data#go-back).
+
+### Upgrading to the releases of 31 December 2026
+
+**Tables, Whiteboard, Harness, Kanban, CRM, Video, and Mail now keep their data in Postgres.** Usually you only have to make a backup: your data moves by itself at the first start. Read [how it moves](/integrate/data#from-sqlite) first, because that is also the moment to choose a Postgres server.
+
+What else is different when you run them:
+
+- **Only one process can use a built-in database.** Before, a script could work on the SQLite file while the server was running. Now that needs a Postgres server.
+- **Access, Brain, Memory, and Sites open at most 5 connections to Postgres**, no longer 10. You can [set another number](/integrate/data#use-a-postgres-server).
+- **Brain and Memory no longer destroy their built-in database** when two containers open it at once, for example during an update. The second one is refused.
+- **Access no longer prints an `OWNER_KEY` that you set yourself.** If you ran it on your own computer with that setting, the key is in its old logs. Delete them, or set a new key.
+- **Access can give a product to every new organization.** See [Permit a product for everybody](/integrate/kit#everybody).
+- **Mail ties a mailbox to the organization it was connected for.** Whoever leaves that organization can't open it anymore.
+
+If your own code uses the packages, some calls now give a promise or take an opened database:
+
+| Package | What changed |
+| --- | --- |
+| Tables | `createTables` takes `database: await openStore({ url })` |
+| Whiteboard | `await createWhiteboard(…)` |
+| Video | `await createVideo(…)`, and `await` its `close` |
+| Kanban | `await Kanban.open(place)` instead of `new Kanban(place)`. Write `await` before each call of a workspace |
+| Harness | `createHarnessServer` takes an opened `database`. `sqliteStore` is now `postgresStore`. Install `agent-kit-database` from the release too |
+
+The changelog of each repository has the rest.
 
 ### Upgrading to Agent Kit 0.1 and Access 0.3
 

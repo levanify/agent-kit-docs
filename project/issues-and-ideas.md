@@ -7,8 +7,18 @@ Rough edges you might hit when running multiple SDKs together, along with curren
 | Scope | Issue | Workaround |
 | --- | --- | --- |
 | **All** | Packages aren't published to npm yet | Install tarballs from GitHub Releases or from a local checkout. Don't install `create-agent-kit` from npm—that package belongs to someone else |
-| **Office** | Requires Bun and Postgres, while other products only need Node | The demo and setup script handle both automatically with Docker |
+| **Office** | Requires Bun and a Postgres server, while other products only need Node | The demo, the setup program, and Office's own container bring both |
+| **Office** | On a Postgres server of your own, a new database can only be set up by a superuser. Otherwise it stops with "permission denied for schema door" | Use a superuser for the first start, or the Postgres in Office's container |
 | **Doc Parser** | Downloads several gigabytes and needs ~8 GB RAM; strict corporate proxies can cause the download to hang silently | Set `HF_HUB_DISABLE_XET=1`, or point at a Doc Parser running elsewhere |
+
+## Data
+
+| Scope | Issue | Workaround |
+| --- | --- | --- |
+| **Tables, Whiteboard, Harness** | Only one copy of the server can run, also with a Postgres server | Give it a larger computer |
+| **All products with a built-in database** | No command moves it to a Postgres server later | [Choose before people start to work](/integrate/data) |
+| **Access, Sites** | They don't move from SQLite to Postgres by themselves | [What you can do](/integrate/data#from-sqlite) |
+| **All products with a built-in database** | On a Mac or on Windows, two containers that share a folder of the computer can destroy the database | Use a Docker volume, and [one container](/integrate/data#the-built-in-database) |
 
 ## Sign-in and connections
 

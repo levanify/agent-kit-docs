@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: a235a00eeeed071b -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 2be8eb7b0de3e8bd -->
 
 # Whiteboard: everything it offers
 
-Version 0.7.0: 45 tools, 97 endpoints, 323 functions, 1 command, 1 panel. [About Whiteboard](/sdks/whiteboard)
+Version 0.8.0: 45 tools, 97 endpoints, 323 functions, 1 command, 1 panel. [About Whiteboard](/sdks/whiteboard)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-whiteboard-sdk/blob/main/catalogue.json) names them.
 

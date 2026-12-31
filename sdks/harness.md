@@ -26,7 +26,7 @@ When you switch models mid-conversation, Harness hands off the context the new r
 
 ## Limitations
 
-- Single-server deployment only (multi-node setups haven't been tested).
+- One copy of the server, also with a [Postgres server](/integrate/data). Stop the old one before you start a new version.
 - Runs on macOS and Linux (Windows isn't supported).
 - Conversations are private to one user and can't be shared.
 - Review [what is tested and what is not](https://github.com/levanify/agent-harness-sdk#what-is-tested-and-what-is-not) and provider licensing terms [before offering Harness to external users](https://github.com/levanify/agent-harness-sdk#before-you-offer-this-to-others).

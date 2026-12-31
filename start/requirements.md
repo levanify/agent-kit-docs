@@ -1,6 +1,6 @@
 # Requirements
 
-To try Agent Kit locally, a laptop with Node, pnpm, and Git is all you need. Docker is only required for two products (Office and Doc Parser).
+To try Agent Kit locally, a laptop with Node, pnpm, and Git is all you need. Docker is only required for two products (Office and Doc Parser). You don't have to install a database.
 
 ## Local machine
 
@@ -30,26 +30,31 @@ You don't need an account with us or an AI model key to get started. Adding a mo
 | All products except Doc Parser | ~5 GB, plus Office's Docker images | 4 GB |
 | With Doc Parser | Several GB more for its ML models | +8 GB |
 
-Disk figures were measured on macOS. Memory numbers are recommendations—less may work.
+Disk figures were measured on macOS with the demo. Memory numbers are recommendations—less may work. Products with a [built-in Postgres](/integrate/data#the-built-in-database) can need more for a moment, for example at the first start.
 
 ## Runtime and storage by product
 
-| Product | Runtime | Storage | Needs Docker |
+| Product | Runtime | Database on your own computer | Needs Docker |
 | --- | --- | --- | --- |
-| Access, Sites | Node | Local SQLite directory, or Postgres | No |
-| Tables, Whiteboard, Kanban, CRM, Video, Harness, Mail | Node | SQLite | No |
-| Brain, Memory | Node | Embedded Postgres directory, or your own Postgres | No |
+| Access, Sites | Node | SQLite file | No |
+| Tables, Whiteboard, Kanban, CRM, Harness, Mail | Node | Built-in Postgres | No |
+| Video | Node, FFmpeg, and Chromium | Built-in Postgres | No |
+| Brain, Memory | Node | Built-in Postgres | No |
 | Office | Bun | Postgres 16 | Locally, for the database |
 | Doc Parser | Python (in Docker) | Stateless | Yes |
 | Agent Kit | Node | Stateless | No |
 
-See [Settings and ports](/reference/settings) for each product's URL and port.
+Every product except Office works without a database server. All of them can use one: see [Data and backups](/integrate/data#by-product). [Settings and ports](/reference/settings) has each product's URL and port.
+
+The demo and the setup program install [the releases before these](/project/releases#the-demo). There, Tables, Whiteboard, Kanban, CRM, Video, and Harness still use a SQLite file.
 
 ## Hosting on a server
 
 - A domain with TLS certificates for each product. A reverse proxy like Caddy handles certificates automatically.
 - A second domain for Sites, if you run it.
-- Off-server storage for backups.
+- A Postgres server, if you want several copies of a product or have many people. It's optional, except for Office, which brings its own in Docker.
+- S3-compatible storage for large files, also optional.
+- A place for backups away from the server.
 
 See [Deploy to a server](/integrate/deploy) for step-by-step instructions. Cloud chat apps like Claude and ChatGPT require a public `https` URL. Local tools like Claude Code and Codex can connect to `localhost` directly.
 

@@ -31,4 +31,5 @@ Only people can change site visibility, approve external hosts, or enter secrets
 - No custom server-side code, outbound email, visitor file uploads, or payments.
 - Open pages poll for updates every few seconds—great for collaborative lists, not real-time games.
 - No custom domains for individual sites.
+- Several copies of the server need Postgres, and files in S3 or Azure. Sites starts with SQLite and [doesn't move to Postgres by itself](/integrate/data#from-sqlite).
 - MCP interface only (no separate HTTP API).
