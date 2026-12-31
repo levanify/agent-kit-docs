@@ -17,6 +17,7 @@ These archived documents describe Agent Kit **before 30 December 2026**. Several
 - **Centralized products and permits.** Products and permits now live in Access rather than static config on Kit, so adding a product no longer requires reconfiguring Kit.
 - **Connect assistants once.** Users connect a chat app once and automatically receive newly permitted work products instead of reconnecting for each addition.
 - **Unified audit log.** Agent activity is logged centrally in Access, including calls made directly to products without Kit.
+- **Postgres for every product.** Most products kept their data in a SQLite file. Now it is in Postgres, built in or on a server. [What each product needs](/integrate/data) has the details.
 - **Automatic CRM sync.** CRM pulls organizations and users straight from Access instead of requiring manual account linking.
 
 See [How it fits together](/integrate/how-it-fits) for the current architecture.
