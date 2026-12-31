@@ -49,4 +49,4 @@ Then follow [Build your own product](/integrate/your-product) to customize and c
 
 ## Releasing a version
 
-Releases use plain version numbers like `0.4.1`. Bump the version, document what changed for users, and merge (`AGENTS.md` shows where). GitHub tags the release and attaches build artifacts automatically—nothing is uploaded by hand.
+Releases use plain version numbers like `0.4.1`. Bump the version, document what changed for users, and merge (`AGENTS.md` shows where). The release is made from a git tag, and GitHub attaches the build artifacts—nothing is uploaded by hand.

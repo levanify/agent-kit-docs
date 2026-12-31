@@ -13,7 +13,7 @@ Single sign-in, user management, and admin controls for every product—plus fin
 | Concept | Description |
 | --- | --- |
 | **Person** | Signs in with Google, corporate SSO (Entra ID, Okta, or any OpenID Connect provider), or email and password |
-| **Organization** | Groups users into admins, members, and teams |
+| **Organization** | Has administrators, members, and groups |
 | **Product** | A connected Agent Kit product or your own app |
 | **Permit** | Controls which organizations or groups can use a product through Agent Kit, and whether they can read, write, or publish |
 | **Agent** | A connected assistant acting for one user—everyone can view and revoke their own under **Your agents** |

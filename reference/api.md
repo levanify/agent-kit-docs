@@ -19,7 +19,7 @@ curl http://localhost:4500/v1/bases -H "Authorization: Bearer $KEY"
 
 ## Handling concurrent edits
 
-Every product uses optimistic concurrency: read the current item first, then include its revision token when writing. If someone else edited the item in the meantime, the server rejects your write with `409` so you can re-read and decide how to proceed.
+Most products use optimistic concurrency: read the current item first, then include its revision token from the table below when writing. If someone else edited the item in the meantime, the server rejects your write with `409` so you can re-read and decide how to proceed.
 
 | Product | Concurrency token | Idempotency key |
 | --- | --- | --- |

@@ -15,7 +15,7 @@
 | **Origin** | The scheme, host, and optional port of a URL—for example, `https://tables.example.com` (with no path) |
 | **Owner key** | A server secret used to sign in as the admin of a standalone product or a fresh Access instance |
 | **Panel** | An interactive product view rendered right beside a chat conversation, such as an editable board or spreadsheet |
-| **Pass** | A short-lived token (10 minutes) that lets your app or Kit call a product on a user's behalf |
+| **Pass** | A short-lived token that lets your app or Kit call a product on a user's behalf. An app's pass lasts 10 minutes, Kit's lasts one |
 | **Permit** | An admin rule in Access granting an organization or group access to a product through Kit with specific scopes |
 | **Principal** | An identifier representing who can access an item: an individual user, a group, an organization, or everyone |
 | **Product** | A self-hosted app with both a web UI for people and an MCP endpoint for agents—like Tables, Office, or your own service |
