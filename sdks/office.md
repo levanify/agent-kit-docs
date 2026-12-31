@@ -20,12 +20,15 @@ Nobody—human or agent—can overwrite a cell without having seen its current v
 2. **Edit** by sending those three tokens back along with a new `changeId`.
 3. If someone modified the same region in the meantime, the edit is rejected with details on who changed what—read the latest state and try again.
 
+Send the `seen` and `revision` of the latest reply with each edit. An edit is also refused when its slide, paragraph, or cell number now means something else, or when it would undo an earlier edit of the same task.
+
 Agents can also work in an isolated draft, leaving the live file untouched until the draft is merged. If both sides edited the same cell, a person resolves the conflict.
 
 ## Good to know
 
 - `setSize` takes points or `"fit"` (not Excel character widths). Pass an explicit point width for columns containing new formulas, since `"fit"` can size them too narrowly.
 - Every cell reports whether its value is `typed`, `calculated`, or `empty`, so stale cached values can't masquerade as fresh calculations.
+- A program can draw a slide as a PNG or JPEG without running the Office server. [This guide](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/use-a-deck-without-a-server.md) shows how.
 
 ## Limitations
 
