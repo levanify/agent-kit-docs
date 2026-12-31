@@ -19,7 +19,7 @@ Office always needs a Postgres server. Kit and Doc Parser store nothing.
 | Mail | Built-in Postgres | `DATABASE_URL` | Several, with the same `MAIL_KEY` | |
 | Brain | Built-in Postgres | `AGENT_BRAIN_DB` | Several, if all reach the same original files | `AGENT_BRAIN_FILES` |
 | Memory | Built-in Postgres | `AGENT_MEMORY_DATABASE_URL` | Several | |
-| Office | Doesn't start | `OFFICE_DATABASE`, Postgres 16 | Not documented | Folder in `OFFICE_FILES` |
+| Office | Doesn't start | `OFFICE_DATABASE`, Postgres 16 | Not documented | Folder in `OFFICE_FILES`, or `S3_BUCKET` |
 
 Run only one copy of Tables, Whiteboard, and Harness, also with a Postgres server, because they hold open work in memory. When you update Tables or Harness, stop the old copy before you start the new one.
 
@@ -43,11 +43,11 @@ Docker Desktop doesn't pass on the lock for a folder of your computer. Two conta
    CREATE DATABASE tables OWNER tables;
    ```
 
-   Four products need a little more:
+   Some products need a little more:
 
    | Product | Also needed |
    | --- | --- |
-   | Kanban, CRM | `CREATEROLE` for the login: `CREATE ROLE kanban LOGIN CREATEROLE PASSWORD '…';` |
+   | Kanban, CRM, Office | `CREATEROLE` for the login: `CREATE ROLE kanban LOGIN CREATEROLE PASSWORD '…';` |
    | Brain, Memory | `CREATEROLE`, and the extension [pgvector](https://github.com/pgvector/pgvector). If the login may not add it, an administrator runs `CREATE EXTENSION vector;` once in the database. Memory needs Postgres 16 or later |
 
 2. Give the product the address, with the setting from [the table above](#by-product):
@@ -64,11 +64,16 @@ Start the product. It makes its own tables.
 
 **What was tested.** The tests run on Postgres 18, those of Access on 17, and those of Office on 16. They use stand-ins for PgBouncer and for the bucket, not the real ones. Try yours before you rely on it.
 
-[Office](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/run-it.md) comes with its own Postgres in Docker. If you use another one, give each Office a Postgres server of its own.
+[Office](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/run-it.md) comes with its own Postgres in Docker. If you use another one:
+
+- Give each Office a Postgres server of its own.
+- `OFFICE_DATABASE` is the direct address, usually with port 5432. Office always needs it, also when a pooler stands in between.
+- `OFFICE_DATABASE_POOLER` is the address of a pooler in transaction mode, if you have one. Leave the password out.
+- `OFFICE_DATABASE_CONNECTIONS` is how many connections it opens at most: 21 if you don't set it, and at least 5. While a new version takes over from an old one, both have theirs, so the database needs room for twice the number.
 
 ## Keep large files in S3-compatible storage {#files}
 
-Tables, Whiteboard, Video, and Harness keep files in their database unless you set a bucket, for example at Cloudflare R2 or Amazon S3:
+Tables, Whiteboard, Video, and Harness keep files in their database, and Office keeps them in a folder, unless you set a bucket, for example at Cloudflare R2 or Amazon S3:
 
 ```sh
 S3_BUCKET=agent-tables
@@ -86,6 +91,9 @@ AWS_SECRET_ACCESS_KEY=…
 | Whiteboard | The contents of boards | |
 | Video | Media and finished films | At most 200 MB for a film |
 | Harness | Images | |
+| Office | All files, and the record of what was taken away | Both are in folders |
+
+For **Office**, give each installation a bucket of its own, and set `OWNER_KEY` if you are the only user. Files are not copied over when you change from a folder to a bucket. The [guide](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/run-it.md#files-in-a-bucket) says how to do it yourself.
 
 Two products use other settings:
 
@@ -102,7 +110,8 @@ Make a backup every day, and always before an upgrade. Most products change thei
 | Postgres server | Use `pg_dump`, or the backups of your provider. The product can go on running |
 | Access with SQLite | `sqlite3 agent-access.db ".backup backup.db"`. Copying the file alone can miss the last changes |
 | Sites with SQLite | Stop it, then copy all of `DATA_DIR` |
-| Office in its container | `./backup.sh`. It copies the database and the files, and Office goes on running |
+| Office in its container | `./backup.sh`. It copies the database and the files, and Office goes on running. It only works with a folder |
+| Office with a bucket | Use the backups of your database. Keep a copy of the bucket for as long as you keep those |
 
 If files are in a bucket or in a folder of their own, copy the **database first and the files second**. Then every file that the database names is in the copy.
 

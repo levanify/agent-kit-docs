@@ -8,7 +8,6 @@ Rough edges you might hit when running multiple SDKs together, along with curren
 | --- | --- | --- |
 | **All** | Packages aren't published to npm yet | Install tarballs from GitHub Releases or from a local checkout. Don't install `create-agent-kit` from npm—that package belongs to someone else |
 | **Office** | Requires Bun and a Postgres server, while other products only need Node | The demo, the setup program, and Office's own container bring both |
-| **Office** | On a Postgres server of your own, a new database can only be set up by a superuser. Otherwise it stops with "permission denied for schema door" | Use a superuser for the first start, or the Postgres in Office's container |
 | **Doc Parser** | Downloads several gigabytes and needs ~8 GB RAM; strict corporate proxies can cause the download to hang silently | Set `HF_HUB_DISABLE_XET=1`, or point at a Doc Parser running elsewhere |
 
 ## Data
