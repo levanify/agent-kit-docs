@@ -19,7 +19,7 @@ export function pageAsText(path: string, read: (path: string) => string, site: s
   return fillVersions(included)
     .replace(/^---\n[\s\S]*?\n---\n+/, "")
     .replace(/<script setup[\s\S]*?<\/script>\n*/g, "")
-    .replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g, "Picture: $1")
+    .replace(/<[A-Z]\w* label="([^"]*)" \/>/g, "Picture: $1")
     .replace(/<!--[\s\S]*?-->\n*/g, "")
     .replace(/<a :href="withBase\('([^']+)'\)"[^>]*>(.*?)<\/a>/g, "[$2]($1)")
     .replace(/^(#+ .*?) \{#[\w-]+\}$/gm, "$1")

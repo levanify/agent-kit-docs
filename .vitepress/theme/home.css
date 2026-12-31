@@ -207,6 +207,9 @@
 .front .film {
   margin-top: clamp(64px, 6vw, 88px);
 }
+.front .film-head p {
+  max-width: 78ch;
+}
 .film .screen {
   position: relative;
   margin-top: 28px;

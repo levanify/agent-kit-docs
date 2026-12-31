@@ -118,7 +118,7 @@ const groups = [
   {
     title: "On their own",
     about:
-      "These are not part of Agent Kit. Doc Parser is for your server, and Mail has no tools for agents.",
+      "Agents do not reach these through Agent Kit. Doc Parser works for your server, and Mail has no tools for agents.",
     sdks: [
       {
         id: "doc-parser",
