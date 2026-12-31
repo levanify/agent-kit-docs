@@ -1,13 +1,43 @@
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { defineConfig } from "vitepress";
+import { fillVersions, type Id, nameOf, SDKS } from "./sdks.ts";
 
-const sdk = (text: string, name: string) => ({ text, link: `/sdks/${name}` });
+/** Pages that are gone, and where their readers go now. Pages of 2026 and other sites link to them. */
+const MOVED = {
+  "integrate/architecture": "integrate/how-it-fits",
+  "integrate/implementation": "project/history",
+  "integrate/managed": "integrate/kit",
+  "reference/tools": "reference/sdks/",
+};
+const sdk = (id: Id) => ({ text: nameOf(id), link: `/sdks/${id}` });
 /** The address on GitHub Pages is https://<owner>.github.io/<repository>/. */
 const base = process.env.DOCS_BASE ?? "/agent-kit-docs/";
 export default defineConfig({
   title: "Agent Kit",
-  description: "Product SDKs and infrastructure for apps that people and AI agents work in together.",
+  description:
+    "Product SDKs and infrastructure for apps that people and AI agents work in together.",
   base,
-  srcExclude: ["README.md"],
+  srcExclude: ["README.md", "AGENTS.md", "CLAUDE.md"],
+  markdown: {
+    // Before anything else, so that versions are filled in code and in the search too.
+    config: (md) => {
+      md.core.ruler.before("normalize", "versions", (state) => {
+        state.src = fillVersions(state.src);
+      });
+    },
+  },
+  buildEnd: ({ outDir }) => {
+    for (const [from, to] of Object.entries(MOVED)) {
+      const file = join(outDir, `${from}.html`);
+      if (existsSync(file)) throw new Error(`${from} moved, but there is a page again.`);
+      mkdirSync(dirname(file), { recursive: true });
+      const page = `<!doctype html><meta charset="utf-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url=${base}${to}"><a href="${base}${to}">This page moved.</a>
+`;
+      writeFileSync(file, page);
+    }
+  },
   cleanUrls: true,
   lastUpdated: true,
   // Links to a program on the reader's own computer.
@@ -30,27 +60,20 @@ export default defineConfig({
           { text: "Set it up with your agent", link: "/start/set-up" },
           { text: "Run the demo", link: "/start/quick-start" },
           { text: "Tour of the demo", link: "/start/tour" },
-          { text: "Choose your SDKs", link: "/start/choose" },
+          { text: "Choose your products", link: "/start/choose" },
         ],
       },
       {
         text: "Integrate",
         items: [
           { text: "How it fits together", link: "/integrate/how-it-fits" },
-          { text: "Agent Kit architecture", link: "/integrate/architecture" },
-          {
-            text: "Architecture review",
-            link: "/plan/agent-kit-design-review.html",
-            target: "_blank",
-            rel: "noopener",
-          },
-          { text: "Managed architecture", link: "/integrate/managed" },
-          { text: "Implementation plan", link: "/integrate/implementation" },
           { text: "1. One sign-in for all", link: "/integrate/sign-in" },
-          { text: "2. Work in products from your app", link: "/integrate/your-app" },
-          { text: "3. Add a chat", link: "/integrate/chat" },
-          { text: "4. Show products in your app", link: "/integrate/embed" },
-          { text: "Connect Claude Code and others", link: "/integrate/agents" },
+          { text: "2. One address for agents", link: "/integrate/kit" },
+          { text: "3. Work in products from your app", link: "/integrate/your-app" },
+          { text: "4. Add a chat", link: "/integrate/chat" },
+          { text: "5. Show products in your app", link: "/integrate/embed" },
+          { text: "Make a product of your own", link: "/integrate/your-product" },
+          { text: "One product alone", link: "/integrate/agents" },
           { text: "Put it on a server", link: "/integrate/deploy" },
           { text: "When something goes wrong", link: "/integrate/troubleshooting" },
         ],
@@ -59,37 +82,30 @@ export default defineConfig({
         text: "SDKs",
         items: [
           { text: "At a glance", link: "/sdks/" },
-          ...[
-            sdk("Access", "access"),
-            sdk("Harness", "harness"),
-            sdk("Brain", "brain"),
-            sdk("Memory", "memory"),
-            sdk("Tables", "tables"),
-            sdk("Office", "office"),
-            sdk("Whiteboard", "whiteboard"),
-            sdk("Sites", "sites"),
-            sdk("Doc Parser", "doc-parser"),
-            sdk("Kanban", "kanban"),
-            sdk("CRM", "crm"),
-            sdk("Video", "video"),
-            sdk("Mail review", "mail"),
-          ],
+          // Kit is on the page "One address for agents".
+          ...SDKS.filter((id) => id !== "kit").map(sdk),
         ],
       },
       {
         text: "Reference",
         items: [
           { text: "Settings and ports", link: "/reference/settings" },
-          { text: "API conventions", link: "/reference/api" },
-          { text: "Managed agent tools", link: "/reference/tools" },
+          { text: "HTTP and MCP in short", link: "/reference/api" },
           { text: "Words we use", link: "/reference/words" },
+          {
+            text: "Everything in every SDK",
+            link: "/reference/sdks/",
+            collapsed: true,
+            items: SDKS.map((id) => ({ text: nameOf(id), link: `/reference/sdks/${id}` })),
+          },
         ],
       },
       {
         text: "Project",
         items: [
           { text: "Releases and upgrades", link: "/project/releases" },
-          { text: "Known issues and ideas", link: "/project/issues-and-ideas" },
+          { text: "Known issues", link: "/project/issues-and-ideas" },
+          { text: "Older plans", link: "/project/history" },
         ],
       },
     ],

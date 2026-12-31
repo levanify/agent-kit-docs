@@ -4,12 +4,11 @@
 
 | You see | Do this |
 | --- | --- |
-| `Something else already answers at …` | The demo is open twice, or another program has the port. Stop it, or start on other ports: `DEMO_PORT=5300 pnpm start` |
 | `pnpm setup` changes your shell and builds nothing | Use `pnpm run setup`. The short form is a command of pnpm itself |
+| `Something else already answers at …` | The demo is open twice, or another program has the port. Stop it, or start on other ports: `DEMO_PORT=5300 pnpm start` |
 | Office is not running | Docker has to be running. See `data/logs/office.log` |
-| Office cannot sign in to its database | The `data` folder was deleted by hand while the container stayed. `pnpm run reset` removes both |
-| Doc Parser is not ready | The first start downloads several gigabytes and then loads models. Watch it with `docker ps`. On a computer without enough memory, use one elsewhere: `DOC_PARSER_URL` and `DOC_PARSER_KEY` in `.env` |
-| The last step says it needs a model | Put a key in `.env` and start again |
+| Doc Parser is not ready | The first start downloads several gigabytes and then loads models. Watch it with `docker ps` |
+| The last step says it needs a model | Put a key in `.env`, or save one under **Your kit** |
 
 Each product writes to its own file in `data/logs`.
 
@@ -24,16 +23,21 @@ Each product writes to its own file in `data/logs`.
 | Signing out is refused | Your page sends `Referrer-Policy: no-referrer`. Use `same-origin` |
 | In Docker, a product cannot reach Access | There, `localhost` is the container itself. Use an address that both can reach |
 
-## Agents and passes
+## Agents
 
 | You see | Why |
 | --- | --- |
-| `people.passes.get` gives `null` | The person has not allowed your app in that product. Send them to `people.passes.page(…)` |
+| A product is missing in the chat | It needs a permit in Access, and the person must have allowed it. See **Products** and **Your agents** there. The app may also show an old list of tools: open a new chat |
+| Memory is missing | It is personal. Connect the app again and tick it |
+| An agent cannot publish a site | The permit needs `publish`, and the person has to tick it when they connect |
 | Everything is empty for the agent | It was allowed for another organization, or for "Only me" |
+| A change is "not confirmed" | The answer got lost. Look at the current state before you try again |
 | `403 An agent cannot make a brain` | Only a person can. Make it in Brain's own page, then share it |
-| An agent cannot publish a site | Sites was connected without `--scopes read,write,publish`, or the person did not allow it |
-| The model does not see your products | Name them in Harness's `HARNESS_TRUSTED_HOSTS`, as `localhost:4500` |
+| `people.passes.get` gives `null` | The person has not allowed your app in that product. Send them to `people.passes.page(…)` |
+| The models in Harness do not see your products | Set `KIT_MCP`, and name its host in `HARNESS_TRUSTED_HOSTS` |
 | `404` for something that you know is there | It is not shared with this person. Products do not say more, on purpose |
+
+**Agent actions** in Access shows whether a call arrived, and how it ended.
 
 ## Things that surprise people
 

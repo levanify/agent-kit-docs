@@ -1,15 +1,28 @@
 # Video
 
-[Release v0.2.0](https://github.com/levanify/agent-video-sdk/releases/tag/v0.2.0) · [Managed architecture](/integrate/managed)
+Cut, caption and comment on short videos in the browser, together with agents, and export them as MP4.
 
-[Agent Video](https://github.com/levanify/agent-video-sdk) provides projects, timelines, comments, source media and rendering. A revision identifies the cut the user reviewed.
+[Source](https://github.com/levanify/agent-video-sdk) · [v%video%](https://github.com/levanify/agent-video-sdk/releases/tag/v%video%) · Node 26, FFmpeg and Chromium · port 4800 · [everything it offers](/reference/sdks/video)
 
-## Create, edit and render
+**Use it when** you want a short film with titles, a voice and subtitles, and several people or agents work on it.
 
-Create with a stable operation key. Use `video_read_video` for the cut itself and `video_open_video` for the project, Studio link, role, assets and comments. Check the latest revision before editing.
+[Start it](https://github.com/levanify/agent-video-sdk#run-locally) · [Edit and review](https://github.com/levanify/agent-video-sdk#edit-and-review) · [API, limits and servers](https://github.com/levanify/agent-video-sdk/blob/main/docs/api.md)
 
-Start a render once, keep the job ID and poll its status. A transport timeout leaves the outcome uncertain. Check the existing job before starting another one. The worker must own its lease when committing an output. Test recovery after restart and a worker finishing after its lease expires.
+## How an agent works with it
 
-## Embedded view
+1. `create_video`, or `open_video` for one that exists.
+2. `import_media` for small files. Your own code uploads large ones.
+3. `cut_video` or `edit_video`, with the `revision` that it read.
+4. `start_render`, then `render_status` until it is done. If the answer was lost, look at the job before starting another.
+5. `inspect_frame` to see how it looks.
 
-The versioned Studio resource opens inside compatible MCP Apps hosts. Verify playback, read-only behavior, a comment from another user and fallback to a link on a text-only client. [Managed architecture](/integrate/managed).
+## Good to know
+
+- Comments stay at their moment of the film, and at the version they were about.
+- Every version is kept, and can be brought back.
+
+## Limits
+
+- At most 180 seconds, 1280 × 720.
+- One server, and one export at a time.
+- People do not see each other's cursor. If two change the same version, the second one does it again.

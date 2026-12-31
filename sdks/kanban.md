@@ -1,15 +1,30 @@
 # Kanban
 
-[Release v0.2.0](https://github.com/levanify/agent-kanban-sdk/releases/tag/v0.2.0) · [Managed architecture](/integrate/managed)
+A project board for people and agents, with priorities, deadlines, checklists and cycles.
 
-[Agent Kanban](https://github.com/levanify/agent-kanban-sdk) stores projects, tasks and events in SQLite. A standalone host can embed the SDK or expose HTTP and MCP. Kit qualifies the project tools with `kanban_`.
+[Source](https://github.com/levanify/agent-kanban-sdk) · [v%kanban%](https://github.com/levanify/agent-kanban-sdk/releases/tag/v%kanban%) · Node 26 · port 4600, or 4610 beside Agent Kit · [everything it offers](/reference/sdks/kanban)
 
-## Make one change safely
+**Use it when** a team plans work as tasks. For other lists of things, take [Tables](./tables).
 
-Read a project, choose a task and keep the returned revision. Supply that revision and a unique request ID to `kanban_commit`. On a lost response, reuse the ID with exactly the original edits. On conflict, reread the project before constructing a new edit. Verify the task with `kanban_task`.
+[Start it](https://github.com/levanify/agent-kanban-sdk#try-it-locally) · [API, tools and storage](https://github.com/levanify/agent-kanban-sdk/blob/main/docs/api.md)
 
-The demo associates a task with a Tables record, a Brain source and, when available, a CRM deal. References are opaque. Viewing a task confers no access to the deal or the source. Follow the current user's link through `kit_resolve`.
+## The parts
 
-## Release checks
+| | |
+| --- | --- |
+| **Project** | One board with its own columns. Tasks are numbered with its key, such as `WEB-12` |
+| **Task** | An epic, story, bug or subtask, with who does it, when, and what blocks it |
+| **Column** | A step of the work, with an optional limit |
+| **Cycle** | A period with a start and an end |
+| **Inbox** | What was given to you, and comments on your tasks |
 
-Test the installed tarball, an empty project, stale revisions, duplicate submissions, a user with read-only access and a resource loaded in a sandbox. [Release matrix](/project/releases).
+## Good to know
+
+- Everybody in an organization can read and change its projects. Whoever made a project, or an administrator, changes its columns.
+- An agent reads a project and sends its `revision` with the change. If somebody was faster, the change is refused.
+- A task can link to a deal, a file or a site through Kit. Whoever opens the link needs access to what it points at.
+
+## Limits
+
+- One server for the same projects.
+- A blocked task can still be closed. The link only informs.
