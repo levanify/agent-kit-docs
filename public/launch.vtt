@@ -1,70 +1,235 @@
 WEBVTT
 
-00:00:00.230 --> 00:00:01.500
-It’s Thursday.
+00:00:00.360 --> 00:00:04.493
+At Halden Capital,
+every team found the perfect AI.
 
-00:00:01.580 --> 00:00:03.900
-Can we ship tomorrow?
+00:00:04.493 --> 00:00:06.893
+And after that,
+nobody could work together.
 
-00:00:04.300 --> 00:00:06.600
-I asked my agent to check the launch plan
+00:00:06.893 --> 00:00:09.503
+Legal has an agent that
+reads contracts for fun.
 
-00:00:06.600 --> 00:00:08.350
-and get the team ready.
+00:00:09.503 --> 00:00:12.055
+The investment team has one
+that dreams in spreadsheets.
 
-00:00:08.800 --> 00:00:10.550
-The plan says yes.
+00:00:12.055 --> 00:00:14.417
+The developers have two, and opinions.
 
-00:00:10.650 --> 00:00:12.050
-But look at this.
+00:00:14.417 --> 00:00:17.884
+And one came with the office software,
+so everybody has that one, too.
 
-00:00:12.450 --> 00:00:15.100
-Agent Kit found a newer test report.
+00:00:17.884 --> 00:00:19.046
+Four hundred people,
 
-00:00:15.260 --> 00:00:17.880
-On Android, exports still fail.
+00:00:19.046 --> 00:00:23.227
+five very good agents, and not one
+of them has ever met the others.
 
-00:00:18.000 --> 00:00:19.750
-So I changed the brief.
+00:00:23.227 --> 00:00:25.113
+So, a deal comes in.
 
-00:00:19.850 --> 00:00:22.500
-Ship the web app. Hold Android.
+00:00:25.113 --> 00:00:27.665
+The investment team works out
+the price with their agent.
 
-00:00:23.000 --> 00:00:25.830
-Watch the agent update the launch tracker
+00:00:27.665 --> 00:00:29.360
+Legal writes the contract with theirs.
 
-00:00:25.830 --> 00:00:28.300
-and put a name against the blocker.
+00:00:29.360 --> 00:00:31.932
+On Tuesday, the price goes
+up to forty-two million.
 
-00:00:28.700 --> 00:00:31.360
-Then it builds a spreadsheet I can edit,
+00:00:31.932 --> 00:00:36.313
+One agent knows. The other one is
+still writing forty. Nobody told it.
 
-00:00:31.360 --> 00:00:34.000
-right here beside the conversation.
+00:00:36.313 --> 00:00:38.103
+Well, Mia told it.
 
-00:00:34.500 --> 00:00:36.450
-Now it wants to publish.
+00:00:38.103 --> 00:00:39.284
+Mia from operations,
 
-00:00:36.550 --> 00:00:38.860
-I can inspect the request first.
+00:00:39.284 --> 00:00:41.760
+who spends her day copying things
+from one agent into another.
 
-00:00:39.250 --> 00:00:42.450
-I’ll allow it just this once.
+00:00:41.760 --> 00:00:46.164
+Four hundred people, five agents,
+and the whole company ran on Mia.
 
-00:00:42.900 --> 00:00:45.120
-Here’s the team’s private launch page.
+00:00:46.164 --> 00:00:49.269
+Then one of the renewals came,
+and it was a lot higher.
 
-00:00:45.170 --> 00:00:47.980
-Web goes live Friday. Android waits.
+00:00:49.269 --> 00:00:53.040
+They paid. Two years of their work
+was in there. Where would they go?
 
-00:00:48.250 --> 00:00:49.510
-That’s Agent Kit.
+00:00:53.040 --> 00:00:55.688
+And then Ida from security
+asked two questions.
 
-00:00:49.650 --> 00:00:51.660
-Nine open-source SDKs.
+00:00:55.688 --> 00:00:58.354
+Where is our data?
+And which agents can open it?
 
-00:00:51.900 --> 00:00:53.220
-Pick the ones you need,
+00:00:58.354 --> 00:01:00.069
+It got very quiet.
 
-00:00:53.220 --> 00:00:55.420
-and run them on your own servers.
+00:01:00.069 --> 00:01:01.964
+Luckily, nothing was ever lost.
+
+00:01:02.335 --> 00:01:04.109
+Unluckily, nothing was theirs.
+
+00:01:04.109 --> 00:01:07.633
+You see, imagine a restaurant
+with five great cooks.
+
+00:01:07.633 --> 00:01:09.690
+One does fish, one does pastry.
+
+00:01:09.690 --> 00:01:14.338
+That's how it should be. But every cook
+has a kitchen of their own, across town.
+
+00:01:14.338 --> 00:01:18.090
+So for every plate, somebody runs
+through the rain with a hot pan.
+
+00:01:18.090 --> 00:01:20.446
+And when a cook leaves,
+so does the fridge.
+
+00:01:20.446 --> 00:01:23.246
+So Halden built one kitchen,
+and it's theirs.
+
+00:01:23.246 --> 00:01:26.351
+It's called Agent Kit:
+open-source apps on their own servers.
+
+00:01:26.351 --> 00:01:29.532
+The documents, the tables,
+the websites, what the firm knows.
+
+00:01:29.532 --> 00:01:31.265
+Everybody keeps their favorite agent.
+
+00:01:31.265 --> 00:01:32.998
+They just all cook in the same place.
+
+00:01:32.998 --> 00:01:36.694
+It took one prompt to set up,
+on one laptop, for one team.
+
+00:01:36.694 --> 00:01:38.352
+Then the others wanted in.
+
+00:01:38.352 --> 00:01:41.991
+Next deal. The price goes up,
+and it goes up in one table.
+
+00:01:41.991 --> 00:01:44.619
+Legal's agent sees it there,
+and fixes the contract.
+
+00:01:44.619 --> 00:01:47.247
+A developer's agent puts
+it on the client's page.
+
+00:01:47.247 --> 00:01:48.905
+And in the middle of a meeting,
+
+00:01:48.905 --> 00:01:51.991
+a partner asks the office one,
+and gets the same number.
+
+00:01:51.991 --> 00:01:56.295
+What the firm knows is in one Brain,
+and every agent can look it up.
+
+00:01:56.295 --> 00:01:59.438
+And what you tell one of your
+agents, your others remember.
+
+00:01:59.438 --> 00:02:01.995
+Nobody called Mia. Mia had lunch.
+
+00:02:01.995 --> 00:02:04.319
+Ida came back with her two questions.
+
+00:02:04.319 --> 00:02:06.300
+Where is our data? On our servers.
+
+00:02:06.300 --> 00:02:08.852
+Which agents can open it?
+There's a page for that.
+
+00:02:08.852 --> 00:02:11.328
+An agent can only open
+what its person can.
+
+00:02:11.328 --> 00:02:15.271
+A model still sees what you hand it for
+the job. It just doesn't get the keys.
+
+00:02:15.271 --> 00:02:18.719
+Everything it did is on a list,
+and if she doesn't like the look of one?
+
+00:02:18.719 --> 00:02:20.185
+Click. It's out.
+
+00:02:20.185 --> 00:02:22.729
+Ida smiled. People still talk about it.
+
+00:02:22.729 --> 00:02:25.243
+And then, something nobody had planned.
+
+00:02:25.243 --> 00:02:29.148
+All that work, from every team,
+in one place, and it's theirs.
+
+00:02:29.148 --> 00:02:31.262
+So they turned it into an exam.
+
+00:02:31.262 --> 00:02:36.158
+A new model does Halden's own old work
+first, and if it's better, it's hired.
+
+00:02:36.158 --> 00:02:38.500
+They're even training a
+small one of their own on it.
+
+00:02:38.500 --> 00:02:41.281
+At the next renewal,
+Jon from finance mentioned,
+
+00:02:41.281 --> 00:02:44.558
+very politely, that they could
+be somewhere else by Thursday.
+
+00:02:44.558 --> 00:02:46.581
+The price got smaller.
+
+00:02:46.581 --> 00:02:49.819
+And on Thursday, of course,
+a better model came out.
+
+00:02:49.819 --> 00:02:53.552
+It took the exam, it got a key,
+and it was working before lunch.
+
+00:02:53.552 --> 00:02:57.133
+At Halden Capital, every team
+still has its own perfect AI.
+
+00:02:57.133 --> 00:02:59.942
+It's just that now,
+they all work at the same company.

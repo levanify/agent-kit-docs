@@ -1,10 +1,12 @@
 # Tour the demo
 
+New here? [Watch the 3-minute film](/#film) first. It shows why a company would want this.
+
 Both the guided tour and the built-in chat talk to the products through [Agent Kit](/integrate/kit), just as Claude or Codex would. The tour runs a fixed sequence of steps, so you don't need an AI model key to try it.
 
 ## Can we ship tomorrow? {#launch}
 
-[Watch the 56-second demo](/#film). The model follows a script, while every call to the products is live. All data is fictional, and the voiceover and music are AI-generated.
+An agent checks a launch plan, updates the tracker, and publishes a page for the team. In the tour the model follows a script, while every call to the products is live. All data is fictional.
 
 ![The agent's tool calls alongside the release checks workbook with the pass-rate formula selected](/workspace.png)
 

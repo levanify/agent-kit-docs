@@ -49,11 +49,11 @@ async function start() {
       <button v-if="!started" type="button" @click="start">
         <span>
           <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1v12l10-6z" /></svg>
-          Watch the demo <time>{{ clock(film.seconds) }}</time>
+          Watch the film <time>{{ clock(film.seconds) }}</time>
         </span>
       </button>
     </div>
-    <ol class="chapters" aria-label="Demo chapters">
+    <ol class="chapters" aria-label="Chapters of the film">
       <li v-for="({ at, title }, index) in film.chapters" :key="at">
         <button type="button" :aria-current="started && index === current ? 'true' : undefined" @click="jump(at)">
           <time>{{ clock(at) }}</time> <span>{{ title }}</span>
