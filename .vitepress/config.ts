@@ -102,6 +102,7 @@ export default defineConfig({
       writeFileSync(file, page);
     }
   },
+  lang: "en-GB",
   cleanUrls: true,
   lastUpdated: true,
   // Links to a program on the reader's own computer.
@@ -111,11 +112,14 @@ export default defineConfig({
     logo: { light: "/logo.svg", dark: "/logo-dark.svg" },
     search: { provider: "local" },
     outline: [2, 3],
+    // 31 December 2026 is the same for everybody. 12/31/26 is not.
+    lastUpdated: { formatOptions: { dateStyle: "long", forceLocale: true } },
     nav: [
-      { text: "Get started", link: "/start/set-up" },
-      { text: "Integrate", link: "/integrate/how-it-fits" },
-      { text: "SDKs", link: "/sdks/" },
-      { text: "Reference", link: "/reference/settings" },
+      { text: "Get started", link: "/start/set-up", activeMatch: "^/start/" },
+      { text: "Integrate", link: "/integrate/how-it-fits", activeMatch: "^/integrate/" },
+      { text: "SDKs", link: "/sdks/", activeMatch: "^/sdks/" },
+      { text: "Reference", link: "/reference/settings", activeMatch: "^/reference/" },
+      { text: "Project", link: "/project/releases", activeMatch: "^/project/" },
     ],
     sidebar: MENU,
     socialLinks: [{ icon: "github", link: "https://github.com/levanify/agent-kit-demo-app" }],
