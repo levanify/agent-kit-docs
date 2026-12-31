@@ -30,10 +30,11 @@ export function productsFor(people, person) {
   }
   return {
     /**
-     * The plain HTTP API: `http("tables", "/bases", { title: "Orders" })`.
+     * The plain HTTP API: `http("tables", "/bases", { title: "Orders" })`. Sites has none.
      * @type {typeof send}
      */
-    http: (product, path, body) => send(product, `/v1${path}`, body),
+    http: (product, path, body) =>
+      send(product, `${product === "kanban" ? "/api" : "/v1"}${path}`, body),
     /**
      * A tool that agents have: `tool("sites", "create_site", { … })`.
      * @param {string} product
@@ -49,6 +50,14 @@ export function productsFor(people, person) {
       return result.structuredContent ?? JSON.parse(said);
     },
   };
+}
+/**
+ * A link to what a product made, through its sign-in. Otherwise somebody who comes for the first time sees **Sign in**.
+ * @param {string} address
+ */
+export function signedIn(address) {
+  const { origin, pathname, search, hash } = new URL(address);
+  return `${origin}/access/signin?return=${encodeURIComponent(pathname + search + hash)}`;
 }
 /** The person has not said yes yet. Send them to `people.passes.page(error.resource, backTo)`. */
 export class NotAllowed extends Error {

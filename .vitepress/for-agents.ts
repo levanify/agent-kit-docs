@@ -13,9 +13,13 @@ const fileOf = (link: string): string => `${link.replace(/^\//, "").replace(/\/$
 
 /** A page as an agent reads it: with its versions and tables, without markup, and with whole addresses. */
 export function pageAsText(path: string, read: (path: string) => string, site: string): string {
-  const included = read(path).replace(/<!--@include: (\S+)-->/g, (_, file: string) =>
-    read(posix.join(posix.dirname(path), file)),
-  );
+  const beside = (file: string) => read(posix.join(posix.dirname(path), file));
+  const included = read(path)
+    .replace(/<!--@include: (\S+)-->/g, (_, file: string) => beside(file))
+    .replace(
+      /^<<< (\S+\.(\w+))$/gm,
+      (_, file: string, kind: string) => `\`\`\`${kind}\n${beside(file).trimEnd()}\n\`\`\``,
+    );
   return fillVersions(included)
     .replace(/^---\n[\s\S]*?\n---\n+/, "")
     .replace(/<script setup[\s\S]*?<\/script>\n*/g, "")

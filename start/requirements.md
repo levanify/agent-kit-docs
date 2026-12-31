@@ -6,7 +6,7 @@ For a first try, a laptop with Node, pnpm and Git is enough. Docker is only for 
 
 | | Why | Check it |
 | --- | --- | --- |
-| macOS, Linux, or Windows with WSL | Nothing was tried on Windows itself | |
+| macOS, Linux, or Windows with WSL | We have not tried Windows without WSL | |
 | [Node](https://nodejs.org) 26 | Runs everything but Office | `node --version` |
 | [pnpm](https://pnpm.io) 10 | Installs the packages | `pnpm --version` |
 | Git | Gets the products | `git --version` |
@@ -30,7 +30,7 @@ You need no account with us, and no key for a model. A key adds the chat in Harn
 | All products without Doc Parser | about 5 GB, and Office's images | 4 GB |
 | With Doc Parser | several gigabytes more, for its models | 8 GB more |
 
-The disk space was measured on a Mac. The memory is what we suggest, and not a limit.
+The disk space was measured on a Mac. The memory is our advice. Less may work.
 
 ## Which product needs what
 

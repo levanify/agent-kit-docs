@@ -6,7 +6,7 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import type { People } from "@agent-access/client";
-import { NotAllowed, productsFor } from "../examples/app/products.js";
+import { NotAllowed, productsFor, signedIn } from "../examples/app/products.js";
 import { root } from "../scripts/catalogue.ts";
 import { freePort } from "../scripts/port.ts";
 
@@ -34,6 +34,7 @@ describe("products.js, which readers copy", () => {
       reachable: async () => [
         { name: "Tables", resource, scopes: ["read"], allowed: null },
         { name: "Sites", resource: `${origin}/sites`, scopes: ["read"], allowed: null },
+        { name: "Kanban", resource, scopes: ["read"], allowed: null },
       ],
       get: async (_person: string, wanted: string) =>
         wanted === resource ? ({ token: "pass_mia" } as never) : null,
@@ -52,6 +53,8 @@ describe("products.js, which readers copy", () => {
     });
     await products().http("tables", "/bases");
     assert.equal(requests.at(-1)?.method, "GET");
+    await products().http("kanban", "/projects");
+    assert.equal(requests.at(-1)?.url, "/api/projects");
   });
   const result = { jsonrpc: "2.0", id: 1, result: { structuredContent: { slug: "launch" } } };
   for (const [name, body] of [
@@ -82,6 +85,12 @@ describe("products.js, which readers copy", () => {
     });
     await assert.rejects(products().http("office", "/x"), /office is not connected/);
   });
+});
+
+test("a link through the sign-in comes back to the very place", () => {
+  const link = new URL(signedIn("http://localhost:4500/x?view=a&b=c#a_9b88"));
+  assert.equal(link.origin + link.pathname, "http://localhost:4500/access/signin");
+  assert.equal(link.searchParams.get("return"), "/x?view=a&b=c#a_9b88");
 });
 
 describe("server.js, a whole app", () => {
@@ -119,6 +128,9 @@ describe("server.js, a whole app", () => {
     assert.match(await (await send("/")).text(), /href="\/access\/signin"/);
     const page = await (await send("/", { headers: { cookie: await signIn() } })).text();
     assert.match(page, /Make a table of the orders/);
+    assert.doesNotMatch(page, /Press the button again/);
+    const back = await send("/?allowed", { headers: { cookie: await signIn() } });
+    assert.match(await back.text(), /Press the button again/);
   });
   test("the button sends somebody who is not signed in to sign in", async () => {
     const response = await send("/table", { method: "POST", headers: { origin } });

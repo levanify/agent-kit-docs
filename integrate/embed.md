@@ -10,13 +10,13 @@ There are three ways. Start with a link, and use the others when you need them.
 
 ## A link
 
-Every product gives you the address of what you made: `address` in Tables and Whiteboard, `url` in Office and Sites. To make sure that somebody is signed in when they arrive, go through the sign-in:
+Every product gives you the address of what you made: `address` in Tables and Whiteboard, `url` in Office and Sites. Kanban gives none: link to its first page. To make sure that somebody is signed in when they arrive, go through the sign-in:
 
 ```txt
 http://localhost:4500/access/signin?return=/%23a_9b88…
 ```
 
-Whoever is signed in to Access already goes straight to the base. Encode the `#` as `%23`.
+Whoever is signed in to Access already goes straight to the base. Encode the `#` as `%23`. `signedIn(address)` in [the helper](./your-app#make-the-call) makes such a link from any address.
 
 ## A frame
 

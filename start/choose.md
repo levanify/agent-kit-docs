@@ -50,5 +50,5 @@ Take one product, or several. Each runs alone, and [Agent Kit](/integrate/kit) p
 | The people of an app you have already | `HOST_APP_URL`, `HOST_APP_SECRET` | Your app says who somebody is. [How](/sdks/access#use-the-sign-in-you-have) |
 
 ::: warning Decide before real work begins
-People get other IDs when you change from one to another, and then cannot open what they made before.
+Decide this before people begin. If you change it later, they count as new people and cannot open what they made before.
 :::

@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 6de8ee757f8ce1c5 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 794fc182d8b7c3dc -->
 
 # Office: everything it offers
 
-Version 0.2.0: 14 tools, 39 endpoints, 743 functions, 16 commands, 1 panel. [About Office](/sdks/office)
+Version 0.2.1: 14 tools, 39 endpoints, 746 functions, 16 commands, 1 panel. [About Office](/sdks/office)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-office-sdk/blob/main/catalogue.json) names them.
 
@@ -289,6 +289,7 @@ What the packages export.
 - `chartFromCells`
 - `chartFromTable`
 - `chartGraphic`
+- `chartInputs`
 - `chartNumbers`
 - `chartOnCells`
 - `chartPartKind`
@@ -306,6 +307,7 @@ What the packages export.
 - `coveredOf`
 - `dashLengths`
 - `dataBlockOf`
+- `deckChartReplies`
 - `decorations`
 - `degreesTo`
 - `diagramColours`
@@ -333,6 +335,7 @@ What the packages export.
 - `foundWords`
 - `fromBase64`
 - `geometryIn`
+- `hasRoundedInput`
 - `holdsDerived`
 - `inShort`
 - `intoGroup`

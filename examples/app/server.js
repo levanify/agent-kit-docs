@@ -1,7 +1,7 @@
 /** A whole app: people sign in, and a button makes a table in Agent Tables for them. */
 import { createServer } from "node:http";
 import { readPeople } from "@agent-access/client";
-import { NotAllowed, productsFor } from "./products.js";
+import { NotAllowed, productsFor, signedIn } from "./products.js";
 
 const origin = process.env.ORIGIN ?? "http://localhost:3000";
 const people = readPeople(process.env, {
@@ -29,13 +29,14 @@ async function handle(request) {
   const answer = await people.handle(request); // /access/signin, /access/callback, /access/signout
   if (answer) return answer;
   const who = await people.who(request);
-  const { pathname } = new URL(request.url);
+  const { pathname, searchParams } = new URL(request.url);
 
   // Everybody may see this page. Signing out leads here, so it must not send them to sign in again.
   if (pathname === "/")
     return html(
       who
         ? `<p>Hello ${safe(who.person.name)}</p>
+           ${searchParams.has("allowed") ? "<p>Thank you. Press the button again.</p>" : ""}
            <form method="post" action="/table"><button>Make a table of the orders</button></form>
            <form method="post" action="/access/signout"><button>Sign out</button></form>`
         : '<a href="/access/signin">Sign in</a>',
@@ -49,7 +50,7 @@ async function handle(request) {
       return goTo(await makeTable(productsFor(people, who.person.id)));
     } catch (error) {
       if (error instanceof NotAllowed && people.passes)
-        return goTo(people.passes.page(error.resource, `${origin}/`));
+        return goTo(people.passes.page(error.resource, `${origin}/?allowed`));
       throw error;
     }
   }
@@ -76,7 +77,7 @@ async function makeTable(products) {
       },
     ],
   });
-  return address;
+  return signedIn(address);
 }
 
 // The client speaks `Request` and `Response`, as Hono, Next.js and Workers do. Node's own server and Express do not.

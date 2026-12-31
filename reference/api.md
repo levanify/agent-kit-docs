@@ -23,7 +23,7 @@ Read first, and send what you read with the change. If somebody changed the same
 
 | | Send with a change | So that a repeat is done once |
 | --- | --- | --- |
-| Tables | `revision` | `changeId` |
+| Tables | `revision` | `operationKey` over HTTP, `changeId` in tools |
 | Whiteboard | `revision` | `changeId` |
 | Office | `baseRevision`, `request` and `seen` | `changeId`, always |
 | Sites | `base_version` for files, `rev` for data | |

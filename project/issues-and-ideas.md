@@ -25,7 +25,7 @@ What still gets in the way when you use several SDKs together, and what you can 
 | | What happens | What to do |
 | --- | --- | --- |
 | **Brain** | An app cannot make or share a brain for somebody | The person makes it once |
-| **Sites** | There is MCP, and no HTTP API | [Call the tool](/integrate/your-app#three-real-calls) |
+| **Sites** | There is MCP, and no HTTP API | [Call the tool](/integrate/your-app#four-real-calls) |
 | **All products** | The same thing has other names: a new item is `id`, `base`, `board` or `slug`, and its address `url` or `address` | [Look it up](/reference/api) |
 | **Tables, Whiteboard** | The live editors for React only work on a page from the same address as their server | [A frame](/integrate/embed#a-frame) |
 
