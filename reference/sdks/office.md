@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 794fc182d8b7c3dc -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 1b154a3ae25b0a6b -->
 
 # Office: everything it offers
 
-Version 0.2.1: 14 tools, 39 endpoints, 746 functions, 16 commands, 1 panel. [About Office](/sdks/office)
+Version 0.3.0: 14 tools, 39 endpoints, 748 functions, 16 commands, 1 panel. [About Office](/sdks/office)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-office-sdk/blob/main/catalogue.json) names them.
 
@@ -763,6 +763,7 @@ What the packages export.
 - `describeAll`
 - `documents`
 - `fileWorkers`
+- `filesInBucket`
 - `filesOnDisk`
 - `finishMove`
 - `forgetBefore`
@@ -780,6 +781,7 @@ What the packages export.
 - `namesIn`
 - `newMoveKey`
 - `onTheSpot`
+- `openBucket`
 - `openMovedIn`
 - `outsideListIn`
 - `ownList`
