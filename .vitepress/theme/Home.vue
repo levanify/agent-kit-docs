@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { withBase } from "vitepress";
 import { ref } from "vue";
+import Film from "./Film.vue";
+import "./home.css";
+import OneSite from "./OneSite.vue";
 
 const prompt = `Set up Agent Kit for me. Read
 https://raw.githubusercontent.com/levanify/agent-kit-demo-app/main/SETUP.md
@@ -9,8 +12,6 @@ If there is an app in this folder, connect it too,
 so that people sign in once for everything.`;
 const copied = ref(false);
 const copyFailed = ref(false);
-const film = ref<HTMLVideoElement>();
-const started = ref(false);
 async function copy() {
   try {
     await navigator.clipboard.writeText(prompt);
@@ -22,175 +23,211 @@ async function copy() {
   copied.value = true;
   setTimeout(() => (copied.value = false), 2000);
 }
-/** The same signs as in web/icons.tsx. */
-const sdks = [
-  [
-    "harness",
-    "Harness",
-    "Claude, GPT and Gemini in one conversation, with approvals",
-    "M4 5h16v11h-8l-4.5 3.8V16H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01",
-  ],
-  [
-    "access",
-    "Access",
-    "One sign-in, sharing, and what each agent may do",
-    "M12 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M13 11.7 5 19.5M7.5 17l2.5 2.5M10 14.5l2 2",
-  ],
-  [
-    "brain",
-    "Brain",
-    "What a team knows, answered with sources",
-    "M12 5.5a3 3 0 0 0-5.4 1.2A3.2 3.2 0 0 0 5 12a3.4 3.4 0 0 0 2 5.6A2.8 2.8 0 0 0 12 18zm0 0a3 3 0 0 1 5.4 1.2A3.2 3.2 0 0 1 19 12a3.4 3.4 0 0 1-2 5.6 2.8 2.8 0 0 1-5 .4",
-  ],
-  ["memory", "Memory", "What agents remember about each person", "M6 4h12v16l-6-4-6 4zM9.5 9h5"],
-  [
-    "tables",
-    "Tables",
-    "Records, views, forms and workflows",
-    "M4 5.5h16v13H4zM4 10h16M4 14.3h16M10 10v8.5",
-  ],
-  [
-    "office",
-    "Office",
-    "Excel, Word and PowerPoint files, edited together",
-    "M4.5 19.5h15M7 16V11M12 16V5M17 16V8.5",
-  ],
-  [
-    "whiteboard",
-    "Whiteboard",
-    "Boards to draw on, and diagrams from text",
-    "M4 6h6v5H4zM14 13h6v5h-6zM10 8.5h7V13",
-  ],
-  [
-    "sites",
-    "Sites",
-    "Small websites with their own data",
-    "M3.5 5h17v14h-17zM3.5 9h17M6.2 7h.01M8.7 7h.01M7 13h5M7 16h8",
-  ],
-  [
-    "doc-parser",
-    "Doc Parser",
-    "PDFs, scans and Office files, turned into text",
-    "M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 15.5h5",
-  ],
-  ["kanban", "Kanban", "Projects and tasks on a board", "M3 4h18v16H3zM8 4v10M15 4v7"],
-  [
-    "crm",
-    "CRM",
-    "People, companies, deals and follow-ups",
-    "M4 20v-2a8 6 0 0 1 16 0v2M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0",
-  ],
-  [
-    "video",
-    "Video",
-    "Short films, cut and commented on together",
-    "M3 5h12v14H3zM15 9l6-3v12l-6-3",
-  ],
+/** The same signs as in web/icons.tsx of the demo. */
+const groups = [
+  {
+    title: "Work in them",
+    about: "People open these in a browser. Agents open the same things through Agent Kit.",
+    sdks: [
+      {
+        id: "tables",
+        name: "Tables",
+        does: "Records, views, forms and workflows",
+        sign: "M4 5.5h16v13H4zM4 10h16M4 14.3h16M10 10v8.5",
+      },
+      {
+        id: "office",
+        name: "Office",
+        does: "Excel, Word and PowerPoint files",
+        sign: "M4.5 19.5h15M7 16V11M12 16V5M17 16V8.5",
+      },
+      {
+        id: "whiteboard",
+        name: "Whiteboard",
+        does: "Boards to draw on, and diagrams from text",
+        sign: "M4 6h6v5H4zM14 13h6v5h-6zM10 8.5h7V13",
+      },
+      {
+        id: "sites",
+        name: "Sites",
+        does: "Small websites with their own data",
+        sign: "M3.5 5h17v14h-17zM3.5 9h17M6.2 7h.01M8.7 7h.01M7 13h5M7 16h8",
+      },
+      {
+        id: "kanban",
+        name: "Kanban",
+        does: "Projects and tasks on a board",
+        sign: "M3 4h18v16H3zM8 4v10M15 4v7",
+      },
+      {
+        id: "crm",
+        name: "CRM",
+        does: "People, companies, deals and follow-ups",
+        sign: "M4 20v-2a8 6 0 0 1 16 0v2M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0",
+      },
+      {
+        id: "video",
+        name: "Video",
+        does: "Short films, cut and commented on together",
+        sign: "M3 5h12v14H3zM15 9l6-3v12l-6-3",
+      },
+    ],
+  },
+  {
+    title: "Ask them",
+    about: "They hold what your team knows, and what agents remember about you.",
+    sdks: [
+      {
+        id: "brain",
+        name: "Brain",
+        does: "What a team knows, answered with sources",
+        sign: "M12 5.5a3 3 0 0 0-5.4 1.2A3.2 3.2 0 0 0 5 12a3.4 3.4 0 0 0 2 5.6A2.8 2.8 0 0 0 12 18zm0 0a3 3 0 0 1 5.4 1.2A3.2 3.2 0 0 1 19 12a3.4 3.4 0 0 1-2 5.6 2.8 2.8 0 0 1-5 .4",
+      },
+      {
+        id: "memory",
+        name: "Memory",
+        does: "What agents remember about each person",
+        sign: "M6 4h12v16l-6-4-6 4zM9.5 9h5",
+      },
+    ],
+  },
+  {
+    title: "Connect everything",
+    about: "They bring people, agents and products together.",
+    sdks: [
+      {
+        id: "access",
+        name: "Access",
+        does: "One sign-in, sharing, and what each agent may do",
+        sign: "M12 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M13 11.7 5 19.5M7.5 17l2.5 2.5M10 14.5l2 2",
+      },
+      {
+        id: "kit",
+        name: "Agent Kit",
+        does: "One address for agents, for all products",
+        sign: "M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 16.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+      },
+      {
+        id: "harness",
+        name: "Harness",
+        does: "A chat for your own app, with Claude, GPT and Gemini",
+        sign: "M4 5h16v11h-8l-4.5 3.8V16H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01",
+      },
+    ],
+  },
+  {
+    title: "On their own",
+    about:
+      "These are not part of Agent Kit. Doc Parser is for your server, and Mail has no tools for agents.",
+    sdks: [
+      {
+        id: "doc-parser",
+        name: "Doc Parser",
+        does: "PDFs, scans and Office files, turned into text",
+        sign: "M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 15.5h5",
+      },
+      {
+        id: "mail",
+        name: "Mail",
+        does: "An email client for Gmail and Outlook",
+        sign: "M3.5 5.5h17v13h-17zM4 6.5l8 6.3 8-6.3",
+      },
+    ],
+  },
 ];
-const lines = Array.from({ length: 18 }, (_, at) => {
-  const y = (x: number) =>
-    250 -
-    x * 0.09 -
-    at * 7 +
-    Math.sin(x / 170 + at * 0.16) * (34 - at) +
-    Math.sin(x / 61 + at * 0.3) * 9;
-  return Array.from(
-    { length: 81 },
-    (_, step) => `${step ? "L" : "M"}${step * 18} ${y(step * 18).toFixed(1)}`,
-  ).join("");
-});
+/** Kit has no page among the SDKs. */
+const pageOf = (id: string) => withBase(id === "kit" ? "/integrate/kit" : `/sdks/${id}`);
 </script>
 
 <template>
   <div class="front">
-    <section class="top">
-      <svg class="lines" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-        <path v-for="line in lines" :key="line" :d="line" />
-      </svg>
-      <div class="inner">
-        <div class="intro">
-          <div class="kicker">Agent Kit &nbsp; / &nbsp; Open source</div>
-          <h1>Give your agents a workspace.</h1>
-          <p>Let agents check sources, edit spreadsheets and publish pages alongside your team. Choose the products you need and run them on your servers.</p>
-          <p class="go">
-            <a class="main" :href="withBase('/start/quick-start')">Run the demo &nbsp; →</a>
-            <a :href="withBase('/start/choose')">Choose your products</a>
-          </p>
-        </div>
-        <div class="cinema" id="film">
-          <div class="film">
-            <video
-              ref="film" :src="withBase('/film.mp4?v=011')" :poster="withBase('/film.jpg?v=011')" :controls="started" preload="none" playsinline
-              width="1920" height="1080" aria-label="Can we ship tomorrow? A product launch with Agent Kit" @play="started = true">
-              <track kind="captions" label="English" srclang="en" :src="withBase('/launch.vtt')" default />
-            </video>
-            <button v-if="!started" type="button" @click="film?.play()" aria-label="Play the 56-second launch demo">
-              <span>▶ &nbsp; Watch the demo &nbsp; 0:56</span>
-            </button>
-          </div>
-          <div class="film-note">
-            <span>Scripted model · Live SDK calls</span>
-            <a :href="withBase('/start/tour#launch')">Try this workflow ↗</a>
-          </div>
-        </div>
+    <section class="inner top">
+      <div>
+        <h1>Your work should not be locked into one assistant.</h1>
+        <p>What you make with one assistant usually stays in its app, where the others cannot work on it. Agent Kit is a set of open-source products that you run yourself: tables, files, boards, sites and more. Claude, Codex, ChatGPT and your own agents all work in them, beside your team.</p>
+        <p class="go">
+          <a class="main" :href="withBase('/start/set-up')">Set it up with your agent</a>
+          <a :href="withBase('/start/quick-start')">Run the demo first</a>
+        </p>
+      </div>
+      <OneSite />
+    </section>
+
+    <Film />
+
+    <section class="inner three">
+      <div>
+        <h3>You own the data</h3>
+        <p>What you make is stored on your computer or your server. The company behind a model sees only what is sent to that model.</p>
+        <a :href="withBase('/integrate/deploy')">Put it on a server</a>
+      </div>
+      <div>
+        <h3>Change the assistant, keep the work</h3>
+        <p>You connect each assistant once, to one address. A conversation stays in the app where it happened. The work does not, so another assistant can go on with it.</p>
+        <a :href="withBase('/integrate/kit')">Connect Claude, ChatGPT or Codex</a>
+      </div>
+      <div>
+        <h3>You say what an agent may do</h3>
+        <p>An agent opens only what its person can open. That person decides whether it may read, write or publish, and can take it back at any time.</p>
+        <a :href="withBase('/integrate/how-it-fits')">How it fits together</a>
       </div>
     </section>
-    <section class="inner install">
+
+    <section class="inner beside">
       <div>
-        <div class="kicker">Quick start</div>
         <h2>Start with one prompt</h2>
-        <p>Paste this into your coding agent. It will ask which products to install and connect them to your app.</p>
-        <a :href="withBase('/start/set-up')">See setup options →</a>
+        <p>Give this to Claude Code, Codex, Cursor or another agent that can run commands. It asks which products you want, starts them, and connects your app.</p>
+        <p><a :href="withBase('/start/set-up')">What it will ask, and what you need</a></p>
       </div>
       <div class="prompt">
-        <p>Setup prompt
-          <button type="button" @click="copy" aria-live="polite">{{ copied ? "Copied ✓" : "Copy prompt" }}</button>
-        </p>
-        <pre tabindex="0">{{ prompt }}</pre>
-        <p v-if="copyFailed" role="status">Select the text above to copy it manually.</p>
+        <div>
+          <span>Prompt</span>
+          <button type="button" @click="copy" aria-live="polite">{{ copied ? "Copied" : "Copy" }}</button>
+        </div>
+        <pre tabindex="0" aria-label="Prompt">{{ prompt }}</pre>
+        <p v-if="copyFailed" role="status">Your browser did not allow it. Select the text to copy it.</p>
       </div>
     </section>
+
     <section class="inner">
-      <div class="kicker">SDK library</div>
-      <h2>Pick the parts you need</h2>
-      <p><a :href="withBase('/sdks/')">All SDKs</a> &nbsp; <a :href="withBase('/integrate/your-product')">Make one of your own</a></p>
-      <ul class="sdks">
-        <li v-for="[id, name, does, sign] in sdks" :key="id">
-          <a :href="withBase(`/sdks/${id}`)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="sign" /></svg>
-            <span><b>{{ name }}</b>{{ does }}</span>
-          </a>
-        </li>
-      </ul>
+      <div class="sdks-head">
+        <h2>Take the products you need</h2>
+        <p>Each one runs alone, and they work together. <a :href="withBase('/start/choose')">Help me choose</a></p>
+      </div>
+      <div v-for="{ title, about, sdks } in groups" :key="title" class="shelf">
+        <div>
+          <h3>{{ title }}</h3>
+          <p>{{ about }}</p>
+        </div>
+        <ul>
+          <li v-for="{ id, name, does, sign } in sdks" :key="id">
+            <a :href="pageOf(id)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="sign" /></svg>
+              <span><b>{{ name }}</b> {{ does }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <p class="after">Something is missing? <a :href="withBase('/integrate/your-product')">Make a product of your own</a></p>
     </section>
 
     <section class="inner beside">
       <div>
         <h2>Check the work as it happens</h2>
-        <p>
-          Select a cell to inspect the formula behind a pass rate, or open a task to change its owner. Your team can keep editing the same files after the conversation ends.
-        </p>
-        <p><a :href="withBase('/start/tour')">Take the tour</a></p>
+        <p>The file is open beside the conversation. Select a cell to see its formula, or change it yourself. Your team can go on with the same file when the conversation is over.</p>
+        <p><a :href="withBase('/start/tour')">Take the tour of the demo</a></p>
       </div>
-      <img :src="withBase('/workspace.png')" width="2250" height="1380" loading="lazy" alt="Orbit QA spreadsheet open in Office beside the agent’s tool calls" />
+      <img :src="withBase('/workspace.png')" width="2250" height="1380" loading="lazy" alt="The demo: on the left what the agent did, on the right the spreadsheet that it made, open in Office" />
     </section>
 
-    <section class="inner three">
-      <div>
-        <h3>Bring your own models</h3>
-        <p>Claude, GPT and Gemini each run in their own lab's program. Change between them in the middle of a chat.</p>
-        <a :href="withBase('/integrate/chat')">Add a chat</a>
-      </div>
-      <div>
-        <h3>Connect your agents once</h3>
-        <p>Claude, ChatGPT and Codex reach every product through one address. They never see more than the person they work for, and you can take it back.</p>
-        <a :href="withBase('/integrate/kit')">One address for agents</a>
-      </div>
-      <div>
-        <h3>Keep the data with you</h3>
-        <p>Everything runs on your computer or your servers. A model sees only what you and your agents send it.</p>
-        <a :href="withBase('/integrate/deploy')">Put it on a server</a>
-      </div>
+    <section class="inner">
+      <h2>Where to go next</h2>
+      <ul class="paths">
+        <li><a :href="withBase('/start/quick-start')">Look at it first</a> The demo has example data and a tour, and needs no AI key.</li>
+        <li><a :href="withBase('/integrate/your-app')">Use it from your own app</a> Make, read and change things for the person who is signed in.</li>
+        <li><a :href="withBase('/integrate/deploy')">Open it to other people</a> Put it on a server. The software is young, so have a person review the security first.</li>
+        <li><a :href="withBase('/integrate/troubleshooting')">Something goes wrong</a> What you see, and what to do about it.</li>
+      </ul>
     </section>
   </div>
 </template>
