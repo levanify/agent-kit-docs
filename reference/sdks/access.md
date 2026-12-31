@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 242868233fb8a9b9 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: f05aca2b62e2079a -->
 
 # Access: everything it offers
 
-Version 0.3.0: 90 endpoints, 34 functions, 6 commands. [About Access](/sdks/access)
+Version 0.4.0: 93 endpoints, 34 functions, 7 commands. [About Access](/sdks/access)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-access-sdk/blob/main/catalogue.json) names them.
 
@@ -77,6 +77,8 @@ What the server answers: your own code, its own pages, and signing in.
 - `POST /server/people link`
 - `POST /server/people remove`
 - `POST /server/projects disconnect`
+- `POST /server/projects end`
+- `POST /server/projects standard`
 - `POST /signin`
 - `POST /signin/forgot`
 - `POST /signin/link/*`
@@ -95,6 +97,7 @@ What the server answers: your own code, its own pages, and signing in.
 - `POST /v1/operator/permit`
 - `POST /v1/operator/secret`
 - `POST /v1/operator/server`
+- `POST /v1/operator/standard`
 - `POST /v1/operator/update`
 - `POST /v1/pass`
 - `POST /v1/products`
@@ -163,5 +166,6 @@ What you can run in a terminal.
 - `agent-access list`
 - `agent-access update`
 - `agent-access permit`
+- `agent-access standard`
 - `agent-access new-secret`
 - `agent-access disconnect`

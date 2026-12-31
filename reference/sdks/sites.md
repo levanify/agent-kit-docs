@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: f1e86a4f8422c702 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 224061c85718982b -->
 
 # Sites: everything it offers
 
-Version 0.5.0: 15 tools, 48 endpoints, 25 functions, 10 commands, 1 panel. [About Sites](/sdks/sites)
+Version 0.6.0: 15 tools, 48 endpoints, 25 functions, 10 commands, 1 panel. [About Sites](/sdks/sites)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-sites-sdk/blob/main/catalogue.json) names them.
 

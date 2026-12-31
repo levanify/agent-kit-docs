@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 7b55381b7696ae1c -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 69a5191d900bb441 -->
 
 # Tables: everything it offers
 
-Version 0.9.0: 60 tools, 128 endpoints, 402 functions, 3 commands, 1 panel. [About Tables](/sdks/tables)
+Version 0.10.0: 60 tools, 128 endpoints, 404 functions, 3 commands, 1 panel. [About Tables](/sdks/tables)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-tables-sdk/blob/main/catalogue.json) names them.
 
@@ -485,9 +485,11 @@ What the packages export.
 
 ### `@agent-tables/server`
 
+- `bucketFrom`
 - `claude`
 - `createTables`
 - `mayBeFramed`
+- `openStore`
 - `pagePolicy`
 - `peopleOf`
 - `readMaps`

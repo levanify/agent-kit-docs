@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: cfa4303b32e5da34 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: b77c723dbd86f612 -->
 
 # Video: everything it offers
 
-Version 0.3.0: 23 tools, 68 endpoints, 54 functions, 2 commands, 1 panel. [About Video](/sdks/video)
+Version 0.4.0: 23 tools, 68 endpoints, 54 functions, 2 commands, 1 panel. [About Video](/sdks/video)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-video-sdk/blob/main/catalogue.json) names them.
 

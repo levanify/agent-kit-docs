@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 93ab86746b6ff15f -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 95495b91dd51be71 -->
 
 # CRM: everything it offers
 
-Version 0.3.0: 16 tools, 14 endpoints, 45 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
+Version 0.4.0: 16 tools, 14 endpoints, 45 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-crm-sdk/blob/main/catalogue.json) names them.
 
