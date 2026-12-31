@@ -1,17 +1,17 @@
 # Run the demo
 
-The demo is one app with a chat and the products beside it. It has example data and a tour that needs no AI key.
+The demo bundles a chat interface alongside the workspace products, preloaded with sample data and a guided tour that runs without an AI API key.
 
 ## What you need
 
-| | Why |
+| Requirement | Why |
 | --- | --- |
-| [Node](https://nodejs.org) 26 and [pnpm](https://pnpm.io) | They run almost everything |
-| Git | Gets the products |
-| [Docker](https://www.docker.com), running | For Office's database, and for Doc Parser |
-| About 8 GB of free memory | Mostly for Doc Parser |
+| [Node](https://nodejs.org) 26 and [pnpm](https://pnpm.io) | Runs almost every product |
+| Git | Clones the repositories |
+| [Docker](https://www.docker.com) (running) | Runs Office's database and Doc Parser |
+| ~8 GB of free RAM | Mostly for Doc Parser |
 
-## Start it
+## Start the demo
 
 ```sh
 git clone --branch v%demo% https://github.com/levanify/agent-kit-demo-app.git
@@ -22,21 +22,21 @@ pnpm run build
 pnpm start
 ```
 
-Write `pnpm run setup` in full. The short form is a command of pnpm itself.
+Type `pnpm run setup` in full—`pnpm setup` is a built-in pnpm command that does something else.
 
-The first start also downloads Doc Parser, which has several gigabytes. The app opens before that is done. At the end the terminal shows the address and an owner key.
+The first startup downloads Doc Parser (several gigabytes), though the app opens while that finishes in the background. When it's ready, the terminal prints the local URL and your owner key.
 
 ## Sign in and take the tour
 
 1. Open [localhost:5200](http://localhost:5200).
-2. Choose **I run this server** and paste the owner key. You are Mia Holm of Halden Capital, a made-up investment firm.
-3. Allow the demo to use Agent Kit for this organization.
-4. Choose **Take the tour**, and press **Run the analysis**.
+2. Click **I run this server** and paste the owner key. You'll sign in as Mia Holm from Halden Capital, a fictional investment firm.
+3. Approve the demo to access Agent Kit for your organization.
+4. Click **Take the tour**, then press **Run the analysis**.
 
-Each step turns green when its result was read back and checked. [The tour](./tour) explains them.
+Each step turns green once its output has been read back and verified. See [Tour the demo](./tour) for what happens at each step.
 
-## Add a model
+## Add an AI model
 
-Choose **Your kit** and save a key for Claude, GPT or Gemini. It is encrypted, and only you use it. The chat and the last step of the tour work from then on.
+Open **Your kit** and add an API key for Claude, GPT, or Gemini. Your key is stored encrypted and used only for your account. Once saved, you can use the chat and run the final step of the tour.
 
-Choosing fewer products, keys for everybody, stopping, and deleting all data: see the [README of the demo](https://github.com/levanify/agent-kit-demo-app). Something in the way? See [When something goes wrong](/integrate/troubleshooting).
+To run fewer products, configure shared keys, stop the demo, or wipe its data, see the [demo README](https://github.com/levanify/agent-kit-demo-app). Run into an issue? Check [Troubleshooting](/integrate/troubleshooting).

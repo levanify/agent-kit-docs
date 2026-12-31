@@ -1,54 +1,54 @@
 # Choose your products
 
-Take one product, or several. Each runs alone, and [Agent Kit](/integrate/kit) puts all of them behind one address for agents.
+Use a single product or combine as many as you need. Every product runs on its own, and [Agent Kit](/integrate/kit) puts them behind a single address for your agents.
 
-## What do you want to do?
+## What are you trying to do?
 
-| You want | Take |
+| If you need... | Use |
 | --- | --- |
-| Lists of things with states, owners and dates. Forms. Workflows | [Tables](/sdks/tables) |
-| Excel, Word and PowerPoint files that people and agents edit | [Office](/sdks/office) |
-| Flowcharts, sticky notes, workshops | [Whiteboard](/sdks/whiteboard) |
-| A small website or shared list, made by an agent | [Sites](/sdks/sites) |
-| Tasks on a project board | [Kanban](/sdks/kanban) |
-| People, companies, deals and follow-ups | [CRM](/sdks/crm) |
-| Videos that are cut, commented on and exported | [Video](/sdks/video) |
-| Answers from a team's emails, meetings and documents, with sources | [Brain](/sdks/brain) |
-| Agents that remember a person from one app to the next | [Memory](/sdks/memory) |
-| A chat in your own app that runs Claude, GPT and Gemini | [Harness](/sdks/harness) |
-| Text out of PDFs, scans and Office files | [Doc Parser](/sdks/doc-parser) |
-| An email client for Gmail and Outlook, without agents | [Mail](/sdks/mail) |
-| Something that is not here | [A product of your own](/integrate/your-product) |
+| Structured records with statuses, owners, dates, forms, and workflows | [Tables](/sdks/tables) |
+| Excel, Word, and PowerPoint files that people and agents edit together | [Office](/sdks/office) |
+| Flowcharts, sticky notes, and collaborative workshops | [Whiteboard](/sdks/whiteboard) |
+| Lightweight websites or shared lists built by an agent | [Sites](/sdks/sites) |
+| Project boards and task tracking | [Kanban](/sdks/kanban) |
+| Contacts, companies, deals, and follow-ups | [CRM](/sdks/crm) |
+| Short videos edited, commented on, and exported together | [Video](/sdks/video) |
+| Answers grounded in your team's emails, meetings, and documents, with citations | [Brain](/sdks/brain) |
+| Personal agent memory that carries across apps and assistants | [Memory](/sdks/memory) |
+| A chat interface in your app that runs Claude, GPT, and Gemini | [Harness](/sdks/harness) |
+| Clean text extracted from PDFs, scans, and Office files | [Doc Parser](/sdks/doc-parser) |
+| A self-hosted email client for Gmail and Outlook (no agent access) | [Mail](/sdks/mail) |
+| Something custom | [Build your own product](/integrate/your-product) |
 
-## Ones that are easy to mix up
+## Products that are easy to confuse
 
-**Memory or Brain?** Memory belongs to one person and fills itself from their conversations with agents. Brain belongs to a team and holds only what somebody chose to put in. Use both if you want both.
+**Memory vs. Brain?** Memory is private to one person and fills automatically from their agent conversations. Brain is shared with a team and holds only what people explicitly add. Use both if you want both.
 
-**Tables or Office?** Tables is for records: many things of the same kind that change state, such as customers or orders. Office is for files: a model with its own layout and formulas, a report, a deck.
+**Tables vs. Office?** Tables is for structured records—many items of the same type moving through states, like customers or orders. Office is for bespoke files: a financial model with custom layout and formulas, a written report, or a slide deck.
 
-**Tables, Kanban or CRM?** Tables is what you make of it. Kanban and CRM already know what a task or a deal is, and have rules for them.
+**Tables vs. Kanban or CRM?** Tables is general-purpose; you define the schema. Kanban and CRM come with built-in concepts and rules for tasks and deals.
 
-**Sites or your own app?** Sites are static pages with data and no server code of their own. If you need server code, payments or email, build an app.
+**Sites vs. a custom app?** Sites hosts static pages backed by lightweight collections, with no custom server code. If you need backend logic, payments, or transactional email, build a full app instead.
 
-**Brain or Doc Parser?** Doc Parser turns one file into text and keeps nothing. Brain keeps text and answers questions about it.
+**Brain vs. Doc Parser?** Doc Parser extracts text from a file and stores nothing. Brain stores content and answers questions about it with sources.
 
-## Common combinations
+## Common stacks
 
-| | |
+| Use case | Recommended products |
 | --- | --- |
-| **A team workspace in Claude, ChatGPT or Codex** | Access, Agent Kit, Tables, Office |
-| **An assistant in your own app** | Harness, and Memory so that it knows its user |
-| **Answers from company documents** | Access, Brain, Doc Parser |
-| **Everything** | [The demo](./quick-start) |
+| **A team workspace for Claude, ChatGPT, or Codex** | Access, Agent Kit, Tables, Office |
+| **An assistant embedded in your own app** | Harness, plus Memory so it remembers each user |
+| **Search and Q&A over company documents** | Access, Brain, Doc Parser |
+| **Try everything at once** | [The demo](./quick-start) |
 
 ## Do you need Access?
 
-| Who uses it | Use | |
+| Scenario | Sign-in method | Notes |
 | --- | --- | --- |
-| Only you, with one product | An owner key | Each product makes one for you on your own computer. Nothing to set up |
-| A team, or several products, or Agent Kit | [Access](/integrate/sign-in) | One more small server. People sign in once |
-| The people of an app you have already | `HOST_APP_URL`, `HOST_APP_SECRET` | Your app says who somebody is. [How](/sdks/access#use-the-sign-in-you-have) |
+| Just you, using one product | Owner key | Each product generates one locally—zero setup |
+| A team, multiple products, or Agent Kit | [Access](/integrate/sign-in) | One lightweight server for single sign-in across everything |
+| Users of an existing app | `HOST_APP_URL`, `HOST_APP_SECRET` | Your app vouches for signed-in users. [Learn how](/sdks/access#use-the-sign-in-you-have) |
 
-::: warning Decide before real work begins
-Decide this before people begin. If you change it later, they count as new people and cannot open what they made before.
+::: warning Choose before real work begins
+Switching sign-in methods later assigns new user IDs, so people won't be able to open items they created under the previous method.
 :::

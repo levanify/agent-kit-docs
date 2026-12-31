@@ -49,13 +49,13 @@ export function llmsTxt(menu: MenuItem[], site: string): string {
   });
   return `# Agent Kit
 
-> Open-source products that people and AI agents work in together, on your own servers, with one sign-in and one MCP address. The work stays yours, and any assistant can continue it.
+> Open-source workspace products that people and AI agents use together on your own servers, with single sign-in and one MCP address. Your work stays yours, and any assistant can pick up where another left off.
 
-To set it up for somebody, follow this guide from top to bottom: https://raw.githubusercontent.com/levanify/agent-kit-demo-app/main/SETUP.md
+To set up Agent Kit for someone, follow this guide from top to bottom: https://raw.githubusercontent.com/levanify/agent-kit-demo-app/main/SETUP.md
 
-To change one of the products, read AGENTS.md in its repository first. To make a new one, start from https://github.com/levanify/agent-kit-new-template.
+To modify a product, read AGENTS.md in its repository first. To build a new one, start from https://github.com/levanify/agent-kit-new-template.
 
-Every page of this site is Markdown too: put .md behind its address. These are all of them.
+Every page on this site is also available as Markdown—just append .md to its URL. Here is the full list:
 
 ${parts.join("\n")}`;
 }

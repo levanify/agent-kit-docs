@@ -1,53 +1,53 @@
-# Roll it out to a team
+# Roll out to a team
 
-Start small, and add people and products when the first ones help. Each step works without the next one.
+Start small, and expand to more people and products once the first workflow proves useful. Every stage delivers value on its own.
 
 ## 1. One team, two products
 
-Pick a job that a team does every week, and the two products that it needs. Tables and Office fit most teams. [Set them up on one computer](/start/set-up), and do the job once yourself with Claude or Codex.
+Pick a recurring workflow your team already does every week, along with the two products that support it—Tables and Office are a strong starting point for most teams. [Set them up locally](/start/set-up) and run through the workflow yourself with Claude or Codex.
 
-Go on when the result is good enough to send to a colleague.
+Move on to a server once the output is good enough to send to a colleague.
 
-## 2. A server
+## 2. Move to a server
 
-[Put Access, Kit and these two products on a server](./deploy). Do three things before anybody else comes in:
+[Deploy Access, Kit, and those two products to a server](./deploy). Before inviting anyone else, verify three things:
 
-1. Restore a backup once.
-2. Sign in as a second person. Share something, and take it back.
-3. Remove that person in Access. A minute later they must be out everywhere.
+1. Restore a backup from scratch.
+2. Sign in as a second user, share an item, and revoke sharing.
+3. Remove that user in Access and confirm they lose access everywhere within a minute.
 
-The server starts empty. What you made on the first computer does not move there by itself.
+The server starts fresh—items you created on your local machine won't transfer automatically.
 
-## 3. The people
+## 3. Onboard your team
 
-Make your organization in Access and invite the team by email address, or let them use the accounts of your company. Make groups for what belongs together, such as **Finance**.
+Create your organization in Access and invite teammates by email (or connect your company's SSO). Set up groups for teams that share access, such as **Finance**.
 
-In Access, open your organization and then **Products**. There you say who may use what through agents:
+In Access, open your organization and go to **Products** to configure which scopes agents can use:
 
-| Permit | An agent may |
+| Permit | What agents can do |
 | --- | --- |
-| `read` | look things up |
-| `read`, `write` | also change things |
-| `read`, `write`, `publish` | also put a site online, if its person agreed to that |
+| `read` | Look up and read data |
+| `read`, `write` | Create and modify items |
+| `read`, `write`, `publish` | Publish a site publicly (if the user also approves publishing) |
 
-Begin with `read` where a mistake would be expensive.
+Start with `read` anywhere an accidental write would be costly.
 
-## 4. Their assistants
+## 4. Connect their assistants
 
-Everybody adds [one address](./kit#connect-a-chat-app) to the assistant they already use. They sign in once, and choose what it may do. Two people can use two different assistants on the same table.
+Have everyone add [Kit's single MCP address](./kit#connect-a-chat-app) to whichever assistant they already use. They sign in once and pick what it can access. Two teammates can even use completely different assistants on the same table.
 
-Tell people three things:
+Make sure everyone knows three things:
 
-- What you make is private until you share it. In Kanban and CRM, your whole organization sees it.
-- An agent sees what you can see, and nothing else.
-- Under **Your agents** in Access you can end each connection.
+- Anything you create is private until you share it (except in Kanban and CRM, where your whole organization sees it by default).
+- An agent only sees what you can see—nothing more.
+- You can inspect or revoke any assistant's access anytime under **Your agents** in Access.
 
-## 5. Look, and add more
+## 5. Monitor and expand
 
-**Agent actions**, also a page of your organization in Access, shows what agents did, for whom, and how it ended. Look at it after a week. If many calls were refused, somebody probably needs a permit, or something was not shared with them. A product that nobody calls does not need to be there.
+After the first week, check **Agent actions** under your organization in Access to see what agents ran, for whom, and whether calls succeeded. A spike in rejected calls usually points to a missing permit or an unshared item. If nobody is using a product, turn it off.
 
-Add the next product with one command, and [permit](./kit#start-it) it. Nobody has to connect their assistant again, unless the product is personal, as Memory is.
+Adding the next product takes one command and a [permit](./kit#start-it). Nobody needs to reconnect their assistant—except for personal products like Memory.
 
-## If you want to stop
+## Leaving Agent Kit
 
-Your work is in databases and files on your server. Office gives Excel, Word and PowerPoint files, and Tables gives CSV and Excel. The databases are SQLite and Postgres, which many other programs open. Take back the permits, and agents are out at once.
+All of your work stays in standard files and databases on your own servers. Office exports standard Excel, Word, and PowerPoint files, and Tables exports CSV and Excel. Underlying databases are standard SQLite and Postgres that any compatible tool can open. Revoke permits in Access, and agents lose access immediately.

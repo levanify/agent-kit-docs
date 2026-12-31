@@ -1,47 +1,47 @@
 # Add a chat
 
-[Harness](/sdks/harness) runs Claude, GPT and Gemini, each in its own lab's program, and gives your app one conversation with one stream of events. Connected to [Agent Kit](./kit), the models can use every product that the person allowed. You write no code for that.
+[Harness](/sdks/harness) runs Claude, GPT, and Gemini—each on its provider's official runtime—and gives your app one unified conversation and event stream. When connected to [Agent Kit](./kit), models automatically get access to every product the signed-in user has approved, with no glue code required.
 
-## The server
+## Run the server
 
-Run Harness as a server of its own, or inside your Node server.
+Run Harness either as a standalone service or mounted inside your existing Node server:
 
-- **Its own server:** set the three `AGENT_ACCESS_…` settings, and `KIT_MCP=https://kit.example.com/mcp`. The [README of Harness](https://github.com/levanify/agent-harness-sdk#start) has the steps.
-- **Inside yours:** `createHarnessServer` of `@levanify/harness-server` takes the same as options. The demo does this in [`server/app.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/app.ts).
+- **Standalone server:** configure the three `AGENT_ACCESS_…` environment variables along with `KIT_MCP=https://kit.example.com/mcp`. Follow the [Harness README](https://github.com/levanify/agent-harness-sdk#start) for full instructions.
+- **Inside your Node server:** pass the same options to `createHarnessServer` from `@levanify/harness-server`. See [`server/app.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/app.ts) in the demo for a working example.
 
-In Access, the address for agents of this project ends in **`/v1`**, not `/mcp`. Choosing Harness from the list of `connect` does that.
+In Access, Harness's agent endpoint ends in **`/v1`** rather than `/mcp`. Picking Harness from `pnpm agent-access connect` configures this automatically.
 
-::: warning Name Kit in `HARNESS_TRUSTED_HOSTS`
-Harness does not call addresses on your own computer or a private network unless you name them, as `localhost:4600`. That is a protection. Without it, the models do not see your products.
+::: warning Add Kit to `HARNESS_TRUSTED_HOSTS`
+As a security precaution, Harness blocks calls to `localhost` and private networks unless you explicitly allow them (for example, `localhost:4600`). Without this setting, models won't see your products.
 :::
 
-## The page
+## Build the UI
 
-`createHarnessClient` starts conversations and sends messages, and `useConversation` keeps a React page up to date. [Put it in your app](https://github.com/levanify/agent-harness-sdk#put-it-in-your-app) shows both. [`web/Chat.tsx`](https://github.com/levanify/agent-kit-demo-app/blob/main/web/Chat.tsx) of the demo is a whole chat.
+Use `createHarnessClient` to start conversations and send messages, and `useConversation` to keep a React UI synced with the event stream. See [Put it in your app](https://github.com/levanify/agent-harness-sdk#put-it-in-your-app) for usage, or inspect [`web/Chat.tsx`](https://github.com/levanify/agent-kit-demo-app/blob/main/web/Chat.tsx) in the demo for a complete implementation.
 
-Three things a page has to show:
+Your chat UI needs to render three things:
 
-- **What was said**, and which tools were used.
-- **What waits for the person:** an approval, or a question. They allow it once, always, or not at all.
-- **How a turn ended:** done, failed with a message, or stopped.
+- **Messages and tool activity:** what was said and which tools ran.
+- **Pending user input:** approval prompts or clarifying questions, where the user can allow once, always allow, or deny.
+- **Turn status:** completed, failed (with the error message), or stopped.
 
-The stream goes on where it was after a reload or a lost connection.
+Streams resume automatically from where they left off after a page reload or dropped connection.
 
-## Tell the model what the person sees
+## Share screen context with the model
 
-Send `context` with a message, such as "The user is looking at the base Fjord launch." It is for the model only, and never looks like something that the person said.
+Pass `context` alongside a message—for example, `"The user is looking at the base Fjord launch."` Context is sent only to the model and is never shown as something the user typed.
 
-If you use Brain and Memory, say in the instructions when to use which:
+If you run both Brain and Memory, clarify when to use each in your system instructions:
 
 ```txt
 - Brain: what the company knows. Look here before you answer questions about the company, and name the source.
 - Memory: what you know about this user.
 ```
 
-## Before others use it
+## Before opening to users
 
-- Use API keys. The labs do not allow personal logins behind a product for others.
-- `HARNESS_PRICES` takes credits from an organization for your shared keys.
-- Read [what is tested and what is not](https://github.com/levanify/agent-harness-sdk#what-is-tested-and-what-is-not).
+- Use provider API keys. Model labs prohibit backing a multi-user product with personal subscriptions.
+- Set `HARNESS_PRICES` to deduct credits from an organization when using your shared API keys.
+- Review [what is tested and what is not](https://github.com/levanify/agent-harness-sdk#what-is-tested-and-what-is-not) in Harness.
 
-Next: [show products in your app](./embed).
+Next: [embed products in your app](./embed).

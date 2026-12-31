@@ -1,38 +1,38 @@
 # Brain
 
-A place for what your team knows. People feed it emails, meetings and documents, and any agent can ask it. It answers with sources.
+A shared knowledge base for your team. Feed it emails, meeting notes, and documents, and any agent can query it and cite the original sources.
 
-[Source](https://github.com/levanify/agent-brain-sdk) · [v%brain%](https://github.com/levanify/agent-brain-sdk/releases/tag/v%brain%) · Node 26 · port 4747 · [everything it offers](/reference/sdks/brain)
+[Source](https://github.com/levanify/agent-brain-sdk) · [v%brain%](https://github.com/levanify/agent-brain-sdk/releases/tag/v%brain%) · Node 26 · port 4747 · [Full reference](/reference/sdks/brain)
 
-**Use it when** answers are spread over many documents and mailboxes. For what one person's agents learned about them, use [Memory](./memory).
+**Use Brain when** answers are scattered across documents, threads, and inboxes. For personal context that agents learn about one individual, use [Memory](./memory).
 
-[Start it](https://github.com/levanify/agent-brain-sdk#try-it) · [In your own app](https://github.com/levanify/agent-brain-sdk/blob/main/docs/integrate.md) · [Feed it on a schedule](https://github.com/levanify/agent-brain-sdk#feed-it-on-a-schedule) · [Research and scans](https://github.com/levanify/agent-brain-sdk/blob/main/docs/analysis.md) · [Host it for a team](https://github.com/levanify/agent-brain-sdk#host-it-for-a-team)
+[Get started](https://github.com/levanify/agent-brain-sdk#try-it) · [Integrate in your app](https://github.com/levanify/agent-brain-sdk/blob/main/docs/integrate.md) · [Scheduled ingestion](https://github.com/levanify/agent-brain-sdk#feed-it-on-a-schedule) · [Research and scans](https://github.com/levanify/agent-brain-sdk/blob/main/docs/analysis.md) · [Host for a team](https://github.com/levanify/agent-brain-sdk#host-it-for-a-team)
 
 ## With and without a model
 
-Search works without a model. With one, an owner can also turn on **labels** for people, companies and topics, and **facts**: dated sentences, each with its source. Each brain has its own switches.
+Full-text and semantic search work without an AI model key. With a model key configured, a brain owner can also enable automatic **labels** (people, companies, topics) and **facts** (dated statements linked to their sources). Each brain toggles these independently.
 
-## Who may do what
+## Roles and permissions
 
-| | Ask | Feed and correct | Share, decide, delete |
+| Role | Search & ask | Ingest & correct | Share, configure & delete |
 | --- | --- | --- | --- |
-| Viewer | yes | | |
-| Editor | yes | yes | |
-| Owner | yes | yes | yes |
+| Viewer | Yes | | |
+| Editor | Yes | Yes | |
+| Owner | Yes | Yes | Yes |
 
-An agent only asks, feeds and corrects, even for an owner.
+Agents can only search, ingest, and correct—even when acting for an owner.
 
-::: warning Everybody with access can read all of it
-Brain does not know who could see the original email. If people should see different things, make two brains.
+::: warning Everyone with access sees everything in a brain
+Brain doesn't inherit permissions from the original email or document. If two groups shouldn't see the same sources, create separate brains.
 :::
 
 ## Good to know
 
-- Give everything that you feed a stable `key`. Feeding the same thing twice then does nothing.
-- A search gives the best parts of the originals. An agent opens up to four of them at once to check before it answers.
-- For photos and scans, connect [Doc Parser](./doc-parser).
+- Pass a stable `key` for every item you ingest so re-ingesting the same document is a safe no-op.
+- Search returns the most relevant excerpts, and agents can open up to four full originals at once to verify before answering.
+- Connect [Doc Parser](./doc-parser) to ingest scanned PDFs and document photos.
 
-## Limits
+## Limitations
 
-- No connections of its own to Microsoft 365 or Google. People's agents feed it.
-- Your app cannot make a brain for somebody. The person makes it once.
+- No built-in connectors for Microsoft 365 or Google Workspace—team members' agents handle ingestion.
+- Apps and agents can't create a new brain on a user's behalf; a person creates it once in the UI.

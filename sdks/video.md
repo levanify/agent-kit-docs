@@ -1,28 +1,28 @@
 # Video
 
-Cut, caption and comment on short videos in the browser, together with agents, and export them as MP4.
+Cut, caption, and review short videos in the browser alongside agents, then export them as MP4.
 
-[Source](https://github.com/levanify/agent-video-sdk) · [v%video%](https://github.com/levanify/agent-video-sdk/releases/tag/v%video%) · Node 26, FFmpeg and Chromium · port 4800 · [everything it offers](/reference/sdks/video)
+[Source](https://github.com/levanify/agent-video-sdk) · [v%video%](https://github.com/levanify/agent-video-sdk/releases/tag/v%video%) · Node 26, FFmpeg, and Chromium · port 4800 · [Full reference](/reference/sdks/video)
 
-**Use it when** you want a short film with titles, a voice and subtitles, and several people or agents work on it.
+**Use Video when** people and agents are collaborating on a short clip with titles, voiceover, and subtitles.
 
-[Start it](https://github.com/levanify/agent-video-sdk#run-locally) · [Edit and review](https://github.com/levanify/agent-video-sdk#edit-and-review) · [API, limits and servers](https://github.com/levanify/agent-video-sdk/blob/main/docs/api.md)
+[Get started](https://github.com/levanify/agent-video-sdk#run-locally) · [Edit and review](https://github.com/levanify/agent-video-sdk#edit-and-review) · [API, limits, and servers](https://github.com/levanify/agent-video-sdk/blob/main/docs/api.md)
 
-## How an agent works with it
+## Typical agent workflow
 
-1. `create_video`, or `open_video` for one that exists.
-2. `import_media` for small files. Your own code uploads large ones.
-3. `cut_video` or `edit_video`, with the `revision` that it read.
-4. `start_render`, then `render_status` until it is done. If the answer was lost, look at the job before starting another.
-5. `inspect_frame` to see how it looks.
+1. Call `create_video`, or `open_video` for an existing project.
+2. Use `import_media` for small clips (upload larger files from your own code).
+3. Apply changes with `cut_video` or `edit_video`, passing the `revision` you read.
+4. Run `start_render`, then poll `render_status` until it finishes. If a response is lost, check the existing job before starting a new render.
+5. Call `inspect_frame` to visually verify the output.
 
 ## Good to know
 
-- Comments stay at their moment of the film, and at the version they were about.
-- Every version is kept, and can be brought back.
+- Comments stay anchored to both their timestamp and the exact version they were written on.
+- Every version is preserved and can be restored anytime.
 
-## Limits
+## Limitations
 
-- At most 180 seconds, 1280 × 720.
-- One server, and one export at a time.
-- People do not see each other's cursor. If two change the same version, the second one does it again.
+- Maximum 180 seconds at 1280 × 720.
+- Single server, one export job at a time.
+- No live multiplayer cursors—if two people edit the same version simultaneously, the second save must reload and reapply.

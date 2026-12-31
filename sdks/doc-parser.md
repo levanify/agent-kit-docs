@@ -1,21 +1,21 @@
 # Doc Parser
 
-Turns files into text that a model or a search can use: PDFs with their layout, tables, scans, photos of documents, Office files. [Docling](https://docling.ai) does the reading, on your own machine.
+Extracts clean, structured text from PDFs (preserving layout and tables), scanned pages, photos of documents, and Office files—ready for models and search indexes. Powered by [Docling](https://docling.ai) running locally on your own hardware.
 
-[Source](https://github.com/levanify/agent-doc-parser-sdk) · [v%doc-parser%](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v%doc-parser%) · Docker, about 8 GB of memory · port 5001 · [everything it offers](/reference/sdks/doc-parser)
+[Source](https://github.com/levanify/agent-doc-parser-sdk) · [v%doc-parser%](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v%doc-parser%) · Docker (~8 GB RAM) · port 5001 · [Full reference](/reference/sdks/doc-parser)
 
-**Use it when** people give you files and you need what is in them. It keeps nothing.
+**Use Doc Parser when** you need reliable text extraction from uploaded files. It is completely stateless and stores nothing.
 
-[Start it](https://github.com/levanify/agent-doc-parser-sdk#start-it) · [Use it from code](https://github.com/levanify/agent-doc-parser-sdk#use-it) · [Sizes, more workers and failures](https://github.com/levanify/agent-doc-parser-sdk/blob/main/docs/self-hosting.md)
+[Get started](https://github.com/levanify/agent-doc-parser-sdk#start-it) · [Call from code](https://github.com/levanify/agent-doc-parser-sdk#use-it) · [Sizing, workers, and error handling](https://github.com/levanify/agent-doc-parser-sdk/blob/main/docs/self-hosting.md)
 
-The first start downloads several gigabytes. `http://localhost:5001/ready` says when it can work.
+The first startup downloads several gigabytes of models. Poll `http://localhost:5001/ready` to see when it's ready to accept requests.
 
-## With Brain
+## Pairing with Brain
 
-[Brain](./brain) reads most documents itself. For photos, scans and PDFs with a layout, set `AGENT_DOC_PARSER_URL` and `AGENT_DOC_PARSER_KEY` on the server of Brain.
+[Brain](./brain) parses most text documents on its own. To handle photos, scans, and complex PDF layouts, set `AGENT_DOC_PARSER_URL` and `AGENT_DOC_PARSER_KEY` on your Brain server.
 
-## Limits
+## Limitations
 
-- One key for everybody. Do not put it on the internet.
-- No web page and no tools for agents. It is for your server.
-- No people, so it does not need Access.
+- Uses a single shared API key—never expose it directly to the public internet.
+- Backend service only: no web UI and no MCP tools.
+- Doesn't manage users, so it doesn't require Access.

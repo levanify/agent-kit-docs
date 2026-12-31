@@ -1,34 +1,34 @@
 # Sites
 
-Small websites that any of your agents can build and change, with an address, a database and versions, on a server you own.
+Lightweight websites that any of your agents can create and update—complete with a URL, built-in storage, and version history, running on your own server.
 
-[Source](https://github.com/levanify/agent-sites-sdk) · [v%sites%](https://github.com/levanify/agent-sites-sdk/releases/tag/v%sites%) · Node 26, Docker or Cloudflare · port 8787 · [everything it offers](/reference/sdks/sites)
+[Source](https://github.com/levanify/agent-sites-sdk) · [v%sites%](https://github.com/levanify/agent-sites-sdk/releases/tag/v%sites%) · Node 26, Docker, or Cloudflare · port 8787 · [Full reference](/reference/sdks/sites)
 
-**Use it when** you want a page or a shared list quickly: a trip plan, a sign-up form, a results table. If it needs server code, payments or email, build an app.
+**Use Sites when** you want a quick page or shared tool—a trip itinerary, a sign-up form, or a status tracker. If you need custom server logic, payments, or email, build a full app instead.
 
-[Start it](https://github.com/levanify/agent-sites-sdk#try-it) · [Run your own server](https://github.com/levanify/agent-sites-sdk/blob/main/docs/self-hosting.md) · [What has been tested](https://github.com/levanify/agent-sites-sdk/blob/main/docs/status.md)
+[Get started](https://github.com/levanify/agent-sites-sdk#try-it) · [Self-hosting](https://github.com/levanify/agent-sites-sdk/blob/main/docs/self-hosting.md) · [What has been tested](https://github.com/levanify/agent-sites-sdk/blob/main/docs/status.md)
 
-Ask an agent: "Use Agent Sites to make a packing list for our trip that my family can tick off on their phones."
+Try asking an agent: *"Use Agent Sites to make a packing list for our trip that my family can tick off on their phones."*
 
-## What a site is
+## Anatomy of a site
 
-A folder of files, with a `site.json` that says what the server provides:
+Each site is a folder of static files plus a `site.json` manifest that declares what the platform provides:
 
-| In `site.json` | |
+| Field in `site.json` | Purpose |
 | --- | --- |
-| `collections` | Documents that the page reads and writes, with rules for who may do what |
-| `sources` | Data that the server fetches from somewhere on a schedule. Its keys stay on the server |
-| `hosts` | Other servers that the page may load from, once a person has said yes |
+| `collections` | Document stores the page can read and write, with per-role access rules |
+| `sources` | External data fetched by the server on a schedule (API keys stay server-side) |
+| `hosts` | External domains the page is allowed to load from, once approved by a person |
 
-The rules name `anyone`, `signed-in`, `viewer`, `editor` or `author`. Never let `anyone` read email addresses or phone numbers.
+Access rules can target `anyone`, `signed-in`, `viewer`, `editor`, or `author`. Never grant `anyone` read access to email addresses, phone numbers, or other sensitive fields.
 
-## What only people can do
+## Human-only controls
 
-Decide who opens a site, approve other hosts, and enter secrets. A new site is private. An agent needs the permission to publish before it can put one online.
+Only people can change site visibility, approve external hosts, or enter secrets. Every new site starts private, and an agent needs explicit `publish` permission before it can put a site online.
 
-## Limits
+## Limitations
 
-- No code on the server, no emails, no uploads by visitors, no payments.
-- Open pages look for changes every few seconds. That suits lists, not fast games.
-- No domain of its own for a single site.
-- Agents and code use MCP. There is no other API.
+- No custom server-side code, outbound email, visitor file uploads, or payments.
+- Open pages poll for updates every few seconds—great for collaborative lists, not real-time games.
+- No custom domains for individual sites.
+- MCP interface only (no separate HTTP API).

@@ -1,56 +1,56 @@
-# When something goes wrong
+# Troubleshooting
 
 ## Starting the demo
 
-| You see | Do this |
+| Symptom | Fix |
 | --- | --- |
-| `pnpm setup` changes your shell and builds nothing | Use `pnpm run setup`. The short form is a command of pnpm itself |
-| `Something else already answers at …` | The demo is open twice, or another program has the port. Stop it, or start on other ports: `DEMO_PORT=5300 pnpm start` |
-| Office is not running | Docker has to be running. See `data/logs/office.log` |
-| Doc Parser is not ready | The first start downloads several gigabytes and then loads models. Watch it with `docker ps` |
-| The last step says it needs a model | Put a key in `.env`, or save one under **Your kit** |
+| `pnpm setup` edits your shell config and builds nothing | Run `pnpm run setup` in full—`pnpm setup` is a built-in pnpm command |
+| `Something else already answers at …` | The demo is already running, or another app is using the port. Stop it or pick a different port range: `DEMO_PORT=5300 pnpm start` |
+| Office isn't running | Make sure Docker is running, then check `data/logs/office.log` |
+| Doc Parser isn't ready | The first startup downloads several gigabytes and loads ML models. Track progress with `docker ps` |
+| The final tour step asks for a model | Add an API key in `.env`, or save one under **Your kit** |
 
-Each product writes to its own file in `data/logs`.
+Each product writes its logs to a separate file in `data/logs`.
 
 ## Signing in
 
-| You see | Why |
+| Symptom | Cause and fix |
 | --- | --- |
-| You sign in, and are asked again | The address in the browser is not the one in the product's settings. `localhost` and `127.0.0.1` are different |
-| Access says that the address is not known | The sign-in address must end in `/access/callback` and be exactly the same as what was connected. `pnpm agent-access list` shows it, and `update` changes it |
-| The product does not start: more than one kind of sign-in | Set only one of `AGENT_ACCESS_…`, `HOST_APP_…` and `OWNER_KEY` |
-| Your old files are gone after you changed the sign-in | People have other IDs now. Change back to see them |
-| Signing out is refused | Your page sends `Referrer-Policy: no-referrer`. Use `same-origin` |
-| In Docker, a product cannot reach Access | There, `localhost` is the container itself. Use an address that both can reach |
+| You sign in, then get prompted to sign in again | The URL in your browser doesn't match the product's origin setting. `localhost` and `127.0.0.1` count as different origins |
+| Access says the callback URL isn't recognized | The callback URL must end in `/access/callback` and exactly match what's registered in Access. Check with `pnpm agent-access list` and fix with `pnpm agent-access update` |
+| Product fails to start with a multiple sign-in error | Configure only one of `AGENT_ACCESS_…`, `HOST_APP_…`, or `OWNER_KEY` |
+| Existing files disappear after changing sign-in methods | Switching sign-in methods assigns new user IDs. Switch back to access earlier items |
+| Sign-out is rejected | Your page sends `Referrer-Policy: no-referrer`. Switch it to `same-origin` |
+| A product in Docker can't reach Access | Inside a container, `localhost` refers to the container itself. Use a hostname or IP reachable by both containers |
 
 ## Agents
 
-| You see | Why |
+| Symptom | Cause and fix |
 | --- | --- |
-| A product is missing in the chat | It needs a permit in Access, and the person must have allowed it. See **Products** and **Your agents** there. The app may also show an old list of tools: open a new chat |
-| Memory is missing | It is personal. Connect the app again and tick it |
-| An agent cannot publish a site | The permit needs `publish`, and the person has to tick it when they connect |
-| Everything is empty for the agent | It was allowed for another organization, or for "Only me" |
-| A change is "not confirmed" | The answer got lost. Look at the current state before you try again |
-| `403 An agent cannot make a brain` | Only a person can. Make it in Brain's own page, then share it |
-| `people.passes.get` gives `null` | The person has not allowed your app in that product. Send them to `people.passes.page(…)` |
-| The models in Harness do not see your products | Set `KIT_MCP`, and name its host in `HARNESS_TRUSTED_HOSTS` |
-| `404` for something that you know is there | It is not shared with this person. Products do not say more, on purpose |
+| A product doesn't show up in chat | Check that the product has a permit in Access (**Products**) and that the user approved it (**Your agents**). If the chat app cached an older tool list, start a new conversation |
+| Memory is missing | Memory is a personal product—reconnect your chat app and check Memory explicitly |
+| Agent can't publish a site | Both the organization permit and the user's app connection must include `publish` |
+| Everything looks empty to the agent | The connection was approved for a different organization, or for **Only me** |
+| A write returns "not confirmed" | The network response was lost in transit. Check the current state before retrying |
+| `403 An agent cannot make a brain` | Only humans can create a Brain. Create it in Brain's web UI, then share it |
+| `people.passes.get` returns `null` | The user hasn't authorized your app for that product yet. Redirect them to `people.passes.page(…)` |
+| Models in Harness can't see your products | Set `KIT_MCP` and add Kit's host to `HARNESS_TRUSTED_HOSTS` |
+| `404` for an item you know exists | The item isn't shared with the signed-in user. Products return `404` intentionally to avoid leaking existence |
 
-**Agent actions** in Access shows whether a call arrived, and how it ended.
+Check **Agent actions** in Access to verify whether a call reached a product and how it ended.
 
-## Things that surprise people
+## Common surprises
 
-**Memory says "Nothing remembered yet", but your agent saved something.** A person has one memory of their own and one in each organization. The page opens on **Only me**. Choose the organization at the top right.
+**Memory says "Nothing remembered yet" even though your agent saved facts.** Everyone has a personal memory plus one per organization, and the UI opens on **Only me** by default. Switch organizations in the top-right corner.
 
-**Tables shows 119 where you wrote 118.50.** The number is right, and shown without decimals. Set `decimals: 2` on the field, or `format: "money"`.
+**Tables displays `119` when you entered `118.50`.** The exact value is stored, just rounded for display. Set `decimals: 2` or `format: "money"` on the field.
 
-**An Office column is very narrow.** `setSize` counts in points, and not in characters as Excel does. `"size": "fit"` fits a column to what was typed in it. For formulas that you write in the same request, give points, such as 80.
+**An Office column looks way too narrow.** `setSize` measures width in points, not characters like Excel. `"size": "fit"` auto-fits typed values, but for newly written formulas in the same request, pass an explicit point width like `80`.
 
-**A change is refused because something changed.** Somebody edited the same place since you read it. Read again, and send the change with the new `revision`.
+**A write fails because something changed.** Someone else modified the same item after you read it. Read the latest state and retry with the updated `revision`.
 
-**A product stays empty in a frame.** See [the rules for frames](./embed#a-frame).
+**A framed product stays blank.** Check [the iframe requirements](./embed#a-frame).
 
 ## Still stuck?
 
-See [known issues](/project/issues-and-ideas), or open an issue in the repository of the SDK, with the lines from its log.
+Check [Known issues](/project/issues-and-ideas), or open an issue in the relevant SDK repository with the relevant lines from its log.

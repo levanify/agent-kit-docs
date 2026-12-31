@@ -1,6 +1,6 @@
-# One product alone
+# Connect a single product
 
-Most people connect their chat app once, to [Agent Kit](./kit). You can also connect it to a single product, for example to try one on your own computer.
+Most people connect their chat app once to [Agent Kit](./kit) to get every product behind one URL. You can also connect directly to an individual product—handy when you're trying one out locally.
 
 ## Claude Code and Codex
 
@@ -12,30 +12,30 @@ claude mcp add --transport http agent-tables http://localhost:4500/mcp
 codex mcp add agent-tables --url http://localhost:4500/mcp
 ```
 
-In Claude Code, type `/mcp`, choose `agent-tables` and sign in. With Access, a page asks what the agent may do and for which organization. Then ask for something: "Make a base for our job applicants, with a kanban by stage."
+In Claude Code, run `/mcp`, select `agent-tables`, and complete sign-in. If you're running Access, you'll pick an organization and choose what the agent is allowed to do. Then try a prompt like: *"Make a base for our job applicants, with a kanban by stage."*
 
-Every product has its address for agents at `/mcp`. The [ports are here](/reference/settings#each-product). Without Kit the names of tools have no product in front, except in CRM.
+Every product serves its MCP endpoint at `/mcp` (see [Settings and ports](/reference/settings#each-product) for port numbers). When connected directly without Kit, tool names have no product prefix—except in CRM.
 
-## Memory does more with its own command
+## Connecting Memory with automatic hooks
 
-It also adds hooks, so that every turn is saved without the agent having to think of it:
+Memory includes its own setup command that also installs hooks so every conversation turn is captured automatically, without the agent having to remember to save it:
 
 ```sh
 agent-memory connect claude-code
 agent-memory connect codex
-agent-memory connect claude-code --dry-run   # shows what it would change
+agent-memory connect claude-code --dry-run   # preview changes without writing
 ```
 
-## Without a browser
+## Headless scripts and servers
 
-A script or a server cannot open a sign-in page. Give it a key:
+A background script or server can't complete an interactive browser sign-in. Authenticate with an API key instead:
 
-- **With Access:** open **Your agents**, then **Create a key**. Choose one product, an organization, and what it may do. There are no keys for Kit.
-- **With an owner key:** each product shows its own key for agents, on the page about agents or connections.
+- **With Access:** open **Your agents** and click **Create a key**. Choose a single product, an organization, and the allowed scopes. Keys are per product—Kit itself doesn't issue keys.
+- **With an owner key:** open the product's agents or connections page to copy its built-in agent key.
 
 ```sh
 claude mcp add --transport http agent-tables http://localhost:4500/mcp \
   --header "Authorization: Bearer $AGENT_KEY"
 ```
 
-Keep keys out of code and chats.
+Keep keys out of source control and chat transcripts.

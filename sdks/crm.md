@@ -1,30 +1,30 @@
 # CRM
 
-People, companies, deals, conversations and follow-ups for investment and sales teams.
+Contacts, companies, deals, conversations, and follow-ups built for investment and sales teams.
 
-[Source](https://github.com/levanify/agent-crm-sdk) · [v%crm%](https://github.com/levanify/agent-crm-sdk/releases/tag/v%crm%) · Node 26 · port 4620 · [everything it offers](/reference/sdks/crm)
+[Source](https://github.com/levanify/agent-crm-sdk) · [v%crm%](https://github.com/levanify/agent-crm-sdk/releases/tag/v%crm%) · Node 26 · port 4620 · [Full reference](/reference/sdks/crm)
 
-**Use it when** a team keeps contact with people and must not forget what it promised.
+**Use CRM when** your team tracks relationships and needs to stay on top of every follow-up and commitment.
 
-[Start it](https://github.com/levanify/agent-crm-sdk#try-it) · [Tools and HTTP API](https://github.com/levanify/agent-crm-sdk/blob/main/docs/integrations.md) · [Work with your organization](https://github.com/levanify/agent-crm-sdk#work-with-your-organization) · [Upgrade from 0.2](https://github.com/levanify/agent-crm-sdk#upgrading)
+[Get started](https://github.com/levanify/agent-crm-sdk#try-it) · [Tools and HTTP API](https://github.com/levanify/agent-crm-sdk/blob/main/docs/integrations.md) · [Organization setup](https://github.com/levanify/agent-crm-sdk#work-with-your-organization) · [Upgrade from 0.2](https://github.com/levanify/agent-crm-sdk#upgrading)
 
-## Who sees what
+## Visibility and permissions
 
-CRM takes organizations and people from [Access](./access). Nobody has to be added or linked in CRM. Everybody in the organization sees all people and companies. For the rest:
+CRM syncs organizations and users automatically from [Access](./access)—there's no separate user setup. Everyone in an organization sees all contacts and companies. For everything else:
 
-- **A deal** is for everybody until it has a team. Then only its team sees it.
-- **A conversation or task** that belongs to a deal needs access to that deal.
-- **A private note or task** is only for whoever made it.
+- **Deals** are visible to the whole organization until assigned to a deal team, at which point only that team can see them.
+- **Conversations and tasks** tied to a deal require access to that deal.
+- **Private notes and tasks** are visible only to the person who created them.
 
-An agent never sees more than its person.
+Agents never see more than the user they act for.
 
 ## Good to know
 
-- A conversation and its follow-up are saved together, so none gets lost.
-- An agent reads a record and sends its `version` with a change. `history` shows every earlier version.
+- Conversations and their follow-up tasks are saved atomically so nothing slips through the cracks.
+- Agents read a record and pass its `version` on update. Calling `history` returns every previous version.
 
-## Limits
+## Limitations
 
-- Made for small teams, on one server.
-- The steps of a pipeline cannot be changed. Records are archived, never deleted.
-- No connection to calendars or mailboxes.
+- Designed for small teams running on a single server.
+- Pipeline stages are fixed, and records are archived rather than permanently deleted.
+- No built-in calendar or email sync.

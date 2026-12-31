@@ -1,26 +1,26 @@
 # Releases and upgrades
 
-Every SDK can be installed alone. Their numbers do not belong together: these are the ones that this guide describes.
+Each SDK is versioned and released independently. Here are the versions covered by this documentation:
 
-| | Version | |
+| Component | Version | Summary |
 | --- | --- | --- |
-| [Agent Kit](/integrate/kit) | [%kit%](https://github.com/levanify/agent-kit/releases/tag/v%kit%) | One address for agents |
-| [Access](/sdks/access) | [%access%](https://github.com/levanify/agent-access-sdk/releases/tag/v%access%) | Sign-in, products and permits |
-| [Harness](/sdks/harness) | [%harness%](https://github.com/levanify/agent-harness-sdk/releases/tag/v%harness%) | Claude, GPT and Gemini in one conversation |
-| [Brain](/sdks/brain) | [%brain%](https://github.com/levanify/agent-brain-sdk/releases/tag/v%brain%) | What a team knows |
-| [Memory](/sdks/memory) | [%memory%](https://github.com/levanify/agent-memory-sdk/releases/tag/v%memory%) | What agents remember about a person |
-| [Tables](/sdks/tables) | [%tables%](https://github.com/levanify/agent-tables-sdk/releases/tag/v%tables%) | Records, views and workflows |
-| [Office](/sdks/office) | [%office%](https://github.com/levanify/agent-office-sdk/releases/tag/v%office%) | Spreadsheets, documents and slides |
-| [Whiteboard](/sdks/whiteboard) | [%whiteboard%](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v%whiteboard%) | Boards to draw on |
-| [Sites](/sdks/sites) | [%sites%](https://github.com/levanify/agent-sites-sdk/releases/tag/v%sites%) | Small websites |
-| [Kanban](/sdks/kanban) | [%kanban%](https://github.com/levanify/agent-kanban-sdk/releases/tag/v%kanban%) | Projects and tasks |
-| [CRM](/sdks/crm) | [%crm%](https://github.com/levanify/agent-crm-sdk/releases/tag/v%crm%) | People, companies and deals |
-| [Video](/sdks/video) | [%video%](https://github.com/levanify/agent-video-sdk/releases/tag/v%video%) | Short films |
-| [Doc Parser](/sdks/doc-parser) | [%doc-parser%](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v%doc-parser%) | Files into text |
-| [Mail](/sdks/mail) | [%mail%](https://github.com/levanify/agent-mail-sdk/releases/tag/v%mail%) | Gmail and Outlook, without agents |
-| [Demo](/start/quick-start) | [%demo%](https://github.com/levanify/agent-kit-demo-app/releases/tag/v%demo%) | All of them in one app |
+| [Agent Kit](/integrate/kit) | [%kit%](https://github.com/levanify/agent-kit/releases/tag/v%kit%) | Single MCP address for agents |
+| [Access](/sdks/access) | [%access%](https://github.com/levanify/agent-access-sdk/releases/tag/v%access%) | Single sign-in, products, and permits |
+| [Harness](/sdks/harness) | [%harness%](https://github.com/levanify/agent-harness-sdk/releases/tag/v%harness%) | Claude, GPT, and Gemini in one conversation |
+| [Brain](/sdks/brain) | [%brain%](https://github.com/levanify/agent-brain-sdk/releases/tag/v%brain%) | Shared team knowledge with citations |
+| [Memory](/sdks/memory) | [%memory%](https://github.com/levanify/agent-memory-sdk/releases/tag/v%memory%) | Personal agent memory |
+| [Tables](/sdks/tables) | [%tables%](https://github.com/levanify/agent-tables-sdk/releases/tag/v%tables%) | Records, views, forms, and workflows |
+| [Office](/sdks/office) | [%office%](https://github.com/levanify/agent-office-sdk/releases/tag/v%office%) | Spreadsheets, documents, and slides |
+| [Whiteboard](/sdks/whiteboard) | [%whiteboard%](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v%whiteboard%) | Collaborative canvases |
+| [Sites](/sdks/sites) | [%sites%](https://github.com/levanify/agent-sites-sdk/releases/tag/v%sites%) | Lightweight websites |
+| [Kanban](/sdks/kanban) | [%kanban%](https://github.com/levanify/agent-kanban-sdk/releases/tag/v%kanban%) | Project boards and tasks |
+| [CRM](/sdks/crm) | [%crm%](https://github.com/levanify/agent-crm-sdk/releases/tag/v%crm%) | Contacts, companies, and deals |
+| [Video](/sdks/video) | [%video%](https://github.com/levanify/agent-video-sdk/releases/tag/v%video%) | Short video editing and review |
+| [Doc Parser](/sdks/doc-parser) | [%doc-parser%](https://github.com/levanify/agent-doc-parser-sdk/releases/tag/v%doc-parser%) | Document-to-text extraction |
+| [Mail](/sdks/mail) | [%mail%](https://github.com/levanify/agent-mail-sdk/releases/tag/v%mail%) | Gmail and Outlook client (no agents) |
+| [Demo](/start/quick-start) | [%demo%](https://github.com/levanify/agent-kit-demo-app/releases/tag/v%demo%) | All products wired into one app |
 
-The start of each SDK is in its README. To get exactly one of these versions, clone its tag:
+Each SDK's README covers installation. To check out a specific release, clone its tag:
 
 ```sh
 git clone --branch v%tables% --depth 1 https://github.com/levanify/agent-tables-sdk.git
@@ -28,24 +28,24 @@ git clone --branch v%tables% --depth 1 https://github.com/levanify/agent-tables-
 
 ## Before you upgrade
 
-**Make a backup, and check that you can restore it.** Most databases change when the new version starts, and an older version cannot open them afterwards.
+**Back up your data and verify that you can restore it.** Most products run automatic database migrations on startup, and older versions won't be able to read a migrated database.
 
-### To Agent Kit 0.1 and Access 0.3
+### Upgrading to Agent Kit 0.1 and Access 0.3
 
-Access now keeps the products and the permits. The settings that named them in Kit and Access are gone. In short:
+Access now stores all product registrations and permits centrally, replacing the old environment variables in Kit and Access. In brief:
 
-1. Note what `KIT_POLICY` allowed, and remove it. Access does not start while it is there.
-2. Update Access and Kit together. Products can follow later.
-3. Say that Memory is personal: `pnpm agent-access update memory --kind personal`. Otherwise it is open to every agent that may use all work products.
-4. Give a [permit](/integrate/kit#start-it) for each product and organization that should go on.
+1. Record what `KIT_POLICY` allowed, then remove it—Access refuses to start if `KIT_POLICY` is still set.
+2. Upgrade Access and Kit together. Individual products can follow afterward.
+3. Mark Memory as a personal product (`pnpm agent-access update memory --kind personal`), otherwise it will be exposed to every agent granted access to work products.
+4. Recreate [permits](/integrate/kit#start-it) for each product and organization.
 
-Agents that are connected stay connected. Follow the exact steps of [Access](https://github.com/levanify/agent-access-sdk/blob/main/docs/self-hosting.md#from-02-to-03) and [Kit](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#upgrade).
+Existing user app connections stay intact. Follow the full upgrade guides for [Access](https://github.com/levanify/agent-access-sdk/blob/main/docs/self-hosting.md#from-02-to-03) and [Kit](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#upgrade).
 
-### To CRM 0.3
+### Upgrading to CRM 0.3
 
-It takes organizations and people from Access, and agents use `/mcp` on port 4620. Link everybody who should keep their records **before** you upgrade: the new version cannot do it. [The steps](https://github.com/levanify/agent-crm-sdk#upgrading).
+CRM now reads organizations and users directly from Access and exposes its MCP endpoint at `/mcp` on port 4620. Link every existing user who needs to keep their records **before** upgrading—the new version can't perform that migration. See the [CRM upgrade steps](https://github.com/levanify/agent-crm-sdk#upgrading).
 
-### From older versions
+### Upgrading from older versions
 
-- **Tables before 0.4, and Whiteboard before 0.3**, had accounts of their own. The new versions cannot open those databases. Save your records or boards as files in the old version, and open them in the new one.
-- **Office before 0.2.0**: some early versions had accounts of their own too. Download your files there, and upload them to a fresh database. Sharing and history do not come along.
+- **Tables before 0.4 and Whiteboard before 0.3** used built-in user accounts, and newer versions cannot open those databases directly. Export your bases or boards as files from the old version, then import them into the new one.
+- **Office before 0.2.0** also had early builds with standalone accounts. Download your files from the old instance and upload them to a fresh database (sharing settings and edit history don't carry over).

@@ -1,9 +1,9 @@
-# One sign-in for all
+# Single sign-in
 
-Agent Access signs people in to every product and to your app. Each of them has to be known there, and gets three settings.
+Agent Access provides one sign-in across every product and your own app. Register each product in Access to get its three environment variables.
 
-::: tip Let your agent do it
-[One prompt](/start/set-up) does all of this page for you, and connects your app too. Read on to know what happens, or to do it yourself.
+::: tip Let your agent handle setup
+[One prompt](/start/set-up) walks through everything on this page and connects your app automatically. Read on if you want to understand how it works or set it up by hand.
 :::
 
 ## Start Access
@@ -15,29 +15,29 @@ pnpm install
 pnpm dev
 ```
 
-Open [localhost:8788](http://localhost:8788). Choose **I run this server**, paste the owner key that the terminal shows, and give your name and email address. You are now the operator.
+Open [localhost:8788](http://localhost:8788), click **I run this server**, paste the owner key printed in your terminal, and enter your name and email address. You're now the operator.
 
 ## Connect a product
 
-In a second terminal, in the same folder:
+In a second terminal, from the same `agent-access-sdk` folder:
 
 ```sh
 pnpm agent-access connect tables --server http://localhost:8788 --out ../agent-tables-sdk/tables.env
 ```
 
-It asks for the owner key. It knows the usual address of each product. On a server, add `--url https://tables.example.com`. Without a name it asks which product it is.
+The command prompts for your owner key and uses each product's default local URL. On a server, pass `--url https://tables.example.com`. If you omit the product name, it asks which product you're connecting.
 
-The file gets the three settings. **The secret is shown only once.** If it is lost, `pnpm agent-access new-secret tables` makes another, and the old one stops working.
+The generated `.env` file contains three settings. **The secret is shown only once.** If you lose it, run `pnpm agent-access new-secret tables` to generate a new one and invalidate the old one.
 
-| | |
+| Command | What it does |
 | --- | --- |
-| `pnpm agent-access list` | What is connected |
-| `pnpm agent-access update tables` | Change an address, or what agents may do |
-| `pnpm agent-access disconnect tables` | Nobody can sign in there any more |
+| `pnpm agent-access list` | Lists connected products |
+| `pnpm agent-access update tables` | Updates a product's URL or agent scopes |
+| `pnpm agent-access disconnect tables` | Disconnects the product so nobody can sign in to it |
 
-For scripts, put the owner key in `AGENT_ACCESS_OWNER_KEY`.
+For automated scripts, pass the owner key via `AGENT_ACCESS_OWNER_KEY`.
 
-## Give the product its settings
+## Configure the product
 
 ```sh
 AGENT_ACCESS_URL=http://localhost:8788
@@ -45,27 +45,27 @@ AGENT_ACCESS_ID=project_…
 AGENT_ACCESS_SECRET=secret_…
 ```
 
-Start the product with these in its environment, and open it. You go to Access and come back signed in.
+Start the product with these environment variables and open it in your browser. It redirects you to Access and brings you back signed in.
 
-::: warning Two things that go wrong here
-- **`localhost` and `127.0.0.1` are different addresses** to a browser. Use one of them everywhere.
-- **Set only one kind of sign-in.** A product with both `AGENT_ACCESS_…` and `OWNER_KEY` does not start.
+::: warning Two common pitfalls
+- **`localhost` and `127.0.0.1` are different origins** to a browser. Stick to one consistently across all products.
+- **Configure only one sign-in method.** A product won't start if both `AGENT_ACCESS_…` and `OWNER_KEY` are set.
 :::
 
-On a server a product also has to be told [its own address](/reference/settings#each-product).
+When hosting on a server, also set each product's [public origin](/reference/settings#each-product).
 
-## Bring people in
+## Invite your team
 
-1. In Access, make an organization.
-2. Invite people by email address. Without a mail server, Access shows a link that you pass on.
-3. They sign in to any product with that account.
+1. Create an organization in Access.
+2. Invite team members by email. If you haven't configured an email server, Access gives you an invite link to share directly.
+3. Anyone who accepts can sign in to any connected product with that account.
 
-In most products, being in the same organization does not open anything by itself. People share a base, file, board, site or brain from its own **Share** button. Kanban and CRM work the other way: everybody in the organization is in, and private things are marked.
+In most products, belonging to the same organization doesn't automatically expose anyone's work—people share individual bases, files, boards, sites, or brains with the **Share** button. Kanban and CRM work the other way around: everyone in the organization collaborates by default, and private items are marked explicitly.
 
-## Test it
+## Verify your setup
 
-- Open two products. The second one must let you in when you press **Sign in**, without a password.
-- Share something with a second person, and open it as them.
-- Remove that person in Access. Within about a minute they must be out everywhere.
+- Open two products. After signing in to the first, clicking **Sign in** on the second should let you straight in without asking for a password.
+- Share an item with a second user and open it as them.
+- Remove that user in Access. Within about a minute, they should lose access everywhere.
 
 Next: [one address for agents](./kit).

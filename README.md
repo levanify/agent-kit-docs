@@ -1,30 +1,30 @@
-# Agent Kit documentation
+# Agent Kit Documentation
 
-The website about Agent Kit: open-source products that people and AI agents work in together, on your own servers.
+The documentation site for Agent Kit—open-source workspace products that people and AI agents use together on your own servers.
 
 **Read it at [levanify.github.io/agent-kit-docs](https://levanify.github.io/agent-kit-docs/).**
 
 [![Can we ship tomorrow? Watch the 56-second Agent Kit demo](public/film-link.jpg)](https://levanify.github.io/agent-kit-docs/#film)
 
-## Change it
+## Local development
 
-You need the Node version in `.node-version`, and pnpm: `npm install --global pnpm@10.11.1`.
+Install the Node version listed in `.node-version`, along with pnpm (`npm install --global pnpm@10.11.1`).
 
 ```sh
 pnpm install
-pnpm dev      # look at it while you write
-pnpm check    # what a pull request has to pass
+pnpm dev      # preview pages while you write
+pnpm check    # run all checks required by CI
 ```
 
-Every page is a Markdown file. A push to `main` publishes it. [AGENTS.md](AGENTS.md) says where things go.
+Every page is a Markdown file, and pushes to `main` publish automatically. See [AGENTS.md](AGENTS.md) for where everything lives.
 
-## After a release of an SDK
+## Updating after an SDK release
 
 ```sh
 GH_TOKEN=$(gh auth token) pnpm versions
 pnpm check
 ```
 
-The first command asks GitHub for the latest release of every SDK, writes the numbers into `versions.json`, and writes the pages in `reference/sdks/` again. All other pages take their numbers from there.
+`pnpm versions` fetches the latest release of each SDK from GitHub, updates `versions.json`, and regenerates the pages in `reference/sdks/`. All other pages pull their version numbers from `versions.json`.
 
-Licence: Apache-2.0.
+License: Apache-2.0.

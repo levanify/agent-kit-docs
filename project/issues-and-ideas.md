@@ -1,41 +1,41 @@
 # Known issues
 
-What still gets in the way when you use several SDKs together, and what you can do about it. For one SDK alone, see the end of its README and its issues on GitHub.
+Rough edges you might hit when running multiple SDKs together, along with current workarounds. For issues specific to one SDK, check the end of its README and its GitHub Issues.
 
-## Install
+## Installation
 
-| | What happens | What to do |
+| Scope | Issue | Workaround |
 | --- | --- | --- |
-| **All** | The packages are not on npm | Use the files of a release, or a checkout. Do not install `create-agent-kit` from npm: it belongs to somebody else |
-| **Office** | It needs Bun and Postgres. The others need only Node | The demo and the setup program bring both, with Docker |
-| **Doc Parser** | It downloads several gigabytes and needs 8 GB of memory. Behind a strict proxy the download can hang without a reason | Set `HF_HUB_DISABLE_XET=1`, or use one that runs elsewhere |
+| **All** | Packages aren't published to npm yet | Install tarballs from GitHub Releases or from a local checkout. Don't install `create-agent-kit` from npm—that package belongs to someone else |
+| **Office** | Requires Bun and Postgres, while other products only need Node | The demo and setup script handle both automatically with Docker |
+| **Doc Parser** | Downloads several gigabytes and needs ~8 GB RAM; strict corporate proxies can cause the download to hang silently | Set `HF_HUB_DISABLE_XET=1`, or point at a Doc Parser running elsewhere |
 
-## Sign in and connect
+## Sign-in and connections
 
-| | What happens | What to do |
+| Scope | Issue | Workaround |
 | --- | --- | --- |
-| **All products** | Somebody who is signed in to Access still presses **Sign in** once in each product | [Link through the sign-in](/integrate/embed#a-link) |
-| **All products** | They cannot be shown in a frame, and there is no setting for it | [A small proxy](/integrate/embed#a-frame) |
-| **Access** | Signing out of an app leads to its `/`. If that page needs signing in, the person is signed in again at once | Keep `/` open to everybody |
-| **Access** | The client speaks `Request` and `Response`, and not Node's own server or Express | [A few lines](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js) |
-| **Harness** | Products on your own computer are left out without a word unless you name them | Set `HARNESS_TRUSTED_HOSTS` |
+| **All products** | Even when already signed in to Access, users still click **Sign in** once per product | [Link through `/access/signin`](/integrate/embed#a-link) |
+| **All products** | Products block iframe embedding and don't expose an allowlist setting yet | Put a [lightweight proxy](/integrate/embed#a-frame) in front |
+| **Access** | Signing out redirects to `/`; if `/` requires authentication, the user is immediately signed back in | Keep `/` publicly viewable |
+| **Access** | `@agent-access/client` uses Web `Request`/`Response`, not Node `http` or Express | Use the [small adapter](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js) |
+| **Harness** | Local products are silently ignored unless explicitly allowed | Add them to `HARNESS_TRUSTED_HOSTS` |
 
-## Build with them
+## Building integrations
 
-| | What happens | What to do |
+| Scope | Issue | Workaround |
 | --- | --- | --- |
-| **Brain** | An app cannot make or share a brain for somebody | The person makes it once |
-| **Sites** | There is MCP, and no HTTP API | [Call the tool](/integrate/your-app#four-real-calls) |
-| **All products** | The same thing has other names: a new item is `id`, `base`, `board` or `slug`, and its address `url` or `address` | [Look it up](/reference/api) |
-| **Tables, Whiteboard** | The live editors for React only work on a page from the same address as their server | [A frame](/integrate/embed#a-frame) |
+| **Brain** | Apps and agents can't create or share a brain for a user | Have the user create it once in Brain's UI |
+| **Sites** | Exposes MCP only, with no separate HTTP API | [Call it via MCP tools](/integrate/your-app#four-real-calls) |
+| **All products** | Field names vary across products (`id`, `base`, `board`, or `slug` for identifiers; `url` or `address` for links) | Check [HTTP and MCP basics](/reference/api) |
+| **Tables, Whiteboard** | Embedded React editors require the same origin as their backend server | Embed via [an iframe proxy](/integrate/embed#a-frame) |
 
-## Use them
+## Day-to-day use
 
-| | What happens | What to do |
+| Scope | Issue | Workaround |
 | --- | --- | --- |
-| **Agent Kit** | The panels were tested in Chrome, and not yet in the desktop apps of Claude, ChatGPT and Codex | Every app can still use the tools, and links to the product |
-| **Memory** | It opens on **Only me**, and does not say that there is something in the memory of an organization | Choose the organization at the top right |
-| **Tables** | A number shows without decimals: 118.50 as 119 | Set `decimals: 2`, or `format: "money"` |
-| **Office** | `"size": "fit"` together with new formulas makes their column too narrow | Give points, such as 80 |
+| **Agent Kit** | Interactive panels have been tested in Chrome, not yet in the Claude, ChatGPT, or Codex desktop apps | All tools still work in every app, with direct links to the product UI |
+| **Memory** | Opens on **Only me** by default without indicating that an organization memory has entries | Switch organizations in the top-right corner |
+| **Tables** | Number fields hide decimals by default (`118.50` displays as `119`) | Set `decimals: 2` or `format: "money"` |
+| **Office** | Using `"size": "fit"` on columns with new formulas in the same request makes columns too narrow | Pass an explicit point width, such as `80` |
 
-Did you find another one? Open an issue in the repository of the SDK, or [here](https://github.com/levanify/agent-kit-docs/issues) if it is about several.
+Spot something else? Open an issue in the relevant SDK repository, or [in the docs repo](https://github.com/levanify/agent-kit-docs/issues) if it spans multiple products.
