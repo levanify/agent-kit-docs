@@ -33,6 +33,9 @@ jobs:
       - name: The reference is what the releases offer
         if: always()
         run: node scripts/reference.ts --released --check
+      - name: The benchmarks are those of the releases
+        if: always()
+        run: node scripts/benchmarks.ts --check
       - name: Get the main branch of every repository
         if: always()
         run: |

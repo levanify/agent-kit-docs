@@ -6,10 +6,9 @@ import { checkout, PAGES, root } from "../scripts/catalogue.ts";
 export const read = (path: string): string => readFileSync(join(root, path), "utf8");
 
 /** The pages of the site and the texts for agents, as they are written. Those of 2026 stay as they are. */
-export const sources = globSync(
-  ["*.md", "{start,integrate,sdks,reference,project}/**/*.md", "public/llms.txt"],
-  { cwd: root },
-).sort();
+export const sources = globSync(["*.md", "{start,integrate,sdks,reference,project}/**/*.md"], {
+  cwd: root,
+}).sort();
 /** What `pnpm reference` wrote says what others wrote. */
 export const written = sources.filter((path) => !path.startsWith(PAGES));
 

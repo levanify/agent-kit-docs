@@ -27,6 +27,7 @@ Kit has no list of products. To add one, connect it and permit it. Nothing in Ki
 | ChatGPT | Add the same address as an app, where your workspace allows it |
 | Claude Code | `claude mcp add --transport http agent-kit https://kit.example.com/mcp` |
 | Codex | `codex mcp add agent-kit --url https://kit.example.com/mcp` |
+| Another agent that speaks MCP | Give it the same address. It has to know how to sign in with OAuth |
 | Your own chat | Set `KIT_MCP` of [Harness](/sdks/harness) to the address |
 
 Claude and ChatGPT call from the cloud, so they need a public `https` address. Kit can also [write a plugin](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#connect-the-chat-apps) for Claude and Codex.
