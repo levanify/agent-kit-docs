@@ -39,6 +39,4 @@ Each step turns green once its output has been read back and verified. See [Tour
 
 Open **Your kit** and add an API key for Claude, GPT, or Gemini. Your key is stored encrypted and used only for your account. Once saved, you can use the chat and run the final step of the tour.
 
-The demo installs [slightly older versions](/project/releases#the-demo) of the products than the ones on these pages.
-
 To run fewer products, configure shared keys, stop the demo, or wipe its data, see the [demo README](https://github.com/levanify/agent-kit-demo-app). Run into an issue? Check [Troubleshooting](/integrate/troubleshooting).

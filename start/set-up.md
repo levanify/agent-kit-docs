@@ -64,4 +64,4 @@ and read its AGENTS.md first.
 
 The [setup guide](https://github.com/levanify/agent-kit-demo-app/blob/main/SETUP.md) works for humans too. It uses a helper script to download, start, and wire up the products for you.
 
-This guide is for running locally on your own machine. To share Agent Kit with a team, [deploy it to a server](/integrate/deploy). The setup program installs [slightly older versions](/project/releases#the-demo) than the ones on these pages.
+This guide is for running locally on your own machine. To share Agent Kit with a team, [deploy it to a server](/integrate/deploy).
