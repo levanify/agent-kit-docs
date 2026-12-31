@@ -2,13 +2,13 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 4f39f9d83632b355 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 7a9837e92a368518 -->
 
 # Harness: everything it offers
 
-Version 0.4.0: 20 endpoints, 60 functions, 4 commands. [About Harness](/sdks/harness)
+Version 0.4.1: 20 endpoints, 60 functions, 4 commands. [About Harness](/sdks/harness)
 
-Each entry has a test that fails when it breaks. [catalogue.json](https://github.com/levanify/agent-harness-sdk/blob/main/catalogue.json) names them.
+Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-harness-sdk/blob/main/catalogue.json) names them.
 
 ## HTTP endpoints
 

@@ -2,13 +2,13 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 5eb84dfb82eb502c -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 93ab86746b6ff15f -->
 
 # CRM: everything it offers
 
-Version 0.3.0: 16 tools, 14 endpoints, 46 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
+Version 0.3.0: 16 tools, 14 endpoints, 45 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
 
-Each entry has a test that fails when it breaks. [catalogue.json](https://github.com/levanify/agent-crm-sdk/blob/main/catalogue.json) names them.
+Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-crm-sdk/blob/main/catalogue.json) names them.
 
 ## Tools for agents
 
@@ -16,7 +16,7 @@ Agents call these over MCP. Through Agent Kit each name begins with `crm_`.
 
 | | |
 | --- | --- |
-| `search` | List one collection or search by name, notes or email. |
+| `search` | List one collection, or search it for words from the name, company, email or notes, in any order and without accents. |
 | `get` | Read a single current record including its version. |
 | `get_context` | Prepare a brief for a person, company or deal. |
 | `history` | Inspect edits and earlier versions. |
@@ -76,13 +76,13 @@ What the packages export.
 - `closed`
 - `day`
 - `filters`
-- `fold`
 - `isKind`
 - `kinds`
 - `linksOf`
 - `lost`
 - `openTasks`
 - `schemas`
+- `search`
 - `templates`
 
 ### `agent-crm-sdk/react`
@@ -102,7 +102,6 @@ What the packages export.
 - `closed`
 - `day`
 - `filters`
-- `fold`
 - `isKind`
 - `kinds`
 - `linksOf`

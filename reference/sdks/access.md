@@ -2,13 +2,13 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 5faa5e4baee6e929 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 242868233fb8a9b9 -->
 
 # Access: everything it offers
 
 Version 0.3.0: 90 endpoints, 34 functions, 6 commands. [About Access](/sdks/access)
 
-Each entry has a test that fails when it breaks. [catalogue.json](https://github.com/levanify/agent-access-sdk/blob/main/catalogue.json) names them.
+Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-access-sdk/blob/main/catalogue.json) names them.
 
 ## HTTP endpoints
 

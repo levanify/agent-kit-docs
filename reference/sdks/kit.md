@@ -2,13 +2,13 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 9879e2609ea5ea3b -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: c5782dd330ce3c5e -->
 
 # Agent Kit: everything it offers
 
 Version 0.1.0: 3 tools, 3 endpoints, 10 functions, 1 command, 1 panel. [About Agent Kit](/integrate/kit)
 
-Each entry has a test that fails when it breaks. [catalogue.json](https://github.com/levanify/agent-kit/blob/main/catalogue.json) names them.
+Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-kit/blob/main/catalogue.json) names them.
 
 ## Tools for agents
 

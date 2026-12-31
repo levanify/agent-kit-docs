@@ -200,7 +200,7 @@
     "commit": "Apply ordered edits atomically."
   },
   "crm": {
-    "search": "List one collection or search by name, notes or email.",
+    "search": "List one collection, or search it for words from the name, company, email or notes, in any order and without accents.",
     "get": "Read a single current record including its version.",
     "get_context": "Prepare a brief for a person, company or deal.",
     "history": "Inspect edits and earlier versions.",

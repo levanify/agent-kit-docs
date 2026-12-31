@@ -2,13 +2,13 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 445dfc66c1b9f2c6 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 6c991017f17e3577 -->
 
 # Kanban: everything it offers
 
-Version 0.3.0: 11 tools, 17 endpoints, 45 functions, 2 commands, 28 panels. [About Kanban](/sdks/kanban)
+Version 0.3.0: 11 tools, 18 endpoints, 45 functions, 2 commands, 28 panels. [About Kanban](/sdks/kanban)
 
-Each entry has a test that fails when it breaks. [catalogue.json](https://github.com/levanify/agent-kanban-sdk/blob/main/catalogue.json) names them.
+Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-kanban-sdk/blob/main/catalogue.json) names them.
 
 ## Tools for agents
 
@@ -49,6 +49,7 @@ What the server answers: your own code, its own pages, and signing in.
 - `POST /api/metrics`
 - `POST /api/history`
 - `POST /api/commit`
+- `POST /api/people`
 
 ## Functions
 

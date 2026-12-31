@@ -132,7 +132,7 @@ Version ${version} has no list yet. [Its repository](https://github.com/levanify
 
 Version ${version}: ${summary(offers)}. [About ${name}](${about(id)})
 
-Each entry has a test that fails when it breaks. [catalogue.json](${proof}) names them.
+Each entry has a test that uses it. [catalogue.json](${proof}) names them.
 `;
   return seal([top, ...sections].join("\n"));
 }

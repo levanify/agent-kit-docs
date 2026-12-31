@@ -48,4 +48,4 @@ It takes organizations and people from Access, and agents use `/mcp` on port 462
 ### From older versions
 
 - **Tables before 0.4, and Whiteboard before 0.3**, had accounts of their own. The new versions cannot open those databases. Save your records or boards as files in the old version, and open them in the new one.
-- **Office before 0.1.0**: some early versions had accounts of their own too. Download your files there, and upload them to a fresh database. Sharing and history do not come along.
+- **Office before 0.2.0**: some early versions had accounts of their own too. Download your files there, and upload them to a fresh database. Sharing and history do not come along.

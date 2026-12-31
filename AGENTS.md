@@ -42,7 +42,7 @@ pnpm check                          # before you are done. CI runs the same
 | A link to a file or heading of another repository is right | `tests/links.test.ts`, for repositories next to this one. At night for all |
 | A link to another website works | `pnpm links`, at night |
 | Nothing names a setting, version or product that is gone | `tests/words.test.ts` |
-| No version is written into a page | `tests/words.test.ts`. An unknown `%name%` stops the build |
+| No version is written into a page | `tests/words.test.ts`. An unknown name between `%` stops the build |
 | Samples in TypeScript compile, in JSON can be read, and for a terminal have right syntax | `tests/samples.test.ts` |
 | Nobody edits `reference/sdks/*.md` by hand, and they fit `versions.json` | `tests/reference.test.ts` |
 | The reference and the versions are those of the latest releases | At night |
