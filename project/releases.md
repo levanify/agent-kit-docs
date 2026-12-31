@@ -28,7 +28,9 @@ git clone --branch v%tables% --depth 1 https://github.com/levanify/agent-tables-
 
 ## The demo {#the-demo}
 
-The [demo](/start/quick-start) %demo% and its setup program install the version before of most products, such as Access 0.3, Kit 0.1, and Tables 0.9. [`kit/pins.json`](https://github.com/levanify/agent-kit-demo-app/blob/main/kit/pins.json) has the full list. Agents have the same tools in both, and products keep their data differently: in the demo, Tables, Whiteboard, Kanban, CRM, Video, and Harness still use SQLite files. What these pages say about Postgres is for the versions in the table above.
+The [demo](/start/quick-start) and its [setup program](/start/set-up) install the versions in the table above. [`kit/pins.json`](https://github.com/levanify/agent-kit-demo-app/blob/main/kit/pins.json) has the exact commit of each.
+
+To update a setup, stop it with `--stop`, get the new setup program, and start it again in the same folder. It copies all data to `.agent-kit/backups/` before the new versions open it.
 
 ## Upgrade {#upgrade}
 

@@ -46,8 +46,6 @@ Disk figures were measured on macOS with the demo. Memory numbers are recommenda
 
 Every product except Office works without a database server. All of them can use one: see [Data and backups](/integrate/data#by-product). [Settings and ports](/reference/settings) has each product's URL and port.
 
-The demo and the setup program install [the releases before these](/project/releases#the-demo). There, Tables, Whiteboard, Kanban, CRM, Video, and Harness still use a SQLite file.
-
 ## Hosting on a server
 
 - A domain with TLS certificates for each product. A reverse proxy like Caddy handles certificates automatically.
