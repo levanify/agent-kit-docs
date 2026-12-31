@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 1b154a3ae25b0a6b -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 2e0f8241807f9cfa -->
 
 # Office: everything it offers
 
-Version 0.3.0: 14 tools, 39 endpoints, 748 functions, 16 commands, 1 panel. [About Office](/sdks/office)
+Version 0.4.0: 14 tools, 39 endpoints, 753 functions, 16 commands, 1 panel. [About Office](/sdks/office)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-office-sdk/blob/main/catalogue.json) names them.
 
@@ -365,6 +365,7 @@ What the packages export.
 - `marginTouches`
 - `matrixOf`
 - `mayOpen`
+- `mediaIn`
 - `mekko`
 - `movedLinks`
 - `movieFile`
@@ -381,15 +382,19 @@ What the packages export.
 - `openChartOnSheet`
 - `openNewerText`
 - `openToDraw`
+- `openedPictures`
 - `orderedDiagram`
 - `outOfGroup`
 - `pageAsSvg`
+- `pagePicture`
 - `partOf`
 - `passwordEncryption`
 - `patternFill`
 - `pictureKind`
 - `pictureLook`
+- `pictureNotes`
 - `pictureSize`
+- `pictureToolsWith`
 - `placeAt`
 - `placeItems`
 - `placedIn`
