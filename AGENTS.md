@@ -22,6 +22,8 @@ pnpm check                          # before you are done. CI runs the same
 | What an SDK offers | `catalogue.json` in its repository. `pnpm reference` writes `reference/sdks/` from it |
 | What a tool does, in one sentence | `pnpm texts` asks the products, and writes `reference/sdks/texts.json` |
 | A new SDK | `versions.json`, its name in `.vitepress/sdks.ts`, `sdks/<id>.md`, a line in `sdks/index.md`, `start/choose.md`, `reference/settings.md` and `project/releases.md`, a sign in `Home.vue` |
+| The numbers on the page of benchmarks | `pnpm versions` writes `project/benchmarks.table.md` from the releases. The words around it are in `project/benchmarks.md` |
+| What agents get: `llms.txt`, and every page as Markdown | `.vitepress/for-agents.ts`. It follows the menu in `.vitepress/config.ts` |
 | A page that moves | `MOVED` in `.vitepress/config.ts`, so that old links still work |
 | A setting, name or address that is gone | The list in `tests/words.test.ts`, with the reason |
 | Code that readers copy whole | `examples/app/` |
@@ -45,7 +47,8 @@ pnpm check                          # before you are done. CI runs the same
 | No version is written into a page | `tests/words.test.ts`. An unknown name between `%` stops the build |
 | Samples in TypeScript compile, in JSON can be read, and for a terminal have right syntax | `tests/samples.test.ts` |
 | Nobody edits `reference/sdks/*.md` by hand, and they fit `versions.json` | `tests/reference.test.ts` |
-| The reference and the versions are those of the latest releases | At night |
+| The reference, the versions and the benchmarks are those of the latest releases | At night |
+| Every page of the menu is there as Markdown for agents, with whole addresses | `tests/agents.test.ts` |
 | A setting on the page of settings is one that the product reads | `tests/settings.test.ts`, for repositories next to this one |
 | The example app does what its page says | `tests/example.test.ts`, types |
 | The pages from before 30 December 2026 in `public/plan` are only linked from the page that says so. Do not change them | `tests/words.test.ts` for the links. The rest is judgment |

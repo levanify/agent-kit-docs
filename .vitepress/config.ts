@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { defineConfig } from "vitepress";
+import { writeForAgents } from "./for-agents.ts";
 import { fillVersions, type Id, nameOf, SDKS } from "./sdks.ts";
 
 /** Pages that are gone, and where their readers go now. Pages of 2026 and other sites link to them. */
@@ -13,12 +14,74 @@ const MOVED = {
 const sdk = (id: Id) => ({ text: nameOf(id), link: `/sdks/${id}` });
 /** The address on GitHub Pages is https://<owner>.github.io/<repository>/. */
 const base = process.env.DOCS_BASE ?? "/agent-kit-docs/";
+const MENU = [
+  {
+    text: "Get started",
+    items: [
+      { text: "Set it up with your agent", link: "/start/set-up" },
+      { text: "What you need", link: "/start/requirements" },
+      { text: "Run the demo", link: "/start/quick-start" },
+      { text: "Tour of the demo", link: "/start/tour" },
+      { text: "Choose your products", link: "/start/choose" },
+    ],
+  },
+  {
+    text: "Integrate",
+    items: [
+      { text: "How it fits together", link: "/integrate/how-it-fits" },
+      { text: "1. One sign-in for all", link: "/integrate/sign-in" },
+      { text: "2. One address for agents", link: "/integrate/kit" },
+      { text: "3. Work in products from your app", link: "/integrate/your-app" },
+      { text: "4. Add a chat", link: "/integrate/chat" },
+      { text: "5. Show products in your app", link: "/integrate/embed" },
+      { text: "Make a product of your own", link: "/integrate/your-product" },
+      { text: "One product alone", link: "/integrate/agents" },
+      { text: "Put it on a server", link: "/integrate/deploy" },
+      { text: "Roll it out to a team", link: "/integrate/roll-out" },
+      { text: "When something goes wrong", link: "/integrate/troubleshooting" },
+    ],
+  },
+  {
+    text: "SDKs",
+    items: [
+      { text: "At a glance", link: "/sdks/" },
+      // Kit is on the page "One address for agents".
+      ...SDKS.filter((id) => id !== "kit").map(sdk),
+    ],
+  },
+  {
+    text: "Reference",
+    items: [
+      { text: "Settings and ports", link: "/reference/settings" },
+      { text: "HTTP and MCP in short", link: "/reference/api" },
+      { text: "Words we use", link: "/reference/words" },
+      {
+        text: "Everything in every SDK",
+        link: "/reference/sdks/",
+        collapsed: true,
+        items: SDKS.map((id) => ({ text: nameOf(id), link: `/reference/sdks/${id}` })),
+      },
+    ],
+  },
+  {
+    text: "Project",
+    items: [
+      { text: "Releases and upgrades", link: "/project/releases" },
+      { text: "Known issues", link: "/project/issues-and-ideas" },
+      { text: "How it is checked", link: "/project/checks" },
+      { text: "Benchmarks", link: "/project/benchmarks" },
+      { text: "Work on it with an agent", link: "/project/work-on-it" },
+      { text: "Older plans", link: "/project/history" },
+    ],
+  },
+];
+
 export default defineConfig({
   title: "Agent Kit",
   description:
     "Product SDKs and infrastructure for apps that people and AI agents work in together.",
   base,
-  srcExclude: ["README.md", "AGENTS.md", "CLAUDE.md"],
+  srcExclude: ["README.md", "AGENTS.md", "CLAUDE.md", "**/*.table.md"],
   markdown: {
     // Before anything else, so that versions are filled in code and in the search too.
     config: (md) => {
@@ -27,7 +90,8 @@ export default defineConfig({
       });
     },
   },
-  buildEnd: ({ outDir }) => {
+  buildEnd: ({ srcDir, outDir }) => {
+    writeForAgents(MENU, srcDir, outDir, `https://levanify.github.io${base}`);
     for (const [from, to] of Object.entries(MOVED)) {
       const file = join(outDir, `${from}.html`);
       if (existsSync(file)) throw new Error(`${from} moved, but there is a page again.`);
@@ -53,62 +117,7 @@ export default defineConfig({
       { text: "SDKs", link: "/sdks/" },
       { text: "Reference", link: "/reference/settings" },
     ],
-    sidebar: [
-      {
-        text: "Get started",
-        items: [
-          { text: "Set it up with your agent", link: "/start/set-up" },
-          { text: "Run the demo", link: "/start/quick-start" },
-          { text: "Tour of the demo", link: "/start/tour" },
-          { text: "Choose your products", link: "/start/choose" },
-        ],
-      },
-      {
-        text: "Integrate",
-        items: [
-          { text: "How it fits together", link: "/integrate/how-it-fits" },
-          { text: "1. One sign-in for all", link: "/integrate/sign-in" },
-          { text: "2. One address for agents", link: "/integrate/kit" },
-          { text: "3. Work in products from your app", link: "/integrate/your-app" },
-          { text: "4. Add a chat", link: "/integrate/chat" },
-          { text: "5. Show products in your app", link: "/integrate/embed" },
-          { text: "Make a product of your own", link: "/integrate/your-product" },
-          { text: "One product alone", link: "/integrate/agents" },
-          { text: "Put it on a server", link: "/integrate/deploy" },
-          { text: "When something goes wrong", link: "/integrate/troubleshooting" },
-        ],
-      },
-      {
-        text: "SDKs",
-        items: [
-          { text: "At a glance", link: "/sdks/" },
-          // Kit is on the page "One address for agents".
-          ...SDKS.filter((id) => id !== "kit").map(sdk),
-        ],
-      },
-      {
-        text: "Reference",
-        items: [
-          { text: "Settings and ports", link: "/reference/settings" },
-          { text: "HTTP and MCP in short", link: "/reference/api" },
-          { text: "Words we use", link: "/reference/words" },
-          {
-            text: "Everything in every SDK",
-            link: "/reference/sdks/",
-            collapsed: true,
-            items: SDKS.map((id) => ({ text: nameOf(id), link: `/reference/sdks/${id}` })),
-          },
-        ],
-      },
-      {
-        text: "Project",
-        items: [
-          { text: "Releases and upgrades", link: "/project/releases" },
-          { text: "Known issues", link: "/project/issues-and-ideas" },
-          { text: "Older plans", link: "/project/history" },
-        ],
-      },
-    ],
+    sidebar: MENU,
     socialLinks: [{ icon: "github", link: "https://github.com/levanify/agent-kit-demo-app" }],
     editLink: {
       pattern: "https://github.com/levanify/agent-kit-docs/edit/main/:path",

@@ -18,7 +18,7 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "versions": "node scripts/versions.ts && node scripts/reference.ts --released",
+    "versions": "node scripts/versions.ts && node scripts/reference.ts --released && node scripts/benchmarks.ts",
     "reference": "node scripts/reference.ts",
     "texts": "node scripts/texts.ts",
     "links": "node scripts/links.ts"

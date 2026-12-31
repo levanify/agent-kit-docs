@@ -1,5 +1,13 @@
 # How it fits together
 
+Every assistant keeps its own files and its own memory. What you made with one of them, another cannot open. Agent Kit turns that around: the work lives in products that you run, and any assistant can continue it.
+
+::: tip One site, three agents
+Mia asks Claude for a page about the new fund. The next day she opens Codex and says: add the key dates. Then a colleague asks a third agent when the fund closes, and it reads the same page. Nobody exported anything. The page is on their own server.
+:::
+
+## The parts
+
 Each product is a server of its own, with a page for people, an address for agents, and its own data. **Access** knows who people are, which products there are, and who may use them. **Agent Kit** is the one address through which agents reach all products.
 
 <svg class="map" viewBox="0 0 720 392" role="img" aria-label="Claude, ChatGPT, Codex and your own app call Agent Kit. Kit calls the products. Kit and the products ask Access who somebody is and what they may use. People open the pages of the products directly.">
