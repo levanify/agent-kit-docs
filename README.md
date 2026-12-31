@@ -4,7 +4,7 @@ The documentation site for Agent Kit—open-source workspace products that peopl
 
 **Read it at [levanify.github.io/agent-kit-docs](https://levanify.github.io/agent-kit-docs/).**
 
-[![Can we ship tomorrow? Watch the 56-second Agent Kit demo](public/film-link.jpg)](https://levanify.github.io/agent-kit-docs/#film)
+[![One company, five agents: watch the 3-minute film about Agent Kit](public/film-link.jpg)](https://levanify.github.io/agent-kit-docs/#film)
 
 ## Local development
 
