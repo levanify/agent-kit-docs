@@ -6,7 +6,7 @@ Start small, and add people and products when the first ones help. Each step wor
 
 Pick a job that a team does every week, and the two products that it needs. Tables and Office fit most teams. [Set them up on one computer](/start/set-up), and do the job once yourself with Claude or Codex.
 
-Go on when the result is one that you would have sent to somebody.
+Go on when the result is good enough to send to a colleague.
 
 ## 2. A server
 
@@ -16,11 +16,13 @@ Go on when the result is one that you would have sent to somebody.
 2. Sign in as a second person. Share something, and take it back.
 3. Remove that person in Access. A minute later they must be out everywhere.
 
+The server starts empty. What you made on the first computer does not move there by itself.
+
 ## 3. The people
 
 Make your organization in Access and invite the team by email address, or let them use the accounts of your company. Make groups for what belongs together, such as **Finance**.
 
-On the page **Products** you say who may use what through agents:
+In Access, open your organization and then **Products**. There you say who may use what through agents:
 
 | Permit | An agent may |
 | --- | --- |
@@ -36,13 +38,13 @@ Everybody adds [one address](./kit#connect-a-chat-app) to the assistant they alr
 
 Tell people three things:
 
-- What you make is private until you share it.
+- What you make is private until you share it. In Kanban and CRM, your whole organization sees it.
 - An agent sees what you can see, and nothing else.
 - Under **Your agents** in Access you can end each connection.
 
 ## 5. Look, and add more
 
-**Agent actions** in Access shows what agents did, for whom, and how it ended. Look at it after a week. Many refused calls mean that a permit or a share is missing. A product that nobody calls does not need to be there.
+**Agent actions**, also a page of your organization in Access, shows what agents did, for whom, and how it ended. Look at it after a week. If many calls were refused, somebody probably needs a permit, or something was not shared with them. A product that nobody calls does not need to be there.
 
 Add the next product with one command, and [permit](./kit#start-it) it. Nobody has to connect their assistant again, unless the product is personal, as Memory is.
 

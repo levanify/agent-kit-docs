@@ -16,15 +16,15 @@ Kit asks Access too, for every call. The picture leaves that line out.
 
 ## Five ideas to know
 
-**A person signs in once.** Open any product, and it asks Access who you are. If you are signed in there, you see nothing of it.
+**A person signs in once.** Whoever is signed in to Access needs no password for any product. A product that you open for the first time shows a page with **Sign in**, and one press is enough. [A link can do that press](./embed#a-link).
 
 **What you make is yours until you share it.** The Share dialog is the same in most products: a colleague, a group, the whole organization, or somebody outside. In Kanban and CRM a whole organization works together.
 
 **An agent acts for a person, and never beyond them.** It opens only what its person can open. The person chooses which organization it works for, and whether it may read, write or publish.
 
-**A permit opens a product to agents.** An administrator says which organization or group may use a product through Kit, and for what. Taking it back works at once.
+**An administrator decides which products agents may use.** This is a permit: for an organization or a group, with what agents may do there. Taking it back works at once.
 
-**The product has the last word.** Kit passes a call on with a pass that is good for one product and one minute. The product checks the pass with Access, and then its own rules.
+**The product has the last word.** For each call, Kit gets a pass from Access. It works for one product and for one minute. The product checks the pass with Access, and then its own rules.
 
 ## What happens in one call
 

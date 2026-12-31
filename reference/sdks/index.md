@@ -2,7 +2,7 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 924bade63876ccc9 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: a5ec6c622ab335dd -->
 
 # Everything in every SDK
 
@@ -16,7 +16,7 @@ Each SDK keeps a list of all that others can use, with the tests that prove it. 
 | [Brain](./brain) | 0.5.0 | 7 | 51 | 94 | 20 | 14 |
 | [Memory](./memory) | 0.9.0 | 3 | 28 | 6 | 17 | 1 |
 | [Tables](./tables) | 0.9.0 | 60 | 128 | 402 | 3 | 1 |
-| [Office](./office) | 0.2.0 | 14 | 39 | 743 | 16 | 1 |
+| [Office](./office) | 0.2.1 | 14 | 39 | 746 | 16 | 1 |
 | [Whiteboard](./whiteboard) | 0.7.0 | 45 | 97 | 323 | 1 | 1 |
 | [Sites](./sites) | 0.5.0 | 15 | 48 | 25 | 10 | 1 |
 | [Kanban](./kanban) | 0.3.0 | 11 | 18 | 45 | 2 | 28 |

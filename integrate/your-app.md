@@ -82,12 +82,12 @@ This helper asks for a pass, sends the request, and says clearly what went wrong
 
 Ask for a pass before each request and do not store it. The client gives the same one again while it is good.
 
-## Three real calls
+## Four real calls
 
 **Make a base in Tables.** Everything in one batch happens, or nothing does.
 
 ```ts
-import { productsFor } from "./products.js";
+import { productsFor, signedIn } from "./products.js";
 
 export async function hiring(person: string): Promise<string> {
   const products = productsFor(people, person);
@@ -103,9 +103,31 @@ export async function hiring(person: string): Promise<string> {
       { edit: "addRecords", table: "Applicants", records: [{ values: { Name: "Ada", Stage: "New" } }] },
     ],
   });
-  return address;
+  return signedIn(address);
 }
 ```
+
+**Add a row to a table that is there.** Find the base, read its `revision`, and send that with the change.
+
+```ts
+export async function addOrder(person: string, order: { id: string; item: string; count: number }) {
+  const { http } = productsFor(people, person);
+  const { bases } = await http("tables", "/bases?text=Orders");
+  // [{ id: "a_c6b6…", title: "Orders", revision: 1, role: "owner", address: "http://localhost:4500/#a_c6b6…", … }]
+  const base = bases[0].id;
+  const { revision } = await http("tables", `/bases/${base}`);
+  // { title: "Orders", revision: 1, tables: [{ name: "Orders", records: 0, fields: [{ name: "Item", kind: "text", … }] }], … }
+  await http("tables", `/bases/${base}/edits`, {
+    revision,
+    says: `Add order ${order.id}`,
+    operationKey: `add-order-${order.id}`, // The same order again adds nothing.
+    edits: [{ edit: "addRecords", table: "Orders", records: [{ values: { Item: order.item, Count: order.count } }] }],
+  });
+  // { revision: 2, change: "h_07e2…", made: ["r_124o…"] }
+}
+```
+
+The ID of a base is `base` when you make one, and `id` in the list. Keep it in your app if titles can change. `GET /bases/:base/records?table=Orders` reads the rows: `{ records: [{ id, values: { Item: "Bell", Count: 3 } }], count: 1 }`.
 
 **Ask Brain.**
 

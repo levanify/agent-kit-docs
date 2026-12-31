@@ -24,7 +24,7 @@ test("a link in the Markdown leads to Markdown that is there", () => {
   const dead: string[] = [];
   for (const [, page = ""] of built("llms.txt").matchAll(/\]\(.*?agent-kit-docs\/(.*?)\)/g)) {
     const text = built(page);
-    assert.doesNotMatch(text, /@include|<script|<svg|:href/, page);
+    assert.doesNotMatch(text, /@include|^<<<|<script|<svg|:href/m, page);
     const prose = text.replace(/^ *```[\s\S]*?^ *```/gm, "").replace(/`[^`\n]+`/g, "");
     assert.doesNotMatch(prose, /<[A-Z]/, `${page}: a component needs a label="…" for agents`);
     for (const [, link = ""] of text.matchAll(/\]\((.*?)\)/g))
@@ -39,13 +39,14 @@ test("a link in the Markdown leads to Markdown that is there", () => {
 test("a page for agents has its versions, its included table and whole addresses", () => {
   const files: Record<string, string> = {
     "a/b.md":
-      '---\nx: 1\n---\n# B {#b}\n\n<FitMap label="A map" />\n<!--@include: ./t.md-->[c](./c#d) [e](/e/) [f](/f.png)',
+      '---\nx: 1\n---\n# B {#b}\n\n<FitMap label="A map" />\n<!--@include: ./t.md-->[c](./c#d) [e](/e/) [f](/f.png)\n<<< ./x.js',
+    "a/x.js": "go();\n",
     "a/t.md": "<!-- by hand -->\nv%tables%\n",
   };
   const text = pageAsText("a/b.md", (path) => files[path] ?? "", "https://x.example/");
   assert.equal(
     text,
-    `# B\n\nPicture: A map\nv${versionOf("tables")}\n[c](https://x.example/a/c.md#d) [e](https://x.example/e/index.md) [f](https://x.example/f.png)`,
+    `# B\n\nPicture: A map\nv${versionOf("tables")}\n[c](https://x.example/a/c.md#d) [e](https://x.example/e/index.md) [f](https://x.example/f.png)\n\`\`\`js\ngo();\n\`\`\``,
   );
   const menu = [{ text: "One", items: [{ text: "E", link: "/e/" }] }];
   assert.match(
