@@ -82,9 +82,9 @@ function table(names: readonly string[], texts: Texts): string {
   );
   return `| | |\n| --- | --- |\n${rows.join("")}`;
 }
-/** `agent-tables-sdk createTables` is `createTables` of the package `agent-tables-sdk`. */
+/** `agent-tables-sdk createTables` is `createTables` of the package `agent-tables-sdk`. Some have no package. */
 function functions(names: readonly string[], texts: Texts): string {
-  const packages = Map.groupBy(names, (name) => name.slice(0, name.lastIndexOf(" ")));
+  const packages = Map.groupBy(names, (name) => name.slice(0, Math.max(0, name.lastIndexOf(" "))));
   return [...packages]
     .map(([from, members]) => {
       const short = (name: string) => name.slice(name.lastIndexOf(" ") + 1);
