@@ -22,7 +22,7 @@ When running locally, you can omit all three—the product generates an owner ke
 | Access | 8788 | `APP_ORIGIN` | `DATABASE_URL` or `DATA_DIR` | `/healthz`, and `/readyz` (checks database) |
 | Tables | 4500 | `ORIGIN` | `DATABASE_URL` or `DATABASE` | `/healthz` |
 | Whiteboard | 4400 | `ORIGIN` | `DATABASE_URL` or `DATABASE` | `/healthz` |
-| Office | 4100 | `OFFICE_ADDRESS` | `OFFICE_DATABASE`, `OFFICE_FILES` | `/health` |
+| Office | 4100 | `OFFICE_ADDRESS` | `OFFICE_DATABASE`, and `OFFICE_FILES` or `S3_BUCKET` | `/health` |
 | Sites | 8787 | `APP_ORIGIN` | `DATABASE_URL` or `DATA_DIR` | `/healthz` |
 | Brain | 4747 | `AGENT_BRAIN_ORIGIN` | `AGENT_BRAIN_DB` or `AGENT_BRAIN_HOME` | `/healthz` |
 | Memory | 7490 | `AGENT_MEMORY_ORIGIN` | `AGENT_MEMORY_DATABASE_URL` or `AGENT_MEMORY_HOME` | `/healthz` |
@@ -46,7 +46,9 @@ These have the same name in Tables, Whiteboard, Harness, Kanban, CRM, Video, and
 | `DATABASE_URL` | Address of a Postgres server, such as `postgres://tables:password@db.example.com/tables` |
 | `DATABASE_POOL` | Most connections of one copy to that server (default: `5`). Also in Access and Sites |
 | `SQLITE_FILE` | Fills a new, empty database on that server from the SQLite file of an earlier version |
-| `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | A bucket for large files. Only in Tables, Whiteboard, Harness, and Video, and with `BLOBS=s3` in Sites |
+| `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | A bucket for large files. Only in Tables, Whiteboard, Harness, Video, and Office, and with `BLOBS=s3` in Sites |
+
+Office has its own settings for connections: `OFFICE_DATABASE_POOLER` and `OFFICE_DATABASE_CONNECTIONS`.
 
 [Data and backups](/integrate/data) says what each product needs, how to move from SQLite, and what to back up.
 

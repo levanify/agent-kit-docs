@@ -62,6 +62,10 @@ If your own code uses the packages, some calls now give a promise or take an ope
 
 The changelog of each repository has the rest.
 
+### Upgrading to Office 0.3
+
+If you run Office as before, you have nothing to do except the backup. New are files [in a bucket](/integrate/data#files), a pooler in front of the database, and a limit for connections. A new database can now be set up by a login that owns it and has `CREATEROLE`, without being a superuser.
+
 ### Upgrading to Agent Kit 0.1 and Access 0.3
 
 Access now stores all product registrations and permits centrally, replacing the old environment variables in Kit and Access. In brief:
