@@ -26,7 +26,7 @@ Most changes in Agent Kit are written by AI agents, and no human reviews every s
 - **Idempotency.** Repeating the same request must never apply a change twice.
 - **Concurrency.** Simultaneous edits from multiple users are tested in every interleaving so no write is silently lost.
 - **Fuzzing.** Randomized strings, formulas, files, and operation sequences; any failure becomes a permanent regression test.
-- **Upgrade compatibility.** New versions open real databases produced by earlier releases.
+- **Upgrade compatibility.** New versions open real databases produced by earlier releases, also the SQLite files from before the products used Postgres.
 - **End-to-end integration.** The demo installs every product from its release artifacts and runs two-user workflows through Agent Kit.
 
 A test suite that never fails proves nothing, so we deliberately injected bugs across every product to see if the tests caught them—and wrote new tests wherever they didn't.
@@ -35,6 +35,7 @@ A test suite that never fails proves nothing, so we deliberately injected bugs a
 
 - **No independent security audit.** Have someone review your deployment before exposing it to external users.
 - **Limited production mileage.** Automated tests only catch failure modes someone anticipated.
+- **Real storage and poolers.** The tests use a real Postgres, and stand-ins for S3 storage and for PgBouncer.
 - **Desktop chat app panels.** Interactive panels have been tested in Chrome, not yet in the Claude, ChatGPT, or Codex desktop apps.
 - **Live email accounts in Mail.** Mail has been tested against mocked Gmail and Outlook responses, not live mailboxes.
 - **Unfinished Office coverage.** Some Office functions don't have automated test coverage yet—see its [known gaps](https://github.com/levanify/agent-office-sdk/blob/main/docs/known-gaps.md).

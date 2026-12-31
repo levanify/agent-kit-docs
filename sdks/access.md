@@ -47,6 +47,10 @@ const token = await signHostPerson(secret, "https://tables.example.com", {
 
 Tokens expire after at most one hour. Note that Agent Kit requires Access and doesn't support host-app sign-in.
 
+## Where the data is
+
+In a SQLite file, or on a Postgres server that `DATABASE_URL` names. With Postgres you can run several copies. Access doesn't move from one to the other by itself, so [choose before you start](/integrate/data).
+
 ## Limitations
 
 - Supports one corporate SSO provider per server, not per organization.

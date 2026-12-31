@@ -28,6 +28,7 @@ Memory is treated as a personal product. Checking **All current and future work 
 
 ## Limitations
 
+- On a Postgres server, Memory needs version 16 or later with pgvector. See [Data and backups](/integrate/data).
 - Memories are strictly personal and cannot be shared with other users.
 - Semantic search is optimized for English; keyword search works in any language.
 - Third-party chat apps don't expose raw conversation hooks, so in those apps the model decides what to save.

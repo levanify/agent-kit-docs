@@ -23,6 +23,15 @@ Each product writes its logs to a separate file in `data/logs`.
 | Sign-out is rejected | Your page sends `Referrer-Policy: no-referrer`. Switch it to `same-origin` |
 | A product in Docker can't reach Access | Inside a container, `localhost` refers to the container itself. Use a hostname or IP reachable by both containers |
 
+## Starting on a server
+
+| Symptom | Cause and fix |
+| --- | --- |
+| `The database in … is in use by another process` | Only one process can use a built-in database. Stop the product first, or use a [Postgres server](./data) |
+| `The database is at version …, and this … knows …` | You started an older version on data that a newer one has changed. Start the newer one again, or [go back with your copy](./data#go-back) |
+| Kanban, CRM, Brain, or Memory can't set up its database | The login needs `CREATEROLE`, and Brain and Memory also need pgvector. See [Use a Postgres server](./data#use-a-postgres-server) |
+| A product is empty after you set `DATABASE_URL` | The new database starts empty. [Fill it from the old SQLite file](./data#from-sqlite) with `SQLITE_FILE`, into an empty database |
+
 ## Agents
 
 | Symptom | Cause and fix |

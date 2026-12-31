@@ -26,5 +26,5 @@ A project board for people and agents with priorities, due dates, checklists, an
 
 ## Limitations
 
-- Single-server deployment per set of projects.
+- Several copies of the server need a [Postgres server](/integrate/data). The built-in database is for one.
 - Blocking links are informational only—a blocked task can still be closed.

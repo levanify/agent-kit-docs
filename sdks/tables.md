@@ -28,6 +28,7 @@ Structured records, views, forms, dashboards, and workflows that people and agen
 
 ## Limitations
 
-- Single-server deployment per set of bases.
+- One copy of the server for each database, also with a [Postgres server](/integrate/data).
+- With the built-in database, large files need much memory. Keep them [in a bucket](/integrate/data#files) if you have many.
 - Agents can't share or delete a base—only people can do that in the UI.
 - Agents can expose a form publicly or create a public share link only when granted `publish` permission.

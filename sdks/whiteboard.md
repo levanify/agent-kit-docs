@@ -32,5 +32,5 @@ Anyone who can open a board can inspect its full edit history. If sensitive info
 
 ## Limitations
 
-- Single-server deployment per set of boards.
-- No global storage quota across boards—monitor disk usage on your server.
+- One copy of the server for each database, also with a [Postgres server](/integrate/data).
+- No global storage quota across boards—watch the size of the database.

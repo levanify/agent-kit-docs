@@ -31,6 +31,7 @@ Brain doesn't inherit permissions from the original email or document. If two gr
 - Pass a stable `key` for every item you ingest so re-ingesting the same document is a safe no-op.
 - Search returns the most relevant excerpts, and agents can open up to four full originals at once to verify before answering.
 - Connect [Doc Parser](./doc-parser) to ingest scanned PDFs and document photos.
+- A Postgres server for Brain needs [pgvector](/integrate/data#use-a-postgres-server). The original files are in a folder beside it, or [in a bucket](/integrate/data#files).
 
 ## Limitations
 
