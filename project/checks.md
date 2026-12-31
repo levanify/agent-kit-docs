@@ -1,42 +1,42 @@
-# How it is checked
+# How we test it
 
-Most changes to Agent Kit are written by AI agents, and nobody reads every line. So a machine has to notice when something breaks. This page says what it looks at, and what it cannot see.
+Most changes in Agent Kit are written by AI agents, and no human reviews every single line. That means automated checks have to catch regressions reliably. Here's what our checks verify—and what they don't cover yet.
 
-## The way of a change
+## How a change ships
 
-| Step | What happens | How long |
+| Stage | What happens | Typical time |
 | --- | --- | --- |
-| **While working** | One command, `pnpm check`, tells whether a change is done. In Office it is `bun run check` | minutes |
-| **Pull request** | GitHub runs the same command on a clean computer, and installs the packages as a user would | under four minutes. Office about five |
-| **Guard** | The rules of `main` judge the change. A change cannot loosen the rules that judge it | seconds |
-| **Merge** | Only when all of this passed. That is true for the owners too | |
-| **Every night** | The slow tests: thousands of random cases, old databases, whole browsers, all products together | minutes. Office a few hours |
-| **Release** | GitHub builds the files from the tag and attaches them, with a checksum for each | minutes |
+| **Local development** | One command, `pnpm check` (`bun run check` in Office), verifies whether a change is ready | A few minutes |
+| **Pull request** | GitHub Actions runs the exact same check on a clean runner, installing packages the way users do | Under 4 minutes (~5 for Office) |
+| **Rule guard** | Checks the PR against the rules on `main`—a PR cannot weaken the checks that judge it | Seconds |
+| **Merge** | Blocked until every check passes, including for repository owners | |
+| **Nightly suite** | Slow, exhaustive tests: thousands of randomized cases, legacy database upgrades, full browser runs, and cross-product workflows | Minutes (a few hours for Office) |
+| **Release** | GitHub builds release artifacts from the git tag and publishes them with checksums | Minutes |
 
-## What `pnpm check` asks
+## What `pnpm check` verifies
 
-1. **The standard.** Every repository has the same [rules](https://github.com/levanify/agent-kit/blob/main/standard/standard.mjs): a guide for agents, small files, strict types, no test that is switched off, no exception without an end date.
-2. **Types and lint.** Forgotten errors, lost promises and import cycles do not pass.
-3. **Tests.** They use what you use: the page, HTTP and MCP. They do not look at how the code is written.
-4. **The catalogue.** `catalogue.json` lists every tool, address, function and command, each with a test. Something new without a test does not pass. [This site shows the lists](/reference/sdks/).
+1. **Repository standard.** Every repo enforces the same [baseline rules](https://github.com/levanify/agent-kit/blob/main/standard/standard.mjs): an `AGENTS.md` guide, small files, strict TypeScript, no skipped tests, and expiration dates on every exception.
+2. **Types and linting.** Unhandled errors, floating promises, and circular imports fail the build.
+3. **Black-box tests.** Tests exercise the real surfaces users rely on—the web UI, HTTP API, and MCP tools—rather than internal implementation details.
+4. **Contract catalog.** `catalogue.json` lists every tool, endpoint, exported function, and CLI command alongside the tests that cover it. Adding anything untested fails the check. See the [full SDK reference](/reference/sdks/).
 
-## What the tests try
+## What the test suite covers
 
-- **Everybody.** Each action is tried as its owner, a colleague, a stranger, and an agent that may only read.
-- **Twice.** The same request again must not do the same thing twice.
-- **At the same time.** Two people change one thing, in every order. Nothing that somebody wrote may be lost.
-- **Anything.** Random texts, formulas, files and steps. A case that fails is kept as an ordinary test.
-- **Older versions.** A new version opens the databases of released ones.
-- **Together.** The demo installs every product from its release. Two people then work in it, through Agent Kit.
+- **Permissions.** Every action is tested as the owner, a teammate, an outsider, and a read-only agent.
+- **Idempotency.** Repeating the same request must never apply a change twice.
+- **Concurrency.** Simultaneous edits from multiple users are tested in every interleaving so no write is silently lost.
+- **Fuzzing.** Randomized strings, formulas, files, and operation sequences; any failure becomes a permanent regression test.
+- **Upgrade compatibility.** New versions open real databases produced by earlier releases.
+- **End-to-end integration.** The demo installs every product from its release artifacts and runs two-user workflows through Agent Kit.
 
-A test that never fails proves nothing. So we broke each product on purpose, in many places, and looked whether a test noticed. Where none did, we wrote one.
+A test suite that never fails proves nothing, so we deliberately injected bugs across every product to see if the tests caught them—and wrote new tests wherever they didn't.
 
-## What is not proven
+## What isn't proven yet
 
-- **No outside security review yet.** Have a person look at it before strangers use it.
-- **Little use in production.** Tests know the mistakes that somebody thought of.
-- **The panels in desktop apps.** They were tried in Chrome, and not in the apps of Claude, ChatGPT and Codex.
-- **Mail** was tried with a copy of Gmail's and Outlook's answers, and not with real mailboxes.
-- **Office** has functions that no test guards yet. Its [known gaps](https://github.com/levanify/agent-office-sdk/blob/main/docs/known-gaps.md) name them.
+- **No independent security audit.** Have someone review your deployment before exposing it to external users.
+- **Limited production mileage.** Automated tests only catch failure modes someone anticipated.
+- **Desktop chat app panels.** Interactive panels have been tested in Chrome, not yet in the Claude, ChatGPT, or Codex desktop apps.
+- **Live email accounts in Mail.** Mail has been tested against mocked Gmail and Outlook responses, not live mailboxes.
+- **Unfinished Office coverage.** Some Office functions don't have automated test coverage yet—see its [known gaps](https://github.com/levanify/agent-office-sdk/blob/main/docs/known-gaps.md).
 
-How *well* the products work is another question. The [benchmarks](./benchmarks) answer it.
+Tests tell you whether a product is correct; [Benchmarks](./benchmarks) measure how *well* it performs.

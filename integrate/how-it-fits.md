@@ -1,56 +1,56 @@
 # How it fits together
 
-Every assistant keeps its own files and its own memory. What you made with one of them, another cannot open. Agent Kit turns that around: the work lives in products that you run, and any assistant can continue it.
+Most AI assistants keep their own files and memory, so work you start in one is locked out of the others. Agent Kit flips that around: your work lives in self-hosted products you control, and any assistant can pick up where another left off.
 
 ::: tip One site, three agents
-Mia asks Claude for a page about the new fund. The next day she opens Codex and says: add the key dates. Then a colleague asks a third agent when the fund closes, and it reads the same page. Nobody exported anything. The page is on their own server.
+Mia asks Claude to build a page about a new fund. The next day she opens Codex and says, "Add the key dates." Later, a colleague asks a third agent when the fund closes, and it reads the exact same page. Nobody exported or copied anything—the page lives on their own server.
 :::
 
-## The parts
+## The building blocks
 
-Each product is a server of its own, with a page for people, an address for agents, and its own data. **Access** knows who people are, which products there are, and who may use them. **Agent Kit** is the one address through which agents reach all products.
+Each product runs as its own server with a web UI for people, an endpoint for agents, and its own storage. **Access** handles identity, product registration, and permissions. **Agent Kit** exposes every connected product behind a single MCP address.
 
-<FitMap label="Claude, ChatGPT, Codex and your own app call Agent Kit. Kit calls the products. Kit and the products ask Access who somebody is and what they may use. People open the pages of the products directly." />
+<FitMap label="Claude, ChatGPT, Codex, and your own app call Agent Kit. Kit routes calls to the products. Both Kit and the products check Access for identity and permissions. People open product web UIs directly in their browser." />
 
-Kit asks Access too, for every call. The picture leaves that line out.
+Kit also checks Access on every call (omitted from the diagram for clarity).
 
-## Five ideas to know
+## Five core principles
 
-**A person signs in once.** Whoever is signed in to Access needs no password for any product. A product that you open for the first time shows a page with **Sign in**, and one press is enough. [A link can do that press](./embed#a-link).
+**Sign in once.** Once you're signed in to Access, you never enter a password again for any product. The first time you open a product, it shows a **Sign in** button—one click lets you straight in (or [link through `/access/signin`](./embed#a-link) to skip even that click).
 
-**What you make is yours until you share it.** The Share dialog is the same in most products: a colleague, a group, the whole organization, or somebody outside. In Kanban and CRM a whole organization works together.
+**Private until shared.** Everything you create starts out private. Most products use the same **Share** dialog—share with a colleague, a group, your whole organization, or an external guest. Kanban and CRM work the opposite way: the whole organization collaborates by default.
 
-**An agent acts for a person, and never beyond them.** It opens only what its person can open. The person chooses which organization it works for, and whether it may read, write or publish.
+**Agents act as you, never above you.** An agent can only open what you can open. When you connect an assistant, you choose which organization it works in and whether it can read, write, or publish.
 
-**An administrator decides which products agents may use.** This is a permit: for an organization or a group, with what agents may do there. Taking it back works at once.
+**Admins control which products agents can use.** An administrator grants permits per organization or group, choosing which scopes (`read`, `write`, or `publish`) agents may use through Kit. Revoking a permit takes effect immediately.
 
-**The product has the last word.** For each call, Kit gets a pass from Access. It works for one product and for one minute. The product checks the pass with Access, and then its own rules.
+**Products enforce the final check.** For every call, Kit fetches a one-minute pass from Access scoped to that single product. The product verifies the pass with Access and enforces its own item-level permissions.
 
-## What happens in one call
+## Lifecycle of a single call
 
-1. Codex calls `tables_edit_base` on Kit.
-2. Kit asks Access: may this connection use Tables now? The answer has a pass for Tables.
-3. Kit calls `edit_base` of Tables with that pass.
-4. Tables asks Access whose pass it is, and checks that this person may change this base.
-5. Tables saves the change, and tells Access that `edit_base` was done. Access never gets what was in it.
+1. Codex calls `tables_edit_base` on Agent Kit.
+2. Kit asks Access whether this connection is allowed to use Tables right now. Access replies with a short-lived pass for Tables.
+3. Kit forwards `edit_base` to Tables with that pass.
+4. Tables verifies the pass with Access and checks that the user has permission to edit that base.
+5. Tables saves the edit and logs the `edit_base` action to Access—without sending any of the content.
 
-If the connection was removed or the permit was taken back, step 2 ends it.
+If the user removed the connection or an admin revoked the permit, the call stops at step 2.
 
-## The two doors of every product
+## Two ways to reach every product
 
-| | Address | For |
+| Interface | Path | Used by |
 | --- | --- | --- |
-| MCP | `/mcp` | Agent Kit, and agents that use one product alone |
-| HTTP | `/v1`, and `/api` in Kanban | Your own code. Not in Sites, which has MCP only |
+| MCP | `/mcp` | Agent Kit, or agents connected directly to one product |
+| HTTP | `/v1` (`/api` in Kanban) | Your own code (except Sites, which is MCP-only) |
 
-[Everything that each product offers](/reference/sdks/).
+See the [full SDK reference](/reference/sdks/) for every endpoint and tool.
 
-## The steps
+## Integration steps
 
-1. [One sign-in for all](./sign-in): start Access and connect your products to it.
-2. [One address for agents](./kit): start Kit, and connect Claude, ChatGPT or Codex once.
-3. [Work in products from your app](./your-app): make, read and change things for the person who is signed in.
-4. [Add a chat](./chat).
-5. [Show products in your app](./embed).
+1. [Single sign-in](./sign-in): start Access and connect your products.
+2. [One address for agents](./kit): start Agent Kit and connect Claude, ChatGPT, or Codex once.
+3. [Call products from your app](./your-app): create, read, and update items on behalf of the signed-in user.
+4. [Add a chat](./chat): embed a multi-model chat powered by Harness.
+5. [Embed products in your app](./embed): link, iframe, or render React components directly.
 
-You can stop after any step, or [make a product of your own](./your-product).
+You can stop at any step—or [build your own product](./your-product) to plug into the same system.

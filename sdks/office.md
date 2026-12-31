@@ -1,33 +1,33 @@
 # Office
 
-Spreadsheets, documents and slide decks that people and agents edit together. It opens and saves Excel, Word and PowerPoint files.
+Spreadsheets, documents, and slide decks that people and agents edit together—with native support for opening and saving Excel, Word, and PowerPoint files.
 
-[Source](https://github.com/levanify/agent-office-sdk) · [v%office%](https://github.com/levanify/agent-office-sdk/releases/tag/v%office%) · Bun 1.5 and Docker · port 4100 · [everything it offers](/reference/sdks/office)
+[Source](https://github.com/levanify/agent-office-sdk) · [v%office%](https://github.com/levanify/agent-office-sdk/releases/tag/v%office%) · Bun 1.5 and Docker · port 4100 · [Full reference](/reference/sdks/office)
 
-**Use it when** the result has to be a file: a model with formulas, a report, a deck.
+**Use Office when** your deliverable needs to be a real file: a financial model with formulas, a formatted report, or a presentation deck.
 
-::: warning Keep the original of every file that matters
-Not every feature has been compared with Microsoft Office. See [what exists, and how far it is proven](https://github.com/levanify/agent-office-sdk/blob/main/docs/status.md).
+::: warning Keep backups of important originals
+Not every Microsoft Office feature has been verified for exact parity. Check [what exists and how far it is proven](https://github.com/levanify/agent-office-sdk/blob/main/docs/status.md).
 :::
 
-[Start it](https://github.com/levanify/agent-office-sdk#run-the-app-locally) · [For agents and code](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/agents.md) · [Put it in your app](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/put-it-in-your-app.md) · [Run it on a server](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/run-it.md)
+[Get started](https://github.com/levanify/agent-office-sdk#run-the-app-locally) · [For agents and code](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/agents.md) · [Embed in your app](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/put-it-in-your-app.md) · [Self-hosting](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/run-it.md)
 
-## How an edit works
+## How safe edits work
 
-Nobody changes a number that they have not seen in its present state:
+Nobody—human or agent—can overwrite a cell without having seen its current value:
 
-1. **Read** what you will change. The answer has `revision`, `request` and `seen`.
-2. **Edit** with these three, and a new `changeId`.
-3. If somebody changed the same place in between, the edit is refused, and says who changed what. Read again.
+1. **Read** the region you plan to change. The response includes `revision`, `request`, and `seen`.
+2. **Edit** by sending those three tokens back along with a new `changeId`.
+3. If someone modified the same region in the meantime, the edit is rejected with details on who changed what—read the latest state and try again.
 
-An agent can also work in a draft. The file stays as it is until the draft is merged. If both sides changed the same number, a person decides.
+Agents can also work in an isolated draft, leaving the live file untouched until the draft is merged. If both sides edited the same cell, a person resolves the conflict.
 
 ## Good to know
 
-- `setSize` takes points or `"fit"`, and not characters as in Excel. Give points for a column of new formulas, because `"fit"` can make it too narrow.
-- A cell says whether it is `typed`, `calculated` or `empty`, so an old number never looks like a current one.
+- `setSize` takes points or `"fit"` (not Excel character widths). Pass an explicit point width for columns containing new formulas, since `"fit"` can size them too narrowly.
+- Every cell reports whether its value is `typed`, `calculated`, or `empty`, so stale cached values can't masquerade as fresh calculations.
 
-## Limits
+## Limitations
 
-- Editing PDF files, and the add-ins for Excel and PowerPoint, are previews.
-- Plan for 4 GB of memory for the server, and 2 GB for each of its two helpers.
+- PDF editing and the Excel and PowerPoint add-ins are early previews.
+- Budget 4 GB of RAM for the main server, plus 2 GB for each of its two helper services.

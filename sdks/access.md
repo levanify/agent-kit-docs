@@ -1,40 +1,40 @@
 # Access
 
-One sign-in, one list of people and one admin page for every product. It also decides what each person's agents may do.
+Single sign-in, user management, and admin controls for every product—plus fine-grained control over what each user's agents can do.
 
-[Source](https://github.com/levanify/agent-access-sdk) · [v%access%](https://github.com/levanify/agent-access-sdk/releases/tag/v%access%) · Node 26 · port 8788 · [everything it offers](/reference/sdks/access)
+[Source](https://github.com/levanify/agent-access-sdk) · [v%access%](https://github.com/levanify/agent-access-sdk/releases/tag/v%access%) · Node 26 · port 8788 · [Full reference](/reference/sdks/access)
 
-**Use it when** several people use a product, one person uses several products, or you want [Agent Kit](/integrate/kit). Alone with one product, an owner key is enough.
+**Use Access when** you have multiple users, run multiple products, or want [Agent Kit](/integrate/kit). If it's just you using a single product, an owner key is enough.
 
-[Start it](/integrate/sign-in) · [Use it in your product](https://github.com/levanify/agent-access-sdk/blob/main/docs/connect.md) · [Run it, and all settings](https://github.com/levanify/agent-access-sdk/blob/main/docs/self-hosting.md)
+[Get started](/integrate/sign-in) · [Integrate into your product](https://github.com/levanify/agent-access-sdk/blob/main/docs/connect.md) · [Self-hosting and settings](https://github.com/levanify/agent-access-sdk/blob/main/docs/self-hosting.md)
 
-## What it knows
+## Core concepts
 
-| | |
+| Concept | Description |
 | --- | --- |
-| **Person** | Signs in with Google, a company account (Entra ID, Okta, any OpenID Connect) or a password |
-| **Organization** | Has administrators, members and groups |
-| **Product** | A server that is connected to it, or an app of yours |
-| **Permit** | Which organization or group may use a product through Agent Kit, and whether to read, write or publish |
-| **Agent** | An app that works for one person. Everybody sees and removes their own under **Your agents** |
-| **Agent action** | Who did what with which app, and how it ended. For administrators, kept for 90 days |
-| **Credits** | Belong to an organization. Products take some off for what costs money |
+| **Person** | Signs in with Google, corporate SSO (Entra ID, Okta, or any OpenID Connect provider), or email and password |
+| **Organization** | Groups users into admins, members, and teams |
+| **Product** | A connected Agent Kit product or your own app |
+| **Permit** | Controls which organizations or groups can use a product through Agent Kit, and whether they can read, write, or publish |
+| **Agent** | A connected assistant acting for one user—everyone can view and revoke their own under **Your agents** |
+| **Agent action** | Audit log of who did what, through which app, and whether it succeeded (visible to admins, retained for 90 days) |
+| **Credits** | Organization-level balance that products can deduct for metered operations |
 
-## Use the sign-in you have
+## Use your existing sign-in {#use-the-sign-in-you-have}
 
-If a product is part of an app that signs people in already, you do not need Access. Set these two in the product:
+If you're embedding a product inside an app that already authenticates users, you don't need Access. Set these two environment variables on the product:
 
 ```sh
-HOST_APP_URL=https://app.example.com/signin   # your page that makes a token
-HOST_APP_SECRET=…                             # at least 32 characters. Both know it
+HOST_APP_URL=https://app.example.com/signin   # your endpoint that signs a token
+HOST_APP_SECRET=…                             # shared secret (at least 32 characters)
 ```
 
-Your server says who is there:
+Then sign a short-lived token from your backend:
 
 ```ts
 import { signHostPerson } from "@agent-access/client";
 
-declare const user: { id: string; name: string }; // From your own sign-in.
+declare const user: { id: string; name: string }; // From your own authentication.
 declare const secret: string; // HOST_APP_SECRET
 
 const token = await signHostPerson(secret, "https://tables.example.com", {
@@ -42,12 +42,12 @@ const token = await signHostPerson(secret, "https://tables.example.com", {
   name: user.name,
   organizations: [{ id: "acme", name: "Acme" }],
 });
-// Send the browser to https://tables.example.com/access/enter?token=…&return=/
+// Redirect the browser to https://tables.example.com/access/enter?token=…&return=/
 ```
 
-The token is good for an hour at most. Agent Kit needs Access and does not work this way.
+Tokens expire after at most one hour. Note that Agent Kit requires Access and doesn't support host-app sign-in.
 
-## Limits
+## Limitations
 
-- One company sign-in for each server, not for each organization.
-- No SCIM and no SAML.
+- Supports one corporate SSO provider per server, not per organization.
+- No SCIM or SAML support.

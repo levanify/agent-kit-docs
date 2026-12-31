@@ -1,56 +1,56 @@
-# What you need
+# Requirements
 
-For a first try, a laptop with Node, pnpm and Git is enough. Docker is only for two of the products.
+To try Agent Kit locally, a laptop with Node, pnpm, and Git is all you need. Docker is only required for two products (Office and Doc Parser).
 
-## On your computer
+## Local machine
 
-| | Why | Check it |
+| Requirement | Why | Verify |
 | --- | --- | --- |
-| macOS, Linux, or Windows with WSL | We have not tried Windows without WSL | |
-| [Node](https://nodejs.org) 26 | Runs everything but Office | `node --version` |
-| [pnpm](https://pnpm.io) 10 | Installs the packages | `pnpm --version` |
-| Git | Gets the products | `git --version` |
-| [Docker](https://www.docker.com), running | Office's database, and Doc Parser | `docker info` |
+| macOS, Linux, or Windows with WSL | Native Windows without WSL hasn't been tested | |
+| [Node](https://nodejs.org) 26 | Runs every product except Office | `node --version` |
+| [pnpm](https://pnpm.io) 10 | Installs packages | `pnpm --version` |
+| Git | Clones the product repositories | `git --version` |
+| [Docker](https://www.docker.com) (running) | Required for Office's database and Doc Parser | `docker info` |
 
-Node 26 comes without pnpm. Install it once:
+Node 26 doesn't include pnpm, so install it once globally:
 
 ```sh
 npm install --global pnpm@10.11.1
 ```
 
-Office itself runs on [Bun](https://bun.sh). The demo and the setup program bring it, so you do not install it.
+Office runs on [Bun](https://bun.sh), which the demo and setup script install automatically—you don't need to install it yourself.
 
-You need no account with us, and no key for a model. A key adds the chat in Harness, and helps Brain and Memory to sort what they are given.
+You don't need an account with us or an AI model key to get started. Adding a model key enables chat in Harness and automatic extraction in Brain and Memory.
 
-## Space and memory
+## Disk space and memory
 
-| You run | Free disk | Free memory |
+| Setup | Free disk space | Available RAM |
 | --- | --- | --- |
-| Access, Kit and two or three products | about 1.5 GB | 2 GB |
-| All products without Doc Parser | about 5 GB, and Office's images | 4 GB |
-| With Doc Parser | several gigabytes more, for its models | 8 GB more |
+| Access, Kit, and two or three products | ~1.5 GB | 2 GB |
+| All products except Doc Parser | ~5 GB, plus Office's Docker images | 4 GB |
+| With Doc Parser | Several GB more for its ML models | +8 GB |
 
-The disk space was measured on a Mac. The memory is our advice. Less may work.
+Disk figures were measured on macOS. Memory numbers are recommendations—less may work.
 
-## Which product needs what
+## Runtime and storage by product
 
-| | Runs on | Keeps its data in | Needs Docker |
+| Product | Runtime | Storage | Needs Docker |
 | --- | --- | --- | --- |
-| Access, Sites | Node | a folder with SQLite, or Postgres | no |
-| Tables, Whiteboard, Kanban, CRM, Video, Harness, Mail | Node | SQLite | no |
-| Brain, Memory | Node | a folder with a built-in Postgres, or your own Postgres | no |
-| Office | Bun | Postgres 16 | on your computer, for the database |
-| Doc Parser | Python, in its container | nothing | yes |
-| Agent Kit | Node | nothing | no |
+| Access, Sites | Node | Local SQLite directory, or Postgres | No |
+| Tables, Whiteboard, Kanban, CRM, Video, Harness, Mail | Node | SQLite | No |
+| Brain, Memory | Node | Embedded Postgres directory, or your own Postgres | No |
+| Office | Bun | Postgres 16 | Locally, for the database |
+| Doc Parser | Python (in Docker) | Stateless | Yes |
+| Agent Kit | Node | Stateless | No |
 
-[Settings and ports](/reference/settings) has the address and the port of each one.
+See [Settings and ports](/reference/settings) for each product's URL and port.
 
-## On a server
+## Hosting on a server
 
-- A domain, with a certificate for each product. A proxy such as Caddy gets them by itself.
-- A second domain for Sites, if you use it.
-- A place for backups that is not the same server.
+- A domain with TLS certificates for each product. A reverse proxy like Caddy handles certificates automatically.
+- A second domain for Sites, if you run it.
+- Off-server storage for backups.
 
-[Put it on a server](/integrate/deploy) has the steps. Claude, ChatGPT and other apps that run in the cloud can only reach an address that is public and has `https`. Claude Code and Codex on your computer also reach `localhost`.
+See [Deploy to a server](/integrate/deploy) for step-by-step instructions. Cloud chat apps like Claude and ChatGPT require a public `https` URL. Local tools like Claude Code and Codex can connect to `localhost` directly.
 
-Next: [let your agent set it up](./set-up), or [run the demo](./quick-start).
+Next: [set up with an agent](./set-up), or [run the demo](./quick-start).

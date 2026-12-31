@@ -18,10 +18,10 @@ const MENU = [
   {
     text: "Get started",
     items: [
-      { text: "Set it up with your agent", link: "/start/set-up" },
-      { text: "What you need", link: "/start/requirements" },
+      { text: "Set up with an agent", link: "/start/set-up" },
+      { text: "Requirements", link: "/start/requirements" },
       { text: "Run the demo", link: "/start/quick-start" },
-      { text: "Tour of the demo", link: "/start/tour" },
+      { text: "Tour the demo", link: "/start/tour" },
       { text: "Choose your products", link: "/start/choose" },
     ],
   },
@@ -29,23 +29,23 @@ const MENU = [
     text: "Integrate",
     items: [
       { text: "How it fits together", link: "/integrate/how-it-fits" },
-      { text: "1. One sign-in for all", link: "/integrate/sign-in" },
+      { text: "1. Single sign-in", link: "/integrate/sign-in" },
       { text: "2. One address for agents", link: "/integrate/kit" },
-      { text: "3. Work in products from your app", link: "/integrate/your-app" },
+      { text: "3. Call products from your app", link: "/integrate/your-app" },
       { text: "4. Add a chat", link: "/integrate/chat" },
-      { text: "5. Show products in your app", link: "/integrate/embed" },
-      { text: "Make a product of your own", link: "/integrate/your-product" },
-      { text: "One product alone", link: "/integrate/agents" },
-      { text: "Put it on a server", link: "/integrate/deploy" },
-      { text: "Roll it out to a team", link: "/integrate/roll-out" },
-      { text: "When something goes wrong", link: "/integrate/troubleshooting" },
+      { text: "5. Embed products in your app", link: "/integrate/embed" },
+      { text: "Build your own product", link: "/integrate/your-product" },
+      { text: "Connect a single product", link: "/integrate/agents" },
+      { text: "Deploy to a server", link: "/integrate/deploy" },
+      { text: "Roll out to a team", link: "/integrate/roll-out" },
+      { text: "Troubleshooting", link: "/integrate/troubleshooting" },
     ],
   },
   {
     text: "SDKs",
     items: [
-      { text: "At a glance", link: "/sdks/" },
-      // Kit is on the page "One address for agents".
+      { text: "Overview", link: "/sdks/" },
+      // Kit is documented on "One address for agents".
       ...SDKS.filter((id) => id !== "kit").map(sdk),
     ],
   },
@@ -53,10 +53,10 @@ const MENU = [
     text: "Reference",
     items: [
       { text: "Settings and ports", link: "/reference/settings" },
-      { text: "HTTP and MCP in short", link: "/reference/api" },
-      { text: "Words we use", link: "/reference/words" },
+      { text: "HTTP and MCP basics", link: "/reference/api" },
+      { text: "Glossary", link: "/reference/words" },
       {
-        text: "Everything in every SDK",
+        text: "Full SDK reference",
         link: "/reference/sdks/",
         collapsed: true,
         items: SDKS.map((id) => ({ text: nameOf(id), link: `/reference/sdks/${id}` })),
@@ -68,10 +68,10 @@ const MENU = [
     items: [
       { text: "Releases and upgrades", link: "/project/releases" },
       { text: "Known issues", link: "/project/issues-and-ideas" },
-      { text: "How it is checked", link: "/project/checks" },
+      { text: "How we test it", link: "/project/checks" },
       { text: "Benchmarks", link: "/project/benchmarks" },
-      { text: "Work on it with an agent", link: "/project/work-on-it" },
-      { text: "Older plans", link: "/project/history" },
+      { text: "Contribute with an agent", link: "/project/work-on-it" },
+      { text: "Earlier plans", link: "/project/history" },
     ],
   },
 ];

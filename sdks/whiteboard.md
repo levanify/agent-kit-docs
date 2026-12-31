@@ -1,36 +1,36 @@
 # Whiteboard
 
-A board that people and agents draw on together: boxes, arrows, sticky notes, charts, mind maps, and diagrams from text.
+A shared canvas for people and agents: boxes, arrows, sticky notes, charts, mind maps, and editable diagrams generated from text.
 
-[Source](https://github.com/levanify/agent-whiteboard-sdk) · [v%whiteboard%](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v%whiteboard%) · Node 26 · port 4400 · [everything it offers](/reference/sdks/whiteboard)
+[Source](https://github.com/levanify/agent-whiteboard-sdk) · [v%whiteboard%](https://github.com/levanify/agent-whiteboard-sdk/releases/tag/v%whiteboard%) · Node 26 · port 4400 · [Full reference](/reference/sdks/whiteboard)
 
-**Use it when** something is easier to see than to read: a process, a plan, a workshop.
+**Use Whiteboard when** an idea is easier to map visually than explain in prose—workflows, architectures, plans, or team workshops.
 
-[Start it](https://github.com/levanify/agent-whiteboard-sdk#try-it) · [For agents and code](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/agents.md) · [In your own app](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/developers.md) · [Run a server](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/running-a-server.md) · [Files in and out](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/files.md)
+[Get started](https://github.com/levanify/agent-whiteboard-sdk#try-it) · [For agents and code](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/agents.md) · [Embed in your app](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/developers.md) · [Self-hosting](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/running-a-server.md) · [Import and export](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/files.md)
 
-## How an agent draws
+## How agents draw
 
-1. `read_board` gives what is there, and the `revision`.
-2. `edit_board` with that revision, and all edits that belong together. A diagram in [Mermaid](https://mermaid.js.org) text becomes boxes and arrows that people can move.
-3. `look_at_board` gives a picture, as people see it.
-4. `check_board` finds what overlaps, is cut off or is hard to read.
+1. `read_board` returns the current contents and `revision`.
+2. `edit_board` applies related changes atomically using that revision. [Mermaid](https://mermaid.js.org) text automatically converts into native boxes and arrows that humans can drag and edit.
+3. `look_at_board` captures a visual snapshot of what people see.
+4. `check_board` detects overlapping shapes, clipped labels, and readability issues.
 
-It need not work out places. It can put things anywhere near, and end with `layoutFrames`.
+Agents don't have to calculate exact pixel coordinates—they can place elements roughly and finish with `layoutFrames` to tidy up the layout.
 
-## Who may do what
+## Roles and permissions
 
-| Role | |
+| Role | Capabilities |
 | --- | --- |
-| Viewer | Look, search, export, see the history, copy |
-| Commenter | Also comment, react and vote |
-| Editor | Also change the board, run votes and the timer |
-| Owner | Also share, and move to the trash |
+| Viewer | View, search, export, inspect history, and duplicate |
+| Commenter | Everything above, plus comment, react, and vote |
+| Editor | Everything above, plus edit the board and run voting sessions or timers |
+| Owner | Everything above, plus share and move to trash |
 
-::: warning The history shows what was deleted
-Everybody who can open a board can read its whole history. If there were secrets on it, make a new board from it and share that one.
+::: warning Version history preserves deleted content
+Anyone who can open a board can inspect its full edit history. If sensitive information was ever placed on a board, copy the clean content to a brand-new board and share that one instead.
 :::
 
-## Limits
+## Limitations
 
-- One server for the same boards.
-- There is no limit for all boards together, so watch the disk.
+- Single-server deployment per set of boards.
+- No global storage quota across boards—monitor disk usage on your server.

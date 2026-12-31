@@ -1,75 +1,75 @@
 # One address for agents
 
-Agent Kit gives Claude, ChatGPT, Codex and your own apps one MCP address for all products. People connect each app once. They then have every product of their organization, also those that come later.
+Agent Kit gives Claude, ChatGPT, Codex, and your own apps a single MCP address for all your products. Connect each assistant once, and it automatically gains access to every product permitted for your organization—including products you add later.
 
 [Source](https://github.com/levanify/agent-kit) · [v%kit%](https://github.com/levanify/agent-kit/releases/tag/v%kit%) · Node 26 · port 4600
 
-## Start it
+## Start Kit {#start-it}
 
-You need [Access](./sign-in) and at least one product that is connected to it. Then:
+Make sure [Access](./sign-in) and at least one connected product are running, then run:
 
 ```sh
-# In agent-access-sdk. This writes the settings of Kit into a file.
+# In agent-access-sdk: register Kit and save its settings to kit.env
 pnpm agent-access connect kit --url https://kit.example.com --out kit.env
-# Say who may use which product through Kit.
+# Grant an organization permission to use a product through Kit
 pnpm agent-access permit tables --to "Acme" --scopes read,write
 ```
 
-Start Kit with that file, as its [installation guide](https://github.com/levanify/agent-kit/blob/main/docs/installation.md) says. The permit works at once. The page **Products** of an organization in Access does the same, also for a single group.
+Start Kit with `kit.env` following the [installation guide](https://github.com/levanify/agent-kit/blob/main/docs/installation.md). Permits take effect immediately. You can also manage permits—including per-group permits—from the **Products** page of an organization in Access.
 
-Kit has no list of products. To add one, connect it and permit it. Nothing in Kit changes and nothing restarts.
+Kit doesn't keep its own product registry. To add another product, connect it in Access and grant a permit—Kit picks it up right away with no config changes or restarts.
 
 ## Connect a chat app
 
-| App | How |
+| App | Setup |
 | --- | --- |
-| Claude | Add `https://kit.example.com/mcp` as a connector |
-| ChatGPT | Add the same address as an app, where your workspace allows it |
+| Claude | Add `https://kit.example.com/mcp` as a custom connector |
+| ChatGPT | Add the same URL as an app (where your workspace allows custom apps) |
 | Claude Code | `claude mcp add --transport http agent-kit https://kit.example.com/mcp` |
 | Codex | `codex mcp add agent-kit --url https://kit.example.com/mcp` |
-| Another agent that speaks MCP | Give it the same address. It has to know how to sign in with OAuth |
-| Your own chat | Set `KIT_MCP` of [Harness](/sdks/harness) to the address |
+| Any other MCP agent | Point it at the same URL (the client must support OAuth sign-in) |
+| Your own chat | Set `KIT_MCP` in [Harness](/sdks/harness) to this URL |
 
-Claude and ChatGPT call from the cloud, so they need a public `https` address. Kit can also [write a plugin](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#connect-the-chat-apps) for Claude and Codex.
+Cloud apps like Claude and ChatGPT require a public `https` URL. Kit can also [generate a plugin](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#connect-the-chat-apps) for Claude and Codex.
 
-The app sends you to Access. There you choose the organization and what the app may use:
+When you connect an app, it redirects you to Access to choose an organization and approve what the app can use:
 
-- **All current and future work products** is ticked from the start. A product that is permitted later is then there without connecting again. You can choose single products instead.
-- **Personal products**, such as Memory, are never part of that. You tick each one yourself.
-- **Publishing** has to be ticked too. Without it an agent cannot put a site online.
+- **All current and future work products** is checked by default, so any work product permitted later appears without reconnecting. You can select individual products instead.
+- **Personal products** like Memory are never included automatically—check each one explicitly if you want to enable it.
+- **Publishing** must also be checked explicitly. Without it, agents can't publish a site live.
 
-Each app has its own connection. You see them under **Your agents** in Access and can remove each one. To change what an app may use, connect it again.
+Each app gets its own connection. You can inspect or revoke any connection under **Your agents** in Access. To change what an app is allowed to use, reconnect it.
 
 ## Use it
 
-Ask for something: "Find our launch plan and add the open points to the board." The names of tools begin with their product, such as `tables_edit_base`. `kit_home` finds recent work in all products.
+Just ask naturally: *"Find our launch plan and add the open items to the board."* Tool names are prefixed with their product handle, such as `tables_edit_base`. Call `kit_home` to find recent work across all products.
 
-An app that can show panels opens a file, board or video beside the chat, and you can edit it there. Every other app can still use the tools, and links to the product's own page.
+Chat apps that support interactive panels can display a file, board, or video right beside the conversation so you can edit it inline. Apps without panel support still use every tool and provide direct links to each product's web UI.
 
-::: warning Not tried yet
-The panels are tested in Chrome. They have not been checked in the desktop apps of Claude, ChatGPT and Codex.
+::: warning Desktop apps not tested yet
+Interactive panels have been tested in Chrome, not yet in the desktop apps for Claude, ChatGPT, or Codex.
 :::
 
-A conversation stays in the app where it happened. The work stays in the products, so another app can go on with it.
+Your chat history stays in whichever app you used, while the actual work lives in your products—so any other assistant can pick up right where you left off.
 
-## Take something back
+## Revoking access
 
-| To end | Do this |
+| To revoke | Action |
 | --- | --- |
-| One app of one person | Remove it under **Your agents** in Access |
+| One app for one user | Remove it under **Your agents** in Access |
 | A product for an organization | `pnpm agent-access permit tables --to "Acme" --scopes none` |
-| Everything of one person | Remove the person from the organization in Access |
+| Everything for one user | Remove the user from the organization in Access |
 
-The product keeps its data.
+Revoking access never deletes data in any product.
 
-## See what agents did
+## Audit log
 
-**Agent actions** in Access shows the administrators of an organization who did what, with which app, in which product, and how it ended. It also has what agents did in a product without Kit. It keeps 90 days, and never what somebody wrote.
+Under **Agent actions** in Access, organization administrators can see who ran what, through which app, in which product, and whether it succeeded—including calls made directly to a product without Kit. Logs are retained for 90 days and never record document contents or message bodies.
 
-## When an answer is lost
+## Handling lost responses
 
-A change can be done although nobody heard the answer. Kit then says that it is not confirmed, and does not send it again by itself. Look at the current state before you try once more.
+A write can succeed even if the network response gets lost in transit. When that happens, Kit reports the change as unconfirmed and won't retry automatically. Check the current state before trying again.
 
 ## Link things across products
 
-With `KIT_REFERENCE_KEYS`, an agent can keep a link to a deal on a task. Whoever opens it is checked again by the CRM. Without access they learn nothing, not even what it points at. [How](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#links-between-products).
+Set `KIT_REFERENCE_KEYS` to let agents link items across products—for example, attaching a CRM deal to a Kanban task. Whenever someone opens the link, CRM re-checks their permissions; anyone without access sees nothing, not even what the link points to. See the [installation guide](https://github.com/levanify/agent-kit/blob/main/docs/installation.md#links-between-products) for setup.

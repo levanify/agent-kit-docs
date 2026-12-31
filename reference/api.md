@@ -1,44 +1,44 @@
-# HTTP and MCP in short
+# HTTP and MCP basics
 
-What is the same everywhere, and where products differ. [The lists for each SDK](/reference/sdks/) have every address and tool.
+Here's what stays consistent across every product—and where individual SDKs differ. For every endpoint and tool name, browse the [full SDK reference](/reference/sdks/).
 
-## Sending a request
+## Authenticating requests
 
 ```sh
 curl http://localhost:4500/v1/bases -H "Authorization: Bearer $KEY"
 ```
 
-The key is one of these:
+`$KEY` can be any of the following:
 
-| | From | Lasts |
+| Credential | Where it comes from | Lifetime |
 | --- | --- | --- |
-| A pass | `people.passes.get(person, resource)` in your app | Ten minutes |
-| A token | An agent that signed in by itself | It renews itself |
-| A key, `aak_…` | **Your agents** in Access | Until somebody removes it |
-| An agent key, `me_…` | A product with an owner key | As long as the owner key |
+| Pass | `people.passes.get(person, resource)` in your app | 10 minutes |
+| OAuth token | An agent that signed in interactively | Auto-refreshes |
+| Access API key (`aak_…`) | **Your agents** in Access | Until revoked |
+| Agent key (`me_…`) | A standalone product using an owner key | Matches the owner key |
 
-## Changing something that others change too
+## Handling concurrent edits
 
-Read first, and send what you read with the change. If somebody changed the same thing since, the product refuses. Read again, then decide again.
+Every product uses optimistic concurrency: read the current item first, then include its revision token when writing. If someone else edited the item in the meantime, the server rejects your write with `409` so you can re-read and decide how to proceed.
 
-| | Send with a change | So that a repeat is done once |
+| Product | Concurrency token | Idempotency key |
 | --- | --- | --- |
 | Tables | `revision` | `operationKey` over HTTP, `changeId` in tools |
 | Whiteboard | `revision` | `changeId` |
-| Office | `baseRevision`, `request` and `seen` | `changeId`, always |
-| Sites | `base_version` for files, `rev` for data | |
-| Brain | | a stable `key` for each source |
+| Office | `baseRevision`, `request`, and `seen` | `changeId` (required) |
+| Sites | `base_version` (files), `rev` (data) | |
+| Brain | | Stable `key` per source |
 | Kanban | `expectedRevision` | `requestId` |
-| CRM | `version` | `key`, or the header `Idempotency-Key` |
+| CRM | `version` | `key` or `Idempotency-Key` header |
 | Video | `revision` | `operationKey` |
 
-## Trying again after a lost answer
+## Retrying after a lost response {#trying-again-after-a-lost-answer}
 
-Send the same request with the same key, and it is done once. Use a new key for a new change. Where there is no key, look at the current state first.
+Resend the exact same request with the same idempotency key to guarantee the change is applied at most once. Always generate a fresh key for a new change. For products without idempotency keys, inspect the current state before retrying.
 
-## Calling an MCP tool without a library
+## Calling an MCP tool with curl
 
-One request is enough. No session is needed:
+Products support stateless single-request MCP calls—no session handshake required:
 
 ```sh
 curl http://localhost:4500/mcp -H "Authorization: Bearer $KEY" \
@@ -47,17 +47,17 @@ curl http://localhost:4500/mcp -H "Authorization: Bearer $KEY" \
        "params": {"name": "list_bases", "arguments": {}}}'
 ```
 
-The result is in `result.structuredContent`. Some products answer with JSON, and others with one server-sent event, a line that begins with `data: `. Be ready for both.
+Read the tool output from `result.structuredContent`. Some products reply with plain JSON while others return a single Server-Sent Event line beginning with `data: `—your client should handle both.
 
-## Status codes
+## HTTP status codes
 
-| | |
+| Code | Meaning |
 | --- | --- |
-| 400 | Something in the request is wrong. The message says what |
-| 401 | No key, or it is no longer good |
-| 403 | This agent may not do that |
-| 404 | It is not there, **or not shared with this person** |
-| 409 | Somebody changed it first |
-| 429 | Too much at once. Wait and try again |
+| `400` | Invalid request—check the error message for details |
+| `401` | Missing, invalid, or expired credentials |
+| `403` | Authenticated, but this user or agent lacks permission |
+| `404` | Item doesn't exist, **or isn't shared with this user** |
+| `409` | Conflict—someone else modified the item first |
+| `429` | Rate limit reached—back off and retry |
 
-Refusals also have a short word for code, `refused` or `code`. The message is for people, and may change.
+Error responses also include a stable machine-readable code (`refused` or `code`). Human-readable messages are intended for display and may change over time.

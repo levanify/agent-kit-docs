@@ -1,12 +1,12 @@
-# Work in products from your app
+# Call products from your app
 
-Your app can create a base, write a spreadsheet or ask Brain for the person who is signed in. It needs three things: to be known in Access, the person's yes, and a pass for each request.
+Your app can create a Tables base, edit a spreadsheet, or search Brain on behalf of the signed-in user. All you need are three things: register your app in Access, get the user's permission, and fetch a short-lived pass for each request.
 
-Do [One sign-in for all](./sign-in) first.
+Complete [Single sign-in](./sign-in) before starting here.
 
 ## Install the client
 
-If your agent followed [the guide](/start/set-up), this is done. `@agent-access/client` is not on npm yet. Take it from the release of Access, and commit the file to your repository:
+If your agent already ran [the setup guide](/start/set-up), you can skip this step. `@agent-access/client` isn't published to npm yet—download the tarball from the Access release and commit it to your repository:
 
 ```sh
 mkdir -p vendor
@@ -15,50 +15,50 @@ curl -fL -o vendor/agent-access-client-%access%.tgz \
 pnpm add ./vendor/agent-access-client-%access%.tgz
 ```
 
-It has no dependencies and works in Node, Workers and browsers.
+It has zero dependencies and runs in Node, Cloudflare Workers, and browsers.
 
-## Connect your app to Access
+## Register your app in Access
 
-In the folder of Access:
+From your `agent-access-sdk` folder:
 
 ```sh
 pnpm agent-access connect --server http://localhost:8788 \
   --name "My app" --url http://localhost:3000 --agents none --out ../your-app/.env
 ```
 
-`--agents none` is for an app that agents do not reach. Should they reach it, then [make it a product](./your-product).
+Use `--agents none` when external agents shouldn't connect to your app. If you want agents to call your app as well, [build it as a product](./your-product) instead.
 
 ## Sign people in
 
 ```ts
 import { readPeople } from "@agent-access/client";
 
-// One for the whole process.
+// Create one instance for the whole process.
 const people = readPeople(process.env, {
-  project: "my-app", // Part of the names of cookies.
+  project: "my-app", // Prefix used for session cookie names.
   origin: "http://localhost:3000",
-  resource: "http://localhost:3000/mcp", // Where agents reach your app. Any address if they cannot.
+  resource: "http://localhost:3000/mcp", // Agent endpoint URL (any URL if agents don't connect).
   scopes: ["read", "write"],
 });
 
 export async function handle(request: Request): Promise<Response> {
-  const answer = await people.handle(request); // /access/signin, /access/callback, /access/signout
+  const answer = await people.handle(request); // Handles /access/signin, /access/callback, /access/signout
   if (answer) return answer;
   const who = await people.who(request);
-  if (!who) return people.ask(request); // Sends them to sign in, and back to this page.
+  if (!who) return people.ask(request); // Redirects to sign in, then back to this page.
   return new Response(`Hello ${who.person.name}`);
 }
 ```
 
-Ask `people.who` on every request and do not keep the answer. It is remembered for a minute, and that is how fast a removal reaches you.
+Call `people.who` on every request instead of caching the result yourself. The client caches it for one minute, ensuring that removing a user in Access takes effect within a minute.
 
-The client speaks `Request` and `Response`, as Hono, Next.js and Workers do. For Node's own server and Express, the end of [this example](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js) has the few lines between them.
+The client uses standard Web `Request` and `Response` objects, matching Hono, Next.js, and Cloudflare Workers. If you use Node's built-in `http` server or Express, copy the short adapter at the bottom of [`examples/app/server.js`](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js).
 
-**Signing out** is a form that posts to `/access/signout` from your own page. It ends the session in your app only, and leads to `/`. Let `/` be a page that people can see without signing in. Otherwise they are sent to Access, which still knows them, and are signed in again at once.
+**Signing out** works via a `POST` form to `/access/signout` from your own page. It ends the session in your app only and redirects to `/`. Make sure `/` is viewable without signing in—otherwise the browser bounces back to Access (where the user is still signed in) and logs them right back in.
 
 ## Ask for permission
 
-Nobody has allowed your app to work in Tables yet. See what is allowed, and link to the page where the person can say yes:
+Before your app can act in Tables for someone, they need to approve it. Check whether they've already granted access, and link them to the approval page if not:
 
 ```ts
 export async function linkToAllow(person: string): Promise<string | undefined> {
@@ -70,21 +70,21 @@ export async function linkToAllow(person: string): Promise<string | undefined> {
 }
 ```
 
-Show the link as "Allow Tables". Access asks the person which organization it is for and what your app may do, then sends them back. They can take it back at any time under **Your agents**.
+Display that URL as an "Allow Tables" link. Access asks the user which organization to grant access to and what scopes your app can use, then sends them back. They can revoke permission anytime under **Your agents**.
 
-**For several products, ask once.** Allow Agent Kit instead of each product: the same page then offers all of them. The tools have the names that they have in Kit, such as `tables_edit_base`.
+**Need multiple products? Ask once.** Request access to Agent Kit instead of individual products, and the same approval screen covers all of them. Tool names then use Kit's prefixed format, like `tables_edit_base`.
 
-## Make the call
+## Call a product {#make-the-call}
 
-This helper asks for a pass, sends the request, and says clearly what went wrong. It finds the address of each product by itself. Copy it into your app:
+This helper fetches a pass, sends the request, and throws clear errors if anything goes wrong. It looks up each product's URL automatically. Copy it straight into your app:
 
 <<< ../examples/app/products.js
 
-Ask for a pass before each request and do not store it. The client gives the same one again while it is good.
+Always fetch a pass before each request instead of storing it yourself—the client reuses the same pass until it expires.
 
 ## Four real calls
 
-**Make a base in Tables.** Everything in one batch happens, or nothing does.
+**Create a base in Tables.** Every edit in a batch succeeds together, or none of them apply.
 
 ```ts
 import { productsFor, signedIn } from "./products.js";
@@ -107,7 +107,7 @@ export async function hiring(person: string): Promise<string> {
 }
 ```
 
-**Add a row to a table that is there.** Find the base, read its `revision`, and send that with the change.
+**Add a row to an existing table.** Look up the base, read its `revision`, and include it with the edit.
 
 ```ts
 export async function addOrder(person: string, order: { id: string; item: string; count: number }) {
@@ -120,16 +120,16 @@ export async function addOrder(person: string, order: { id: string; item: string
   await http("tables", `/bases/${base}/edits`, {
     revision,
     says: `Add order ${order.id}`,
-    operationKey: `add-order-${order.id}`, // The same order again adds nothing.
+    operationKey: `add-order-${order.id}`, // Retrying the same order is a no-op.
     edits: [{ edit: "addRecords", table: "Orders", records: [{ values: { Item: order.item, Count: order.count } }] }],
   });
   // { revision: 2, change: "h_07e2…", made: ["r_124o…"] }
 }
 ```
 
-The ID of a base is `base` when you make one, and `id` in the list. Keep it in your app if titles can change. `GET /bases/:base/records?table=Orders` reads the rows: `{ records: [{ id, values: { Item: "Bell", Count: 3 } }], count: 1 }`.
+Note that creating a base returns its ID as `base`, while listing bases returns it as `id`. Store the ID in your app if titles might change. Read rows with `GET /bases/:base/records?table=Orders`, which returns `{ records: [{ id, values: { Item: "Bell", Count: 3 } }], count: 1 }`.
 
-**Ask Brain.**
+**Search Brain.**
 
 ```ts
 export async function ask(person: string, query: string): Promise<unknown> {
@@ -140,7 +140,7 @@ export async function ask(person: string, query: string): Promise<unknown> {
 }
 ```
 
-**Publish a site.** Sites has no HTTP API, so this calls a tool.
+**Publish a site.** Sites exposes an MCP interface only, so call it as a tool:
 
 ```ts
 export async function launch(person: string): Promise<void> {
@@ -153,14 +153,14 @@ export async function launch(person: string): Promise<void> {
 }
 ```
 
-[Everything that each product offers](/reference/sdks/) has the names of all tools and addresses. For a whole small app, read [`examples/app/server.js`](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js).
+Browse the [full SDK reference](/reference/sdks/) for every available tool and endpoint, or read [`examples/app/server.js`](https://github.com/levanify/agent-kit-docs/blob/main/examples/app/server.js) for a complete working example.
 
 ## Good to know
 
-- **Check who sends a form.** A button of yours that works in a product must refuse a request whose `Origin` is not your app. Other sites can send forms too.
-- **An agent cannot do everything a person can.** It cannot share or delete for good, and it cannot make a brain. Let the person do that in the product.
-- **What an app makes belongs to the person it acts for.** They find it in the product at once.
-- **Send `revision` with a change.** If somebody changed the same thing since you read it, the change is refused. Read again and decide again.
-- **Try again safely.** [How to repeat a request](/reference/api#trying-again-after-a-lost-answer) without doing it twice.
+- **Validate `Origin` on form posts.** Any endpoint in your app that modifies a product should reject requests whose `Origin` header doesn't match your app, protecting against cross-site form submissions.
+- **Agents have tighter limits than humans.** Apps and agents can't share items, permanently delete them, or create a new Brain—let the user do those actions in the product UI.
+- **Items belong to the signed-in user.** Anything your app creates appears immediately in that user's workspace.
+- **Always pass `revision` on writes.** If someone edited the item since you last read it, the write is rejected—read the latest version and try again.
+- **Retry safely.** Learn [how to retry a request](/reference/api#trying-again-after-a-lost-answer) without duplicating changes.
 
 Next: [add a chat](./chat).

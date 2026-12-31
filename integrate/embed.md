@@ -1,33 +1,33 @@
-# Show products in your app
+# Embed products in your app
 
-There are three ways. Start with a link, and use the others when you need them.
+You have three options for showing products alongside your app. Start with a simple link, and reach for an iframe or React component only when you need tighter integration.
 
-| | Good for | What it takes |
+| Option | Best for | Setup required |
 | --- | --- | --- |
-| **A link** | Most apps | Nothing. The person is signed in there already |
-| **A frame** | One window with everything, as in the demo | A small proxy in front of each product |
-| **A React component** | An editor that is part of your page | React, and a server at the same address or for your own app |
+| **A link** | Most apps | None—users are already signed in |
+| **A frame** | Keeping everything in one window, like the demo | A lightweight reverse proxy in front of each product |
+| **A React component** | Rendering an editor directly inside your page | React, plus a same-origin or custom-configured backend |
 
 ## A link
 
-Every product gives you the address of what you made: `address` in Tables and Whiteboard, `url` in Office and Sites. Kanban gives none: link to its first page. To make sure that somebody is signed in when they arrive, go through the sign-in:
+Most products return a direct URL for items you create (`address` in Tables and Whiteboard; `url` in Office and Sites). Kanban doesn't return item URLs—link to its home page instead. To ensure users arrive signed in automatically, route links through `/access/signin`:
 
 ```txt
 http://localhost:4500/access/signin?return=/%23a_9b88…
 ```
 
-Whoever is signed in to Access already goes straight to the base. Encode the `#` as `%23`. `signedIn(address)` in [the helper](./your-app#make-the-call) makes such a link from any address.
+Anyone already signed in to Access is redirected straight to the base. Be sure to URL-encode `#` as `%23`, or use `signedIn(address)` from [the helper](./your-app#make-the-call) to build the URL automatically.
 
 ## A frame
 
-Products refuse to be shown in a frame. That protects people from pages that trick them into clicking. There is no setting to allow your app yet.
+Products block iframe embedding by default to protect users from clickjacking, and there isn't a built-in setting to allow specific parent origins yet.
 
-The demo puts a small proxy in front of each product, which changes the header `Content-Security-Policy` so that only the demo may show it. See [`server/proxy.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/proxy.ts). It passes WebSockets on too.
+The demo solves this with a small reverse proxy in front of each product that updates the `Content-Security-Policy` header so only the demo can frame it (while also forwarding WebSockets). See [`server/proxy.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/proxy.ts).
 
-Two rules make sign-in work inside a frame:
+Two requirements apply for sign-in to work inside an iframe:
 
-1. **Same site.** Your app, Access and the products must be below one domain, such as `app.example.com` and `tables.example.com`. Browsers do not send cookies to a frame from another site. On your computer, `localhost` with different ports counts as one site. `localhost` and `127.0.0.1` do not.
-2. **The product knows its outside address.** Set [its own address](/reference/settings#each-product) to the one of the proxy.
+1. **Same site.** Your app, Access, and every framed product must share a parent domain, such as `app.example.com` and `tables.example.com`. Browsers block third-party session cookies inside iframes. Locally, different ports on `localhost` count as the same site—but `localhost` and `127.0.0.1` do not.
+2. **Public origin configured.** Set each product's [origin setting](/reference/settings#each-product) to the URL of the proxy.
 
 ## A React component
 
@@ -35,9 +35,9 @@ Two rules make sign-in work inside a frame:
 | --- | --- | --- |
 | `@agent-tables/react` | `BaseEditor` | [In your own app](https://github.com/levanify/agent-tables-sdk#in-your-own-app) |
 | `@agent-whiteboard/react` | `BoardEditor` | [For developers](https://github.com/levanify/agent-whiteboard-sdk/blob/main/docs/developers.md#the-editor) |
-| `@office/react` | The workspace with all files | [Put it in your app](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/put-it-in-your-app.md) |
-| `agent-crm-sdk/react` | Queue, timeline and board | [README](https://github.com/levanify/agent-crm-sdk#develop) |
+| `@office/react` | Full document workspace | [Put it in your app](https://github.com/levanify/agent-office-sdk/blob/main/docs/guide/put-it-in-your-app.md) |
+| `agent-crm-sdk/react` | Queue, timeline, and board | [README](https://github.com/levanify/agent-crm-sdk#develop) |
 
-The editors of Tables and Whiteboard also work without a server. With one, they run only on a page from the same address as that server. Office lets you name your pages.
+The Tables and Whiteboard editors can run standalone without a backend. When connected to a server, they must be served from the same origin as that server. Office lets you configure allowed origins.
 
-The packages are not on npm. Use them from a checkout.
+These packages aren't on npm yet—install them from a local checkout.

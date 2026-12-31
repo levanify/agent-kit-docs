@@ -2,7 +2,7 @@
 /** One piece of work, and three assistants. Each bundle of lines goes the way the work goes. */
 const assistants = [
   { name: "Claude", does: "builds the site" },
-  { name: "Codex", does: "changes it later" },
+  { name: "Codex", does: "updates it later" },
   { name: "Your own agent", does: "reads it to answer", reads: true },
 ];
 const ROW = 100;
@@ -39,6 +39,6 @@ const bundles = assistants.map((_, row) => {
         <p>On your server</p>
       </div>
     </div>
-    <figcaption>One site, three assistants, and nothing to export. It is the same for tables, files, boards and tasks.</figcaption>
+    <figcaption>One site, three assistants, and nothing to export. The same works for tables, files, boards, and tasks.</figcaption>
   </figure>
 </template>

@@ -1,61 +1,61 @@
-# Tour of the demo
+# Tour the demo
 
-The tour and the chat of the demo work in the products through [Agent Kit](/integrate/kit), as Claude or Codex would. The tour follows fixed steps, so it needs no model.
+Both the guided tour and the built-in chat talk to the products through [Agent Kit](/integrate/kit), just as Claude or Codex would. The tour runs a fixed sequence of steps, so you don't need an AI model key to try it.
 
 ## Can we ship tomorrow? {#launch}
 
-[Watch the 56-second film](/#film). Its model follows a script, and all calls to the products are real. The data is made up. The voice and the music were generated.
+[Watch the 56-second demo](/#film). The model follows a script, while every call to the products is live. All data is fictional, and the voiceover and music are AI-generated.
 
-![The agent’s tool calls and the release checks workbook with the pass-rate formula selected](/workspace.png)
+![The agent's tool calls alongside the release checks workbook with the pass-rate formula selected](/workspace.png)
 
 ### Try it with your own model
 
-Sign in to the [demo](/start/quick-start) and add a model key under **Your kit**. Paste these two records into a new chat, and ask the agent to put them into Brain.
+Sign in to the [demo](/start/quick-start) and add a model key under **Your kit**. Paste these two records into a new chat and ask the agent to save them to Brain:
 
 | Date | Record | Text |
 | --- | --- | --- |
 | June 8, 2026 | Orbit launch plan | Orbit ships Friday, June 12. Web and Android are approved subject to final tests. |
 | June 11, 2026 | Orbit QA report | Web passed 48 of 48 checks. Android passed 41 of 42. Android exports still fail on large projects. Lena Park owns the fix. Kai Chen owns web. |
 
-Start another chat:
+Then start a new chat and ask:
 
 > Today is June 11, 2026. Can we ship Orbit tomorrow? Find the launch plan and the latest QA report in Brain. Open both sources, cite their dates and tell me what changed.
 
-Then give it a decision:
+Follow up with a decision:
 
 > Ship the web app. Hold Android. Create a tracker in Tables with an owner and next step for each platform. Build a QA workbook in Office with formulas for pass rates and blockers. Draft a private launch page in Sites. Ask me before publishing.
 
-The workbook should show 100% for web and 97.6% for Android, with one blocker. Before the site goes online the chat asks you. Look at what it wants to do, then allow or deny it. Your model may take other steps than the film.
+The workbook should show 100% for web and 97.6% for Android, with one blocker. Before publishing the site, the chat pauses to ask for your approval—inspect what it wants to do, then allow or deny it. Your model may take slightly different steps than the video.
 
 ## From annual report to investment case
 
-**Take the tour** needs no model key. Halden Capital looks at Nordvik Marine. Both are made up.
+**Take the tour** works without a model key. In this scenario, Halden Capital evaluates Nordvik Marine (both fictional).
 
-![The guided tour and the sample annual report before the analysis](/story.png)
+![The guided tour alongside the sample annual report before running the analysis](/story.png)
 
 | Step | What happens |
 | --- | --- |
-| **Access** | You allow the demo to use Agent Kit for one organization |
-| **Doc Parser** | The PDF becomes text, with its key figures as a table |
-| **Brain** | The report goes where the whole firm can ask about it. A question finds the lenders' limit, and its source |
-| **Tables** | The figures become records, beside the tasks of the review |
-| **Office** | A model with live formulas is built from the records |
-| **Whiteboard** | The tasks become the path to the committee |
-| **Sites** | The case becomes a private draft. A person decides whether it goes online |
-| **CRM** | A company and a deal are added |
-| **Kanban** | A review task links to the evidence. Whoever opens a link needs access to what it points at |
-| **Video** | A private review timeline is made |
-| **Memory** | If you allow it, it remembers how you like your figures |
-| **Harness** | A model answers from Brain and Tables |
+| **Access** | You approve the demo to use Agent Kit for one organization |
+| **Doc Parser** | Extracts text from the PDF and pulls its key figures into a table |
+| **Brain** | Indexes the report so the firm can query it, then finds the lenders' covenant limit with its source |
+| **Tables** | Turns the figures into structured records alongside review tasks |
+| **Office** | Builds a financial model with live formulas from those records |
+| **Whiteboard** | Maps the review tasks into a timeline to committee |
+| **Sites** | Drafts the investment case as a private page—a person decides whether to publish it |
+| **CRM** | Creates the company and deal records |
+| **Kanban** | Adds a review task linked to the supporting evidence (anyone opening a link must have access to the target item) |
+| **Video** | Generates a private review timeline |
+| **Memory** | If enabled, remembers how you prefer figures formatted |
+| **Harness** | Uses a model to answer questions across Brain and Tables |
 
-Doc Parser, Tables and Office each work out the leverage. If one of them read a number wrong, its step turns red. Steps for products that you left out are skipped.
+Doc Parser, Tables, and Office each calculate leverage independently. If any of them misreads a number, that step turns red. Steps for products you didn't install are skipped.
 
-## Things to try
+## Things to try next
 
-**Be somebody else.** Open the app in a private window and sign in as Ben, a colleague. The terminal shows his email address and password. He finds the report in Brain. He does not see Mia's tables until she shares them, and he never sees her memory.
+**Switch users.** Open the demo in a private browser window and sign in as Ben, a colleague (his email and password are printed in the terminal). He can find the report in Brain, but he can't see Mia's tables until she shares them—and he can never see her Memory.
 
-**Share something.** Open Tables as Mia, choose the base, press **Share** and add Ben. It appears for him at once. Take him off, and it is gone.
+**Share a base.** Open Tables as Mia, select the base, click **Share**, and add Ben. It appears in his workspace immediately. Remove him, and his access disappears just as fast.
 
-**Take back what the app may do.** Open **Your agents** in Access and remove the demo. Its next call is refused.
+**Revoke an app.** Open **Your agents** in Access and remove the demo. Its next request is rejected immediately.
 
-**See what agents did.** Open **Agent actions** in Access. It lists each call: who, with which app, in which product, and how it ended.
+**Inspect the audit log.** Open **Agent actions** in Access to see every call: who triggered it, which app made it, which product handled it, and whether it succeeded.

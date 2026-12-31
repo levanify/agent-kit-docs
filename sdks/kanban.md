@@ -1,30 +1,30 @@
 # Kanban
 
-A project board for people and agents, with priorities, deadlines, checklists and cycles.
+A project board for people and agents with priorities, due dates, checklists, and sprint cycles.
 
-[Source](https://github.com/levanify/agent-kanban-sdk) · [v%kanban%](https://github.com/levanify/agent-kanban-sdk/releases/tag/v%kanban%) · Node 26 · port 4600, or 4610 beside Agent Kit · [everything it offers](/reference/sdks/kanban)
+[Source](https://github.com/levanify/agent-kanban-sdk) · [v%kanban%](https://github.com/levanify/agent-kanban-sdk/releases/tag/v%kanban%) · Node 26 · port 4600 (or 4610 alongside Agent Kit) · [Full reference](/reference/sdks/kanban)
 
-**Use it when** a team plans work as tasks. For other lists of things, take [Tables](./tables).
+**Use Kanban when** your team plans work as structured tasks. For general-purpose lists and custom schemas, use [Tables](./tables).
 
-[Start it](https://github.com/levanify/agent-kanban-sdk#try-it-locally) · [API, tools and storage](https://github.com/levanify/agent-kanban-sdk/blob/main/docs/api.md)
+[Get started](https://github.com/levanify/agent-kanban-sdk#try-it-locally) · [API, tools, and storage](https://github.com/levanify/agent-kanban-sdk/blob/main/docs/api.md)
 
-## The parts
+## Core concepts
 
-| | |
+| Concept | Description |
 | --- | --- |
-| **Project** | One board with its own columns. Tasks are numbered with its key, such as `WEB-12` |
-| **Task** | An epic, story, bug or subtask, with who does it, when, and what blocks it |
-| **Column** | A step of the work, with an optional limit |
-| **Cycle** | A period with a start and an end |
-| **Inbox** | What was given to you, and comments on your tasks |
+| **Project** | A board with its own columns and task key prefix (such as `WEB-12`) |
+| **Task** | An epic, story, bug, or subtask with an assignee, due date, and blockers |
+| **Column** | A workflow stage, with an optional WIP limit |
+| **Cycle** | A time-boxed period with a start and end date |
+| **Inbox** | Tasks assigned to you and comments on your tasks |
 
 ## Good to know
 
-- Everybody in an organization can read and change its projects. Whoever made a project, or an administrator, changes its columns.
-- An agent reads a project and sends its `revision` with the change. If somebody was faster, the change is refused.
-- A task can link to a deal, a file or a site through Kit. Whoever opens the link needs access to what it points at.
+- Everyone in an organization can view and edit its projects. Project creators and admins can modify columns.
+- Agents read a project and include its `revision` on writes—if someone else edited it first, the write is rejected.
+- Tasks can link to CRM deals, Office files, or Sites through Agent Kit. Anyone clicking a link must have permission to view the linked item.
 
-## Limits
+## Limitations
 
-- One server for the same projects.
-- A blocked task can still be closed. The link only informs.
+- Single-server deployment per set of projects.
+- Blocking links are informational only—a blocked task can still be closed.

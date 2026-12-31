@@ -23,34 +23,34 @@ async function copy() {
   copied.value = true;
   setTimeout(() => (copied.value = false), 2000);
 }
-/** The same signs as in web/icons.tsx of the demo. */
+/** The same icons as in web/icons.tsx of the demo. */
 const groups = [
   {
-    title: "Work in them",
-    about: "People open these in a browser. Agents open the same things through Agent Kit.",
+    title: "Workspace products",
+    about: "People open these in a browser. Agents work on the exact same items through Agent Kit.",
     sdks: [
       {
         id: "tables",
         name: "Tables",
-        does: "Records, views, forms and workflows",
+        does: "Records, views, forms, and workflows",
         sign: "M4 5.5h16v13H4zM4 10h16M4 14.3h16M10 10v8.5",
       },
       {
         id: "office",
         name: "Office",
-        does: "Excel, Word and PowerPoint files",
+        does: "Excel, Word, and PowerPoint files",
         sign: "M4.5 19.5h15M7 16V11M12 16V5M17 16V8.5",
       },
       {
         id: "whiteboard",
         name: "Whiteboard",
-        does: "Boards to draw on, and diagrams from text",
+        does: "Collaborative canvases and diagrams from text",
         sign: "M4 6h6v5H4zM14 13h6v5h-6zM10 8.5h7V13",
       },
       {
         id: "sites",
         name: "Sites",
-        does: "Small websites with their own data",
+        does: "Lightweight websites with their own data",
         sign: "M3.5 5h17v14h-17zM3.5 9h17M6.2 7h.01M8.7 7h.01M7 13h5M7 16h8",
       },
       {
@@ -62,25 +62,25 @@ const groups = [
       {
         id: "crm",
         name: "CRM",
-        does: "People, companies, deals and follow-ups",
+        does: "Contacts, companies, deals, and follow-ups",
         sign: "M4 20v-2a8 6 0 0 1 16 0v2M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0",
       },
       {
         id: "video",
         name: "Video",
-        does: "Short films, cut and commented on together",
+        does: "Short videos, edited and reviewed together",
         sign: "M3 5h12v14H3zM15 9l6-3v12l-6-3",
       },
     ],
   },
   {
-    title: "Ask them",
-    about: "They hold what your team knows, and what agents remember about you.",
+    title: "Knowledge and memory",
+    about: "Shared team knowledge with sources, plus personal memory across your tools.",
     sdks: [
       {
         id: "brain",
         name: "Brain",
-        does: "What a team knows, answered with sources",
+        does: "Your team's shared knowledge, answered with sources",
         sign: "M12 5.5a3 3 0 0 0-5.4 1.2A3.2 3.2 0 0 0 5 12a3.4 3.4 0 0 0 2 5.6A2.8 2.8 0 0 0 12 18zm0 0a3 3 0 0 1 5.4 1.2A3.2 3.2 0 0 1 19 12a3.4 3.4 0 0 1-2 5.6 2.8 2.8 0 0 1-5 .4",
       },
       {
@@ -92,50 +92,50 @@ const groups = [
     ],
   },
   {
-    title: "Connect everything",
-    about: "They bring people, agents and products together.",
+    title: "Platform and chat",
+    about: "The plumbing that connects people, assistants, and products.",
     sdks: [
       {
         id: "access",
         name: "Access",
-        does: "One sign-in, sharing, and what each agent may do",
+        does: "Single sign-in, sharing, and agent permissions",
         sign: "M12 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M13 11.7 5 19.5M7.5 17l2.5 2.5M10 14.5l2 2",
       },
       {
         id: "kit",
         name: "Agent Kit",
-        does: "One address for agents, for all products",
+        does: "One MCP address for every product",
         sign: "M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 16.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
       },
       {
         id: "harness",
         name: "Harness",
-        does: "A chat for your own app, with Claude, GPT and Gemini",
+        does: "Embedded chat for your app with Claude, GPT, and Gemini",
         sign: "M4 5h16v11h-8l-4.5 3.8V16H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01",
       },
     ],
   },
   {
-    title: "On their own",
+    title: "Standalone tools",
     about:
-      "Agents do not reach these through Agent Kit. Doc Parser works for your server, and Mail has no tools for agents.",
+      "Not connected through Agent Kit. Doc Parser runs as a backend service, and Mail has no agent access.",
     sdks: [
       {
         id: "doc-parser",
         name: "Doc Parser",
-        does: "PDFs, scans and Office files, turned into text",
+        does: "Extract clean text from PDFs, scans, and Office files",
         sign: "M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 15.5h5",
       },
       {
         id: "mail",
         name: "Mail",
-        does: "An email client for Gmail and Outlook",
+        does: "Self-hosted email client for Gmail and Outlook",
         sign: "M3.5 5.5h17v13h-17zM4 6.5l8 6.3 8-6.3",
       },
     ],
   },
 ];
-/** Kit has no page among the SDKs. */
+/** Kit is documented under /integrate/kit rather than /sdks/. */
 const pageOf = (id: string) => withBase(id === "kit" ? "/integrate/kit" : `/sdks/${id}`);
 </script>
 
@@ -143,10 +143,10 @@ const pageOf = (id: string) => withBase(id === "kit" ? "/integrate/kit" : `/sdks
   <div class="front">
     <section class="inner top">
       <div>
-        <h1>Your work should not be locked into one assistant.</h1>
-        <p>What you make with one assistant usually stays in its app, where the others cannot work on it. Agent Kit is a set of open-source products that you run yourself: tables, files, boards, sites and more. Claude, Codex, ChatGPT and your own agents all work in them, beside your team.</p>
+        <h1>Your work shouldn't be locked inside one assistant.</h1>
+        <p>What you create in one AI assistant usually stays trapped in its app, out of reach for every other tool. Agent Kit is a suite of open-source, self-hosted products—tables, spreadsheets, boards, sites, and more—where Claude, Codex, ChatGPT, and your own agents work right alongside your team.</p>
         <p class="go">
-          <a class="main" :href="withBase('/start/set-up')">Set it up with your agent</a>
+          <a class="main" :href="withBase('/start/set-up')">Set up with an agent</a>
           <a :href="withBase('/start/quick-start')">Run the demo first</a>
         </p>
       </div>
@@ -158,17 +158,17 @@ const pageOf = (id: string) => withBase(id === "kit" ? "/integrate/kit" : `/sdks
     <section class="inner three">
       <div>
         <h3>You own the data</h3>
-        <p>What you make is stored on your computer or your server. The company behind a model sees only what is sent to that model.</p>
-        <a :href="withBase('/integrate/deploy')">Put it on a server</a>
+        <p>Everything lives on your laptop or your own servers. A model provider only sees what you and your agents choose to send it.</p>
+        <a :href="withBase('/integrate/deploy')">Deploy to a server</a>
       </div>
       <div>
-        <h3>Change the assistant, keep the work</h3>
-        <p>You connect each assistant once, to one address. A conversation stays in the app where it happened. The work does not, so another assistant can go on with it.</p>
-        <a :href="withBase('/integrate/kit')">Connect Claude, ChatGPT or Codex</a>
+        <h3>Switch assistants, keep the work</h3>
+        <p>Connect each assistant once to a single address. Conversations stay in the chat app, while the actual work stays in your products so any assistant can continue it.</p>
+        <a :href="withBase('/integrate/kit')">Connect Claude, ChatGPT, or Codex</a>
       </div>
       <div>
-        <h3>You say what an agent may do</h3>
-        <p>An agent opens only what its person can open. That person decides whether it may read, write or publish, and can take it back at any time.</p>
+        <h3>You control what agents can do</h3>
+        <p>An agent can only open what you can open. You choose whether it can read, write, or publish—and you can revoke access anytime.</p>
         <a :href="withBase('/integrate/how-it-fits')">How it fits together</a>
       </div>
     </section>
@@ -176,8 +176,8 @@ const pageOf = (id: string) => withBase(id === "kit" ? "/integrate/kit" : `/sdks
     <section class="inner beside">
       <div>
         <h2>Start with one prompt</h2>
-        <p>Give this to Claude Code, Codex, Cursor or another agent that can run commands. It asks which products you want, starts them, and connects your app.</p>
-        <p><a :href="withBase('/start/set-up')">What it will ask, and what you need</a></p>
+        <p>Paste this into Claude Code, Codex, Cursor, or any coding agent that can run commands. It asks which products you want, starts them, and wires up your app.</p>
+        <p><a :href="withBase('/start/set-up')">See what it asks and what you need</a></p>
       </div>
       <div class="prompt">
         <div>
@@ -185,14 +185,14 @@ const pageOf = (id: string) => withBase(id === "kit" ? "/integrate/kit" : `/sdks
           <button type="button" @click="copy" aria-live="polite">{{ copied ? "Copied" : "Copy" }}</button>
         </div>
         <pre tabindex="0" aria-label="Prompt">{{ prompt }}</pre>
-        <p v-if="copyFailed" role="status">Your browser did not allow it. Select the text to copy it.</p>
+        <p v-if="copyFailed" role="status">Your browser blocked clipboard access. Select the text above to copy it manually.</p>
       </div>
     </section>
 
     <section class="inner">
       <div class="sdks-head">
-        <h2>Take the products you need</h2>
-        <p>Each one runs alone, and they work together. <a :href="withBase('/start/choose')">Help me choose</a></p>
+        <h2>Pick the products you need</h2>
+        <p>Every product runs standalone, and they fit together when you want more. <a :href="withBase('/start/choose')">Help me choose</a></p>
       </div>
       <div v-for="{ title, about, sdks } in groups" :key="title" class="shelf">
         <div>
@@ -208,25 +208,25 @@ const pageOf = (id: string) => withBase(id === "kit" ? "/integrate/kit" : `/sdks
           </li>
         </ul>
       </div>
-      <p class="after">Something is missing? <a :href="withBase('/integrate/your-product')">Make a product of your own</a></p>
+      <p class="after">Need something custom? <a :href="withBase('/integrate/your-product')">Build your own product</a></p>
     </section>
 
     <section class="inner beside">
       <div>
         <h2>Check the work as it happens</h2>
-        <p>The file is open beside the conversation. Select a cell to see its formula, or change it yourself. Your team can go on with the same file when the conversation is over.</p>
-        <p><a :href="withBase('/start/tour')">Take the tour of the demo</a></p>
+        <p>Files stay open right beside the conversation. Click a cell to inspect its formula or edit it yourself—your team can keep working on the same file long after the chat ends.</p>
+        <p><a :href="withBase('/start/tour')">Tour the demo</a></p>
       </div>
-      <img :src="withBase('/workspace.png')" width="2250" height="1380" loading="lazy" alt="The demo: on the left what the agent did, on the right the spreadsheet that it made, open in Office" />
+      <img :src="withBase('/workspace.png')" width="2250" height="1380" loading="lazy" alt="The demo showing the agent's tool calls on the left and the Office spreadsheet it created on the right" />
     </section>
 
     <section class="inner">
       <h2>Where to go next</h2>
       <ul class="paths">
-        <li><a :href="withBase('/start/quick-start')">Look at it first</a> The demo has example data and a tour, and needs no AI key.</li>
-        <li><a :href="withBase('/integrate/your-app')">Use it from your own app</a> Make, read and change things for the person who is signed in.</li>
-        <li><a :href="withBase('/integrate/deploy')">Open it to other people</a> Put it on a server. The software is young, so have a person review the security first.</li>
-        <li><a :href="withBase('/integrate/troubleshooting')">Something goes wrong</a> What you see, and what to do about it.</li>
+        <li><a :href="withBase('/start/quick-start')">Try the demo first</a> Explore sample data and a guided tour with no AI key required.</li>
+        <li><a :href="withBase('/integrate/your-app')">Call products from your app</a> Create, read, and edit items on behalf of the signed-in user.</li>
+        <li><a :href="withBase('/integrate/deploy')">Deploy for your team</a> Host on your own server. The software is still early, so review the security setup first.</li>
+        <li><a :href="withBase('/integrate/troubleshooting')">Troubleshooting</a> Common issues and how to fix them.</li>
       </ul>
     </section>
   </div>

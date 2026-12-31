@@ -1,32 +1,32 @@
 # Harness
 
-Claude, GPT and Gemini in one conversation on your server, each in its own lab's program. Your app sees one conversation, one stream of events and one way to ask for approval.
+Run Claude, GPT, and Gemini in a single self-hosted conversation, each on its provider's official runtime. Your app gets one conversation model, one event stream, and one approval flow across all three.
 
-[Source](https://github.com/levanify/agent-harness-sdk) · [v%harness%](https://github.com/levanify/agent-harness-sdk/releases/tag/v%harness%) · Node 26 · server on port 4700, example chat on 4710 · [everything it offers](/reference/sdks/harness)
+[Source](https://github.com/levanify/agent-harness-sdk) · [v%harness%](https://github.com/levanify/agent-harness-sdk/releases/tag/v%harness%) · Node 26 · server on port 4700, example chat on 4710 · [Full reference](/reference/sdks/harness)
 
-**Use it when** you want a chat or an agent in your app, and do not want to write the agent loop or bind yourself to one lab.
+**Use Harness when** you want an agentic chat inside your app without building an agent loop from scratch or locking into a single model provider.
 
-[Start it](https://github.com/levanify/agent-harness-sdk#start) · [Put it in your app](https://github.com/levanify/agent-harness-sdk#put-it-in-your-app) · [Shell and files](https://github.com/levanify/agent-harness-sdk#shell-and-files) · [Extend it](https://github.com/levanify/agent-harness-sdk/blob/main/docs/extending.md)
+[Get started](https://github.com/levanify/agent-harness-sdk#start) · [Embed in your app](https://github.com/levanify/agent-harness-sdk#put-it-in-your-app) · [Shell and files](https://github.com/levanify/agent-harness-sdk#shell-and-files) · [Extend it](https://github.com/levanify/agent-harness-sdk/blob/main/docs/extending.md)
 
-## What runs where
+## Supported runtimes
 
-| You choose | It runs in |
+| Model family | Runtime |
 | --- | --- |
-| A Claude model | Claude Agent SDK |
-| A GPT model | Codex |
-| A Gemini model | Antigravity |
+| Claude | Claude Agent SDK |
+| GPT | Codex |
+| Gemini | Antigravity |
 
-When you switch, the next program is told what it has not seen yet. Your documents, tables and memory stay the same, because all three use the same products.
+When you switch models mid-conversation, Harness hands off the context the new runtime hasn't seen yet. Your documents, tables, and memory stay intact because all three connect to the same underlying products.
 
 ## Good to know
 
-- With `KIT_MCP`, the models use every product that the person allowed in [Agent Kit](/integrate/kit).
-- At first a model can use the products and ask questions. A shell and files need the sandbox, where each conversation has a container of its own.
-- People can save their own model keys. They are encrypted. You can also give shared keys, and take credits for them.
+- Set `KIT_MCP` so every model can use all products the signed-in user approved in [Agent Kit](/integrate/kit).
+- By default, models can call product tools and ask clarifying questions. Shell and file access require enabling the sandbox, which gives each conversation its own isolated container.
+- Users can save encrypted personal API keys, or you can supply shared organization keys and meter usage with credits.
 
-## Limits
+## Limitations
 
-- One server. More than one has not been tried.
-- macOS and Linux. Not Windows.
-- A conversation belongs to one person and cannot be shared.
-- Read [what is tested and what is not](https://github.com/levanify/agent-harness-sdk#what-is-tested-and-what-is-not), and what the labs allow [before you offer it to others](https://github.com/levanify/agent-harness-sdk#before-you-offer-this-to-others).
+- Single-server deployment only (multi-node setups haven't been tested).
+- Runs on macOS and Linux (Windows isn't supported).
+- Conversations are private to one user and can't be shared.
+- Review [what is tested and what is not](https://github.com/levanify/agent-harness-sdk#what-is-tested-and-what-is-not) and provider licensing terms [before offering Harness to external users](https://github.com/levanify/agent-harness-sdk#before-you-offer-this-to-others).

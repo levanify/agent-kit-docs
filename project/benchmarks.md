@@ -1,39 +1,39 @@
 # Benchmarks
 
-Tests say whether a product is correct. A benchmark says how well it serves people and agents, and where it is weakest. We show the weak places too, because that is where the next change helps most.
+Tests verify whether a product is correct. Benchmarks measure how effectively it serves people and agents—and highlight its weakest areas so we know where to focus next.
 
 ## Results
 
-These are the numbers of the released versions. They come from the repositories, and nobody types them in.
+These numbers come straight from the latest released versions in each repository, generated automatically with no manual entry.
 
 <!--@include: ./benchmarks.table.md-->
 
-**Tokens and characters** are what an agent has to read and write for a job. What it does not have to read costs no money and no time. The **weakest group** is the kind of case that went worst.
+**Tokens and characters** measure how much context an agent has to read and write to complete a task—less context means lower latency and cost. **Weakest group** calls out the category of test cases where the product performed worst.
 
-::: warning What these numbers are not
-All data is made up, and we chose the cases. So the numbers compare one version of a product with the next one. They do not compare it with other software, and they do not promise what you will see with your data.
+::: warning How to read these numbers
+All benchmark data is synthetic and the test cases were written by us. Use these figures to track progress from one version to the next—not to compare against other software or predict exact results on your own data.
 :::
 
 ## Not measured yet
 
-| | What is missing |
+| Product | What's missing |
 | --- | --- |
-| Office | Whether an agent finishes its 50 example tasks. That needs a paid model |
-| Access | Whether an agent can connect a product with our guide alone. That needs a paid model |
-| Doc Parser | How much of a page survives. That needs a public collection of documents |
+| Office | End-to-end completion rate across 50 agent tasks (requires a paid model) |
+| Access | Whether an agent can connect a product using only our docs (requires a paid model) |
+| Doc Parser | Layout and text fidelity per page (requires a public document corpus) |
 
-For the others too, no model was used. What a real agent achieves with them is the next step.
+The existing benchmarks also run deterministically without a live LLM. Evaluating real agents end-to-end is the next milestone.
 
-## Run one yourself
+## Run a benchmark yourself
 
-In the repository of a product:
+From any product's repository:
 
 ```sh
 pnpm install
-pnpm bench                    # this version, with the weakest groups first
-pnpm bench --against main     # and the version on main, on the same computer
+pnpm bench                    # run on this version, weakest groups listed first
+pnpm bench --against main     # compare against main on the same machine
 ```
 
-The second command says for each group: better, worse, or no difference shown. The cases are in `evals/`, and the results that were kept in `evals/baselines/`.
+Comparing against `main` reports whether each group got better, got worse, or showed no statistically meaningful change. Test cases live in `evals/`, and recorded baselines live in `evals/baselines/`.
 
-A result never stops a change. Otherwise people and agents would work for the number, and not for you. Who makes something worse says in the pull request why it is worth it.
+Benchmark scores never block a pull request—otherwise people and agents would optimize for the score rather than for users. If a change lowers a score, the PR simply explains why the trade-off is worth it.

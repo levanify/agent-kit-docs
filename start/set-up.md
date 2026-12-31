@@ -1,6 +1,6 @@
-# Set it up with your agent
+# Set up with an agent
 
-Give this to Claude Code, Codex, Cursor or another agent that can run commands. Start it in the folder of your app, or in an empty one.
+Paste this prompt into Claude Code, Codex, Cursor, or any coding agent that can run terminal commands. Run it inside your app's directory, or in an empty folder if you're starting fresh.
 
 ```txt
 Set up Agent Kit for me. Read
@@ -10,25 +10,25 @@ If there is an app in this folder, connect it too,
 so that people sign in once for everything.
 ```
 
-The agent asks a few questions, starts the products you want, connects your app and tells you where to open everything.
+The agent will ask a few quick questions, start the products you choose, connect your app, and give you the URLs to open.
 
-## What it will ask
+## What the agent will ask
 
-- Which products you want. [Choose your products](./choose) helps you decide.
-- What your company or team is called, and your name and email address.
-- Whether to run it on this computer, or to connect products on your server.
+- Which products you want to install. [Choose your products](./choose) can help you decide.
+- Your team or company name, plus your name and email address.
+- Whether to run everything locally on this machine or connect to products hosted on your server.
 
-You need Node 26, pnpm and Git, on macOS, Linux or WSL. Office and Doc Parser also need Docker.
+You'll need Node 26, pnpm, and Git on macOS, Linux, or Windows with WSL. Office and Doc Parser also require Docker.
 
-## What stays with you
+## What stays in your hands
 
-- **Signing in.** The agent tells you which file has your owner key. You paste it once, in your browser.
-- **Keys for models.** You put them in a file yourself, and never in the chat.
-- **What agents may do.** Each person decides that on a page of Access, and can take it back there.
+- **Signing in.** The agent tells you which file contains your owner key. Paste it once in your browser to sign in.
+- **Model API keys.** You add keys to a config file yourself—never paste them into chat.
+- **Agent permissions.** Each person chooses what their agents can access in Access, and can revoke access at any time.
 
-## Other prompts
+## Other prompts to try
 
-**Only the demo**, to look around first:
+**Just run the demo** to look around first:
 
 ```txt
 Clone https://github.com/levanify/agent-kit-demo-app
@@ -36,14 +36,14 @@ and start the demo as its README says.
 Tell me where to open it and how to sign in.
 ```
 
-**Add something later:**
+**Add more products later:**
 
 ```txt
 Add Office and Brain to our Agent Kit. The guide is
 https://raw.githubusercontent.com/levanify/agent-kit-demo-app/main/SETUP.md
 ```
 
-**Let your app do more:**
+**Connect a feature in your app:**
 
 ```txt
 In our app, add a button that makes a table in Agent Tables
@@ -52,7 +52,7 @@ Read integrate/your-app.md in
 https://github.com/levanify/agent-kit-docs first.
 ```
 
-**Make a product of your own:**
+**Build your own product:**
 
 ```txt
 Make a product for invoices that works in our Agent Kit. Start from
@@ -60,8 +60,8 @@ https://github.com/levanify/agent-kit-new-template
 and read its AGENTS.md first.
 ```
 
-## Without an agent
+## Prefer to do it manually?
 
-The [guide for agents](https://github.com/levanify/agent-kit-demo-app/blob/main/SETUP.md) works for people too. It uses a program that gets the products, starts them and connects them.
+The [setup guide](https://github.com/levanify/agent-kit-demo-app/blob/main/SETUP.md) works for humans too. It uses a helper script to download, start, and wire up the products for you.
 
-This is for your own computer. For other people, [put it on a server](/integrate/deploy).
+This guide is for running locally on your own machine. To share Agent Kit with a team, [deploy it to a server](/integrate/deploy).

@@ -24,9 +24,9 @@ export const film: Film = {
   captions: "/launch.vtt",
   version: "011",
   seconds: 56,
-  title: "Watch it at work",
+  title: "Watch it in action",
   about: "An agent checks a launch plan, updates the tracker, and publishes a page for the team.",
-  note: "The model follows a script. All calls to the products are real, and the data is made up.",
+  note: "The model follows a script; every product call is live, and all sample data is fictional.",
   chapters: [
     { at: 0, title: "Can we ship tomorrow?" },
     { at: 8.8, title: "A newer report disagrees" },

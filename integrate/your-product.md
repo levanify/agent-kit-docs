@@ -1,17 +1,17 @@
-# Make a product of your own
+# Build your own product
 
-Any server with MCP tools can be a product in Agent Kit. It gets the same sign-in, permits and list of actions as Tables or CRM. Kit does not have to know about it.
+Any server that exposes MCP tools can plug into Agent Kit. It automatically gets the same single sign-in, admin permits, and audit logging as Tables or CRM—with zero changes to Kit itself.
 
 ## Start from the template
 
-[agent-kit-new-template](https://github.com/levanify/agent-kit-new-template) is a small product that works. It has sign-in, tools, a panel, tests, and the checks that let an agent work on it alone. Clone it, or choose **Use this template** on GitHub. Then:
+[agent-kit-new-template](https://github.com/levanify/agent-kit-new-template) is a minimal working product complete with sign-in, MCP tools, an interactive panel, tests, and the automated checks agents need to work on it independently. Clone it or click **Use this template** on GitHub, then scaffold your product:
 
 ```sh
 pnpm install
 pnpm new invoices --title "Invoices" --port 4630
 ```
 
-Now give this to your agent:
+Then hand it off to your coding agent:
 
 ```txt
 This is a new product for Agent Kit. It keeps our invoices.
@@ -19,11 +19,11 @@ Read AGENTS.md and docs/new-product.md first.
 Ask me what an invoice needs to have.
 ```
 
-[From this repository to a product](https://github.com/levanify/agent-kit-new-template/blob/main/docs/new-product.md) has the steps, also for people.
+Prefer to build it by hand? Follow [From this repository to a product](https://github.com/levanify/agent-kit-new-template/blob/main/docs/new-product.md).
 
-## Connect it
+## Connect it to Access and Kit
 
-In the folder of Access, with the address where your product runs:
+From your `agent-access-sdk` folder, register the product's URL and grant a permit:
 
 ```sh
 pnpm agent-access connect --name Invoices --url https://invoices.example.com \
@@ -31,13 +31,15 @@ pnpm agent-access connect --name Invoices --url https://invoices.example.com \
 pnpm agent-access permit invoices --to "Acme" --scopes read,write
 ```
 
-Start your product with `invoices.env`. The **handle** is what the names of its tools begin with in Kit: `create_invoice` becomes `invoices_create_invoice`. Whoever allowed all future work products has it from now on.
+Start your product with `invoices.env`. The **handle** prefixes its tool names in Kit—for example, `create_invoice` becomes `invoices_create_invoice`. Anyone who approved "all current and future work products" gets access immediately.
 
-## A product that you have already
+## Adapting an existing service
 
-1. Take people and agents from Access with [`@agent-access/client`](https://github.com/levanify/agent-access-sdk/blob/main/docs/connect.md).
-2. Say what each tool needs, for example whether it only reads. [`@agent-kit/product`](https://github.com/levanify/agent-kit/blob/main/docs/product-contract.md#connect-a-product-of-your-own) has the types.
-3. Add the check that fails when a change of a tool would break people who use it.
-4. Report what agents did, so that administrators see it.
+To bring an existing service into Agent Kit:
 
-The [product contract](https://github.com/levanify/agent-kit/blob/main/docs/product-contract.md) explains each of these. [Agent Video](https://github.com/levanify/agent-video-sdk) is the smallest complete example.
+1. Authenticate people and agents through Access using [`@agent-access/client`](https://github.com/levanify/agent-access-sdk/blob/main/docs/connect.md).
+2. Declare the scope each tool requires (such as read-only vs. write) using the types in [`@agent-kit/product`](https://github.com/levanify/agent-kit/blob/main/docs/product-contract.md#connect-a-product-of-your-own).
+3. Add contract checks that fail if a tool schema change would break existing callers.
+4. Report agent actions to Access so administrators have a complete audit trail.
+
+Read the [product contract](https://github.com/levanify/agent-kit/blob/main/docs/product-contract.md) for the full specification. [Agent Video](https://github.com/levanify/agent-video-sdk) is the smallest complete reference implementation.

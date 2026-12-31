@@ -1,29 +1,29 @@
-# SDKs at a glance
+# SDKs overview
 
-Each runs alone. Together they share one sign-in, and agents reach them through [Agent Kit](/integrate/kit).
+Every SDK runs independently. Combine them with Access for single sign-in, and connect them to [Agent Kit](/integrate/kit) so agents reach everything through one address.
 
-| | In one sentence | In Kit |
+| SDK | Summary | Available in Kit |
 | --- | --- | --- |
-| [Tables](./tables) | Records, views, forms and workflows | yes |
-| [Office](./office) | Spreadsheets, documents and slides | yes |
-| [Whiteboard](./whiteboard) | Boards to draw on together | yes |
-| [Sites](./sites) | Small websites with their own data | yes |
-| [Kanban](./kanban) | Projects and tasks on a board | yes |
-| [CRM](./crm) | People, companies, deals and follow-ups | yes |
-| [Video](./video) | Short films that are cut and commented on together | yes |
-| [Brain](./brain) | What a team knows, with sources | yes |
-| [Memory](./memory) | One memory for each person, shared by their agents | yes, and personal |
-| [Harness](./harness) | Claude, GPT and Gemini in one conversation | uses Kit |
-| [Access](./access) | One sign-in, sharing and permissions for all products | Kit needs it |
-| [Doc Parser](./doc-parser) | Files into text | no, for your server |
-| [Mail](./mail) | An email client for Gmail and Outlook | no |
+| [Tables](./tables) | Records, views, forms, and workflows | Yes |
+| [Office](./office) | Spreadsheets, documents, and presentations | Yes |
+| [Whiteboard](./whiteboard) | Collaborative canvases and diagrams from text | Yes |
+| [Sites](./sites) | Lightweight websites with their own data | Yes |
+| [Kanban](./kanban) | Project boards and task tracking | Yes |
+| [CRM](./crm) | Contacts, companies, deals, and follow-ups | Yes |
+| [Video](./video) | Short videos edited and reviewed together | Yes |
+| [Brain](./brain) | Shared team knowledge with citations | Yes |
+| [Memory](./memory) | Personal memory shared across a user's agents | Yes (personal) |
+| [Harness](./harness) | Claude, GPT, and Gemini in one conversation | Calls Kit |
+| [Access](./access) | Single sign-in, sharing, and agent permissions | Required by Kit |
+| [Doc Parser](./doc-parser) | Extract text from PDFs, scans, and Office files | No (server-side) |
+| [Mail](./mail) | Self-hosted email client for Gmail and Outlook | No |
 
-[Versions](/project/releases) · [Every tool, address and command](/reference/sdks/) · [Make one of your own](/integrate/your-product)
+[Releases](/project/releases) · [Full SDK reference](/reference/sdks/) · [Build your own product](/integrate/your-product)
 
-## What they share
+## What every SDK shares
 
-- **You run them.** What you make stays on your server. A model provider sees what you send to its model.
-- **They work without an AI key.** A key adds the chat in Harness, labels and facts in Brain, facts in Memory and AI fields in Tables.
-- **The same choices for who comes in.** An owner key for you alone, Access for a team, or the sign-in of your own app.
-- **An agent never does more than its person may.**
-- **Open source**, under Apache-2.0. Office is under MIT.
+- **Self-hosted by default.** Everything you create stays on your servers. Model providers only see what you explicitly send to them.
+- **No AI key required to start.** Adding a model key unlocks chat in Harness, automatic labels and facts in Brain, fact extraction in Memory, and AI fields in Tables.
+- **Flexible sign-in.** Run solo with an owner key, share with a team via Access, or plug into your own app's authentication.
+- **Least-privilege agents.** An agent can never see or do more than the user it acts for.
+- **Open source.** Licensed under Apache-2.0 (Office is MIT).
