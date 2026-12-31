@@ -5,7 +5,7 @@
 | Symptom | Fix |
 | --- | --- |
 | `pnpm setup` edits your shell config and builds nothing | Run `pnpm run setup` in full—`pnpm setup` is a built-in pnpm command |
-| `Something else already answers at …` | The demo is already running, or another app is using the port. Stop it or pick a different port range: `DEMO_PORT=5300 pnpm start` |
+| `Something else already answers at …` | The demo is already running, or another app is using the port. Stop it or pick a different port range: `DEMO_PORT=5300 pnpm start`. If you used the setup program, change the port in `agent-kit.json` and run it again with `--background` |
 | Office isn't running | Make sure Docker is running, then check `data/logs/office.log` |
 | Doc Parser isn't ready | The first startup downloads several gigabytes and loads ML models. Track progress with `docker ps` |
 | The final tour step asks for a model | Add an API key in `.env`, or save one under **Your kit** |
