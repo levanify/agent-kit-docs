@@ -48,7 +48,7 @@ Docker Desktop doesn't pass on the lock for a folder of your computer. Two conta
    | Product | Also needed |
    | --- | --- |
    | Kanban, CRM | `CREATEROLE` for the login: `CREATE ROLE kanban LOGIN CREATEROLE PASSWORD '…';` |
-   | Brain, Memory | `CREATEROLE`, and the extension [pgvector](https://github.com/pgvector/pgvector). Memory needs Postgres 16 or later. If the login may not add it, an administrator runs `CREATE EXTENSION vector;` once in the database |
+   | Brain, Memory | `CREATEROLE`, and the extension [pgvector](https://github.com/pgvector/pgvector). If the login may not add it, an administrator runs `CREATE EXTENSION vector;` once in the database. Memory needs Postgres 16 or later |
 
 2. Give the product the address, with the setting from [the table above](#by-product):
 
@@ -72,7 +72,9 @@ Tables, Whiteboard, Video, and Harness keep files in their database unless you s
 
 ```sh
 S3_BUCKET=agent-tables
-S3_ENDPOINT=https://ACCOUNT.r2.cloudflarestorage.com
+# The address of the service, without the name of the bucket.
+S3_ENDPOINT=https://storage.example.com
+# Without it: auto, which is right for Cloudflare R2.
 S3_REGION=auto
 AWS_ACCESS_KEY_ID=…
 AWS_SECRET_ACCESS_KEY=…

@@ -28,7 +28,7 @@ git clone --branch v%tables% --depth 1 https://github.com/levanify/agent-tables-
 
 ## The demo {#the-demo}
 
-The [demo](/start/quick-start) %demo% and its setup program install the releases from before 31 December 2026, such as Access 0.3, Kit 0.1, and Tables 0.9. [`kit/pins.json`](https://github.com/levanify/agent-kit-demo-app/blob/main/kit/pins.json) has the full list. Agents have the same tools in both, and products keep their data differently: in the demo, Tables, Whiteboard, Kanban, CRM, Video, and Harness still use SQLite files. What these pages say about Postgres is for the versions in the table above.
+The [demo](/start/quick-start) %demo% and its setup program install the version before of most products, such as Access 0.3, Kit 0.1, and Tables 0.9. [`kit/pins.json`](https://github.com/levanify/agent-kit-demo-app/blob/main/kit/pins.json) has the full list. Agents have the same tools in both, and products keep their data differently: in the demo, Tables, Whiteboard, Kanban, CRM, Video, and Harness still use SQLite files. What these pages say about Postgres is for the versions in the table above.
 
 ## Upgrade {#upgrade}
 
@@ -43,7 +43,7 @@ The [demo](/start/quick-start) %demo% and its setup program install the releases
 
 What else is different when you run them:
 
-- **Only one process can use a built-in database.** Two copies, or a server and a script, could share one SQLite file before. Now they need a Postgres server.
+- **Only one process can use a built-in database.** Before, a script could work on the SQLite file while the server was running. Now that needs a Postgres server.
 - **Access, Brain, Memory, and Sites open at most 5 connections to Postgres**, no longer 10. You can [set another number](/integrate/data#use-a-postgres-server).
 - **Brain and Memory no longer destroy their built-in database** when two containers open it at once, for example during an update. The second one is refused.
 - **Access no longer prints an `OWNER_KEY` that you set yourself.** If you ran it on your own computer with that setting, the key is in its old logs. Delete them, or set a new key.
