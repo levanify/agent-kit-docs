@@ -32,6 +32,7 @@ Agents can also work in an isolated draft, leaving the live file untouched until
 
 ## Limitations
 
+- Stopping the server cuts off answers. A change that had begun is saved. Send it again with the same `changeId`, and it isn't done twice.
 - PDF editing and the Excel and PowerPoint add-ins are early previews.
 - Budget 4 GB of RAM for the main server, plus 2 GB for each of its two helper services. If everything runs in one container, give it 8 GB, and at least 4 GB.
 - With files [in a bucket](/integrate/data#files), nothing that has to last is on the disk of the server. The commands to back up, restore, and move an organization then don't work.

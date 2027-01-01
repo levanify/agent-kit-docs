@@ -43,14 +43,14 @@ To update a setup, stop it with `--stop`, get the new setup program, and start i
 
 **Update Access before everything else.** It repairs a security fault. [Its release notes](https://github.com/levanify/agent-access-sdk/releases/tag/v%access%) say whom that concerns and what to do. Products that you have not updated yet go on working with it.
 
-Everything except Office is now written with [Effect](https://effect.website). Tools, documented addresses, settings, and stored data stay as they were. What is different when you run them:
+Everything is now written with [Effect](https://effect.website). Tools, documented addresses, settings, and stored data stay as they were. What is different when you run them:
 
 - **Video changes its database.** Stop every server of the old version first. The old version doesn't start with that database afterwards. [How to go back](/integrate/data#go-back).
 - **Whiteboard with an empty `HOST`** is only reachable from its own computer now. It was open to the whole network. Set `HOST=0.0.0.0` if you want that.
 - **Harness with an owner key and an empty `HOST`** is only reachable from its own computer now too. Any other setting that is there but empty counts as not set.
 - **Harness with a sandbox needs its image again.** Run `pnpm build-sandbox` after the update. Stop the old server before you start the new one: only one copy can run.
 - **Whiteboard can take 20 seconds to stop.** Give it that long before you kill it. Its `compose.yaml` does.
-- **They need a little more.** An installed Kanban takes 143 MB (57 before), Memory about 150 MB (60), and Brain about 190 MB (94). The server of Harness takes about 115 MB more than before. Small requests take a few milliseconds more.
+- **They need a little more.** An installed Kanban takes 143 MB (57 before), Memory about 150 MB (60), and Brain about 190 MB (94). The server of Harness takes about 115 MB more than before. Office needs about 25 MB more memory, and its app loads a little slower. Small requests take a few milliseconds more.
 
 If your own code uses the packages:
 
@@ -58,6 +58,7 @@ If your own code uses the packages:
 | --- | --- |
 | `@agent-access/client`, `@agent-access/cli`, `@agent-doc-parser/client` | Install `effect` beside them, in exactly the version 4.2.3. The functions that you call are the same |
 | Tables, Whiteboard, Video, Brain, Memory | The `app` that you get is no longer a Hono app. It has `fetch` and `request`. Put your own routes in an app of yours, and pass it the rest |
+| Office | `morePages` is a list of `{ method, path, answer }` and no longer a function that gets a Hono app. `office.http` has `fetch`, `request`, and `routes`. Call `readAs(schema, value)` instead of `parse` or `safeParse`. The classes of the server are in `@office/server/effect` |
 | Harness | `harness.app` is no longer a Hono app. Call `harness.app.fetch(request)`, from any framework. Name one more file of the release in your `package.json`, `agent-kit-product`, as its [README](https://github.com/levanify/agent-harness-sdk#put-it-in-your-app) shows. Shapes such as `Message` are no longer from Zod, and keep `parse` and `safeParse` |
 | Tables, Whiteboard, Kanban, CRM, Video, Brain, Memory | Input that doesn't fit no longer gives a `ZodError`, and schemas are no longer from Zod |
 | `@agent-sites/core` | It is used with Effect now. `createPlatform`, `connectPeople`, and `expected` are gone |

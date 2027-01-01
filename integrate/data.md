@@ -167,6 +167,7 @@ Brain, Memory, and Office already used Postgres. Nothing moves there.
 | From a version that [moved from SQLite](#from-sqlite) to one before that | Stop the new version, and start the old one with the old SQLite file. **It doesn't have what was changed since the move** |
 | From Access 0.4 to 0.3, Brain 0.6 to 0.5, Memory 0.10 to 0.9, or Sites 0.6 to 0.5 | The old version should still open the data. That was not tried, so keep a backup |
 | Kit | Install the older version. It stores nothing |
+| From Office 0.5 to 0.4 | Start the old version with the same database and files. In its container, as in the next line |
 | Office in its container | Run `./start.sh` in the folder of the version before. This works for one version back |
 
 In all other cases, restore the backup that you made before the upgrade.

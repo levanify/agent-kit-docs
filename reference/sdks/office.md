@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 2e0f8241807f9cfa -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: ad5185ebe2364892 -->
 
 # Office: everything it offers
 
-Version 0.4.0: 14 tools, 39 endpoints, 753 functions, 16 commands, 1 panel. [About Office](/sdks/office)
+Version 0.5.0: 14 tools, 39 endpoints, 873 functions, 16 commands, 1 panel. [About Office](/sdks/office)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-office-sdk/blob/main/catalogue.json) names them.
 
@@ -86,8 +86,10 @@ What the packages export.
 - `OldNumbers`
 - `OpenArtifact`
 - `actionClient`
+- `address`
 - `atLeast`
 - `atOnce`
+- `byDefault`
 - `clash`
 - `counting`
 - `defineEdit`
@@ -99,6 +101,7 @@ What the packages export.
 - `each`
 - `editThrough`
 - `exponent`
+- `fieldNames`
 - `fileKindForName`
 - `forms`
 - `frozen`
@@ -106,8 +109,11 @@ What the packages export.
 - `giving`
 - `idIn`
 - `inverseThrough`
+- `isAddress`
 - `isPreview`
 - `isRefusal`
+- `issuesIn`
+- `jsonSchema`
 - `keptIn`
 - `lastingId`
 - `lastingNumber`
@@ -117,14 +123,19 @@ What the packages export.
 - `logarithm`
 - `logarithm10`
 - `longestRun`
+- `madeFirst`
 - `mayChangeWordsOf`
+- `named`
 - `namesInShort`
 - `needsPerson`
 - `neverHappens`
 - `neverOver`
 - `nonEmpty`
 - `olderShape`
+- `oneBy`
 - `openingArtifact`
+- `otherForm`
+- `ownData`
 - `pairLines`
 - `partsOf`
 - `personOnly`
@@ -134,6 +145,8 @@ What the packages export.
 - `power`
 - `previewOf`
 - `previewsIn`
+- `problemWith`
+- `readAs`
 - `reads`
 - `record`
 - `refuse`
@@ -147,6 +160,7 @@ What the packages export.
 - `taking`
 - `told`
 - `trusted`
+- `turnedInto`
 - `undoWith`
 - `word`
 - `wordChanges`
@@ -160,6 +174,7 @@ What the packages export.
 - `changeFor`
 - `changed`
 - `copy`
+- `deckFrom`
 - `deckPages`
 - `differences`
 - `emptyDeck`
@@ -215,6 +230,7 @@ What the packages export.
 - `copy`
 - `countsPages`
 - `differences`
+- `documentFrom`
 - `documentPages`
 - `emptyDocument`
 - `fitsNoMore`
@@ -623,6 +639,30 @@ What the packages export.
 - `writtenIn`
 - `writtenMovie`
 
+### `@office/draw/editor/effect`
+
+- `NotDone`
+- `OneAtATime`
+- `answered`
+- `asked`
+- `begin`
+- `beginWith`
+- `guarded`
+- `movieFrames`
+- `narration`
+- `notDone`
+- `onceUntilItFails`
+- `openPicture`
+- `pictureOfCells`
+- `pngRendition`
+- `printPictures`
+- `putOnClipboard`
+- `readClipboard`
+- `startedInto`
+- `videoPoster`
+- `writesMovies`
+- `writtenMovie`
+
 ### `@office/office-addins`
 
 - `advanced`
@@ -639,8 +679,11 @@ What the packages export.
 - `OfficePackage`
 - `SheetRows`
 - `at`
+- `attempt`
+- `attemptOr`
 - `attribute`
 - `base64`
+- `broken`
 - `bytesOfText`
 - `bytesTogether`
 - `canonicalXml`
@@ -648,9 +691,11 @@ What the packages export.
 - `checkWhole`
 - `child`
 - `childrenOf`
+- `compoundFrom`
 - `contentsOf`
 - `copyRecordIn`
 - `cutOff`
+- `damageInWords`
 - `deflated`
 - `element`
 - `elementEnd`
@@ -675,6 +720,7 @@ What the packages export.
 - `nameForAll`
 - `namespaceOf`
 - `needsPassword`
+- `notOffice`
 - `numberAt`
 - `openDocumentFiles`
 - `openDocumentNames`
@@ -687,6 +733,7 @@ What the packages export.
 - `readIfWhole`
 - `readTypes`
 - `readXml`
+- `reading`
 - `relationsPath`
 - `relativePath`
 - `resolvePath`
@@ -700,6 +747,7 @@ What the packages export.
 - `textForAll`
 - `textOf`
 - `textOfBytes`
+- `unlockedFrom`
 - `unpackFiles`
 - `webCipher`
 - `withAttributes`
@@ -714,6 +762,7 @@ What the packages export.
 - `writeCompound`
 - `writeXml`
 - `wrongNumber`
+- `xmlFrom`
 
 ### `@office/pdf`
 
@@ -752,10 +801,7 @@ What the packages export.
 - `CannotRestore`
 - `CannotStart`
 - `Contract`
-- `Database`
 - `DoorShut`
-- `Keeper`
-- `Settings`
 - `Versions`
 - `Workbench`
 - `WorkerPool`
@@ -795,6 +841,84 @@ What the packages export.
 - `pdfReading`
 - `pdfiumFile`
 - `picturePainter`
+- `promisesAt`
+- `readLicence`
+- `recordOf`
+- `registryOf`
+- `restoreBackup`
+- `rustEngineAt`
+- `scratchDatabase`
+- `serve`
+- `spreadsheets`
+- `startLocalDatabase`
+- `startLocally`
+- `startServer`
+- `stayHere`
+- `takenOff`
+- `toolsBesideUs`
+- `toolsInContainer`
+- `workFor`
+- `writeDown`
+
+### `@office/server/effect`
+
+- `BucketRefused`
+- `CannotBackUp`
+- `CannotMove`
+- `CannotOpen`
+- `CannotRestore`
+- `CannotStart`
+- `CommitUnknown`
+- `Contract`
+- `Database`
+- `DatabaseError`
+- `DiskRefused`
+- `DoorShut`
+- `Keeper`
+- `NotConnected`
+- `Settings`
+- `Versions`
+- `Workbench`
+- `WorkerPool`
+- `addressesIn`
+- `addressesOf`
+- `atRelease`
+- `catchUp`
+- `createServer`
+- `decks`
+- `describeAll`
+- `documents`
+- `fileWorkers`
+- `filesInBucket`
+- `filesOnDisk`
+- `finishMove`
+- `forgetBefore`
+- `forgetMovedIn`
+- `get`
+- `joinedTypes`
+- `keyFrom`
+- `lackingIn`
+- `localFolder`
+- `makeBackup`
+- `migrate`
+- `moveIn`
+- `moveOut`
+- `mustBeOwn`
+- `mustKeep`
+- `namesIn`
+- `newMoveKey`
+- `onTheSpot`
+- `openBucket`
+- `openMovedIn`
+- `outsideListIn`
+- `ownList`
+- `pagesToPdf`
+- `pdfPages`
+- `pdfReading`
+- `pdfiumFile`
+- `peopleFrom`
+- `picturePainter`
+- `post`
 - `promisesAt`
 - `readLicence`
 - `recordOf`
@@ -857,6 +981,7 @@ What the packages export.
 - `seenSheet`
 - `sheetAt`
 - `sheetPages`
+- `sheetPagesFrom`
 - `sheetWith`
 - `shownAt`
 - `signedBy`
@@ -871,6 +996,7 @@ What the packages export.
 - `whyNotTyped`
 - `withoutNumbers`
 - `withoutSource`
+- `workbookFrom`
 - `writeWorkbook`
 
 ### `@office/sheet/editor`
