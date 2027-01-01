@@ -15,7 +15,7 @@ Most changes in Agent Kit are written by AI agents, and no human reviews every s
 
 ## What `pnpm check` verifies
 
-1. **Repository standard.** Every repo enforces the same [baseline rules](https://github.com/levanify/agent-kit/blob/main/standard/standard.mjs): an `AGENTS.md` guide, small files, strict TypeScript, no skipped tests, and expiration dates on every exception.
+1. **Repository standard.** Every repo enforces the same [baseline rules](https://github.com/levanify/agent-kit/blob/main/standard/standard.mjs): an `AGENTS.md` guide, small files, strict TypeScript, no skipped tests, and expiration dates on every exception. In the repositories written with Effect, each file also has one kind, such as rules or services, and may only import what that kind allows.
 2. **Types and linting.** Unhandled errors, floating promises, and circular imports fail the build.
 3. **Black-box tests.** Tests exercise the real surfaces users rely on—the web UI, HTTP API, and MCP tools—rather than internal implementation details.
 4. **Contract catalog.** `catalogue.json` lists every tool, endpoint, exported function, and CLI command alongside the tests that cover it. Adding anything untested fails the check. See the [full SDK reference](/reference/sdks/).

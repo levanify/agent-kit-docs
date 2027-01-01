@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 2be8eb7b0de3e8bd -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: d6f16c689729a26a -->
 
 # Whiteboard: everything it offers
 
-Version 0.8.0: 45 tools, 97 endpoints, 323 functions, 1 command, 1 panel. [About Whiteboard](/sdks/whiteboard)
+Version 0.9.1: 45 tools, 97 endpoints, 347 functions, 1 command, 1 panel. [About Whiteboard](/sdks/whiteboard)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-whiteboard-sdk/blob/main/catalogue.json) names them.
 
@@ -278,9 +278,12 @@ What the packages export.
 ### `engine`
 
 - `LocalCopy`
+- `NotReadable`
 - `OpenArtifact`
 - `Router`
+- `Unread`
 - `altOf`
+- `among`
 - `ancestry`
 - `areFormulasLoaded`
 - `around`
@@ -305,6 +308,7 @@ What the packages export.
 - `boxOf`
 - `branchBox`
 - `branchTree`
+- `byDefault`
 - `carriedRuns`
 - `cellAsTyped`
 - `cellName`
@@ -322,14 +326,17 @@ What the packages export.
 - `contentName`
 - `copyBoard`
 - `cssFont`
+- `dayAt`
 - `deletionOf`
 - `describeBoard`
 - `differences`
 - `discussionsOn`
 - `drawnExtent`
 - `eraser`
+- `exactly`
 - `extentOf`
 - `faceBounds`
+- `fieldNames`
 - `filterSays`
 - `find`
 - `firstStyle`
@@ -349,6 +356,7 @@ What the packages export.
 - `headingOf`
 - `hiddenRows`
 - `holdsCells`
+- `ifReads`
 - `inReadingOrder`
 - `inserting`
 - `isConvertible`
@@ -358,8 +366,10 @@ What the packages export.
 - `isScattered`
 - `isSingle`
 - `isTurned`
+- `isUpTo`
 - `joined`
 - `joinedRuns`
+- `jsonSchema`
 - `kanbanOf`
 - `labelMarks`
 - `labelPlace`
@@ -373,7 +383,9 @@ What the packages export.
 - `loadFonts`
 - `loadFormulas`
 - `lookOf`
+- `loosely`
 - `loosened`
+- `madeFirst`
 - `mapDiagram`
 - `mapNodes`
 - `mentionsIn`
@@ -384,18 +396,23 @@ What the packages export.
 - `mondayOf`
 - `movedOn`
 - `movedPath`
+- `mustBe`
+- `named`
 - `nextSlide`
 - `notFitting`
 - `noteLetters`
 - `officeContents`
+- `oneBy`
 - `onlyFrames`
 - `opened`
+- `orElse`
 - `outlined`
 - `pagesOf`
 - `paletteOf`
 - `partsOf`
 - `patternColour`
 - `pdf`
+- `pdfOn`
 - `pictureSize`
 - `placeForLabel`
 - `placeIndex`
@@ -403,12 +420,17 @@ What the packages export.
 - `planLayout`
 - `pointAlong`
 - `pptx`
+- `pptxOn`
 - `preview`
+- `problemsInFull`
+- `problemsOf`
 - `reachOf`
 - `reactionPills`
+- `readAs`
 - `readBoardFile`
 - `readExcalidraw`
 - `readOffice`
+- `readOfficeBy`
 - `readTable`
 - `recognise`
 - `refuse`
@@ -448,9 +470,11 @@ What the packages export.
 - `titleHeight`
 - `topFrames`
 - `triedFormula`
+- `turnedInto`
 - `usedLetters`
 - `usualLook`
 - `vector`
+- `vectorOn`
 - `viewOf`
 - `viewport`
 - `viewportAt`

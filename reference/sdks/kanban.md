@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 418f03f0fbc94696 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 326ec5709dde3bf0 -->
 
 # Kanban: everything it offers
 
-Version 0.4.0: 11 tools, 19 endpoints, 47 functions, 2 commands, 28 panels. [About Kanban](/sdks/kanban)
+Version 0.5.0: 11 tools, 19 endpoints, 64 functions, 2 commands, 28 panels. [About Kanban](/sdks/kanban)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-kanban-sdk/blob/main/catalogue.json) names them.
 
@@ -109,6 +109,26 @@ What the packages export.
 - `archived`
 - `dueBy`
 - `closed`
+
+### `effect`
+
+- `Boards`
+- `boardsIn`
+- `Missing`
+- `Conflict`
+- `Forbidden`
+- `Invalid`
+- `change`
+- `edit`
+- `filters`
+- `id`
+- `key`
+- `event`
+- `notice`
+- `project`
+- `task`
+- `select`
+- `report`
 
 ## Commands
 

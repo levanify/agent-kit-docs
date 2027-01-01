@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 95495b91dd51be71 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 11b54b67dadae4dd -->
 
 # CRM: everything it offers
 
-Version 0.4.0: 16 tools, 14 endpoints, 45 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
+Version 0.5.1: 16 tools, 14 endpoints, 55 functions, 11 commands, 1 panel. [About CRM](/sdks/crm)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-crm-sdk/blob/main/catalogue.json) names them.
 
@@ -38,7 +38,7 @@ Agents call these over MCP. Through Agent Kit each name begins with `crm_`.
 What the server answers: your own code, its own pages, and signing in.
 
 - `GET /`
-- `GET /assets/:file{[\w-]+\.(?:css|js)}`
+- `GET /assets/:file`
 - `GET /health`
 - `GET /openapi.json`
 - `POST /mcp`
@@ -109,6 +109,19 @@ What the packages export.
 - `openTasks`
 - `schemas`
 - `templates`
+
+### `agent-crm-sdk/effect`
+
+- `ContextOf`
+- `Everything`
+- `History`
+- `Imported`
+- `ListOf`
+- `Myself`
+- `RowOf`
+- `NoAnswer`
+- `Refused`
+- `call`
 
 ## Commands
 

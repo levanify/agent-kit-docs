@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 224061c85718982b -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 85ef387f27732ca0 -->
 
 # Sites: everything it offers
 
-Version 0.6.0: 15 tools, 48 endpoints, 25 functions, 10 commands, 1 panel. [About Sites](/sdks/sites)
+Version 0.7.0: 15 tools, 48 endpoints, 47 functions, 10 commands, 1 panel. [About Sites](/sdks/sites)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-sites-sdk/blob/main/catalogue.json) names them.
 
@@ -91,30 +91,52 @@ What the packages export.
 
 ### `@agent-sites/format`
 
+- `Access`
+- `AccessLevel`
+- `Manifest`
+- `Source`
 - `TooMuchWork`
 - `Work`
 - `archiveLayout`
 - `dataPath`
 - `describeAccess`
+- `findFile`
+- `findPath`
 - `isArchiveJunk`
+- `knownJson`
+- `parseJson`
 - `parseManifest`
 - `pathProblem`
 - `readStoredManifest`
 - `schemaValidator`
 - `secretsUsed`
+- `typeOf`
 
 ### `@agent-sites/core`
 
+- `Blobs`
 - `ConfigError`
+- `Control`
 - `GuardFailed`
-- `SiteError`
-- `connectPeople`
-- `createPlatform`
-- `expected`
+- `LibraryFailed`
+- `Outbound`
+- `Settings`
+- `SiteData`
+- `attempt`
+- `certain`
+- `discard`
+- `handle`
 - `isLocalHost`
 - `migrate`
 - `need`
+- `noAnswer`
+- `peopleLayer`
+- `providerOf`
 - `readConfig`
+- `refuse`
+- `secret`
+- `setting`
+- `sqliteFailure`
 
 ### `/_sites/client.js`
 

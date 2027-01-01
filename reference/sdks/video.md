@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: b77c723dbd86f612 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 974f493d0396b561 -->
 
 # Video: everything it offers
 
-Version 0.4.0: 23 tools, 68 endpoints, 54 functions, 2 commands, 1 panel. [About Video](/sdks/video)
+Version 0.5.1: 23 tools, 68 endpoints, 77 functions, 2 commands, 1 panel. [About Video](/sdks/video)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-video-sdk/blob/main/catalogue.json) names them.
 
@@ -179,6 +179,32 @@ What the packages export.
 - `videoId`
 - `afterCut`
 - `misplaced`
+
+### `@agent-video/sdk/effect`
+
+- `afterCut`
+- `comment`
+- `cue`
+- `cut`
+- `media`
+- `operation`
+- `overlay`
+- `revision`
+- `savedVersion`
+- `scene`
+- `soundtrack`
+- `summary`
+- `timeline`
+- `title`
+- `tracks`
+- `video`
+- `videoId`
+- `makeVideoClient`
+- `VideoClient`
+- `VideoRefused`
+- `VideoUnreachable`
+- `WrongAddress`
+- `WrongArchive`
 
 ## Commands
 

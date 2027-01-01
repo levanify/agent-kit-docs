@@ -30,6 +30,7 @@ Each product writes its logs to a separate file in `data/logs`.
 | `The database in … is in use by another process` | Only one process can use a built-in database. Stop the product first, or use a [Postgres server](./data) |
 | `The database is at version …, and this … knows …` | You started an older version on data that a newer one has changed. Start the newer one again, or [go back with your copy](./data#go-back) |
 | Kanban, CRM, Brain, or Memory can't set up its database | The login needs `CREATEROLE`, and Brain and Memory also need pgvector. See [Use a Postgres server](./data#use-a-postgres-server) |
+| Nobody can reach Whiteboard from another computer after an update | An empty `HOST` now means only this computer. Set `HOST=0.0.0.0` |
 | A product is empty after you set `DATABASE_URL` | The new database starts empty. [Fill it from the old SQLite file](./data#from-sqlite) with `SQLITE_FILE`, into an empty database |
 
 ## Agents
@@ -40,6 +41,7 @@ Each product writes its logs to a separate file in `data/logs`.
 | Memory is missing | Memory is a personal product—reconnect your chat app and check Memory explicitly |
 | Agent can't publish a site | Both the organization permit and the user's app connection must include `publish` |
 | Everything looks empty to the agent | The connection was approved for a different organization, or for **Only me** |
+| A write returns `503` with the code `stopped` | The server stopped before it was done, and the change may have been saved. Look, or send it again [with the same key](/reference/api#when-a-server-stops) |
 | A write returns "not confirmed" | The network response was lost in transit. Check the current state before retrying |
 | `403 An agent cannot make a brain` | Only humans can create a Brain. Create it in Brain's web UI, then share it |
 | `people.passes.get` returns `null` | The user hasn't authorized your app for that product yet. Redirect them to `people.passes.page(…)` |

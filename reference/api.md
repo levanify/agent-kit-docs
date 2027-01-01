@@ -59,5 +59,17 @@ Read the tool output from `result.structuredContent`. Some products reply with p
 | `404` | Item doesn't exist, **or isn't shared with this user** |
 | `409` | Conflict—someone else modified the item first |
 | `429` | Rate limit reached—back off and retry |
+| `503` | The server can't answer now: it is stopping, or something that it needs doesn't answer |
 
 Error responses also include a stable machine-readable code (`refused` or `code`). Human-readable messages are intended for display and may change over time.
+
+## When a server stops {#when-a-server-stops}
+
+A product that is stopped or updated finishes what it has begun. What takes too long gets `503`, and the code says whether you may simply try again:
+
+| Code | What happened | What to do |
+| --- | --- | --- |
+| `closed` | The request came too late, and nothing of it was done | Send it again in a moment |
+| `stopped` | It had begun and was cut off. **It may have been saved** | Send it again with the same idempotency key, or look first |
+
+An agent that waits for a tool usually gets the same as the result of its call. Some products, among them Office and Harness, don't use these codes yet. So treat every `503` after a write like [a lost response](#trying-again-after-a-lost-answer), unless the code is `closed`.

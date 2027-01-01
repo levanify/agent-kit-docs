@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: b978e581924bc52a -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: b4320e424015459a -->
 
 # Doc Parser: everything it offers
 
-Version 0.3.0: 5 functions. [About Doc Parser](/sdks/doc-parser)
+Version 0.4.0: 11 functions. [About Doc Parser](/sdks/doc-parser)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-doc-parser-sdk/blob/main/catalogue.json) names them.
 
@@ -21,3 +21,12 @@ What the packages export.
 - `docParser().reads`
 - `docParser().ready`
 - `DocParserError`
+
+### `@agent-doc-parser/client/effect`
+
+- `DocParser`
+- `DocParser.layer`
+- `DocParser.make`
+- `FileUnreadable`
+- `ParserRefused`
+- `ParserUnavailable`

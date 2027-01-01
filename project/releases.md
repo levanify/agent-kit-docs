@@ -28,16 +28,39 @@ git clone --branch v%tables% --depth 1 https://github.com/levanify/agent-tables-
 
 ## The demo {#the-demo}
 
-The [demo](/start/quick-start) and its [setup program](/start/set-up) install the versions in the table above. [`kit/pins.json`](https://github.com/levanify/agent-kit-demo-app/blob/main/kit/pins.json) has the exact commit of each.
+The [demo](/start/quick-start) and its [setup program](/start/set-up) have a version of their own. Each installs a fixed set of versions, which can be a step behind the table above. [`kit/pins.json`](https://github.com/levanify/agent-kit-demo-app/blob/main/kit/pins.json) names them.
 
 To update a setup, stop it with `--stop`, get the new setup program, and start it again in the same folder. It copies all data to `.agent-kit/backups/` before the new versions open it.
 
 ## Upgrade {#upgrade}
 
-1. **[Make a backup](/integrate/data#backups) of everything, and verify that you can restore it.** Most products change their database when a new version starts, and the older version can't read it after that.
+1. **[Make a backup](/integrate/data#backups) of everything, and verify that you can restore it.** Many releases change the database when they start, and the older version can't read it after that.
 2. Upgrade **Access first, then Kit, then the products** one at a time.
 3. After each one, sign in and open something that was there before.
 4. If something is wrong, [go back to the version before](/integrate/data#go-back).
+
+### Upgrading to the releases of 1 January 2027 {#january-2027}
+
+**Update Access before everything else.** It repairs a security fault. [Its release notes](https://github.com/levanify/agent-access-sdk/releases/tag/v%access%) say whom that concerns and what to do. Products that you have not updated yet go on working with it.
+
+Everything except Office, Harness, and the demo is now written with [Effect](https://effect.website). Tools, documented addresses, settings, and stored data stay as they were. What is different when you run them:
+
+- **Video changes its database.** Stop every server of the old version first. The old version doesn't start with that database afterwards. [How to go back](/integrate/data#go-back).
+- **Whiteboard with an empty `HOST`** is only reachable from its own computer now. It was open to the whole network. Set `HOST=0.0.0.0` if you want that.
+- **Whiteboard can take 20 seconds to stop.** Give it that long before you kill it. Its `compose.yaml` does.
+- **They need a little more.** An installed Kanban takes 143 MB (57 before), Memory about 150 MB (60), and Brain about 190 MB (94). Small requests take a few milliseconds more.
+
+If your own code uses the packages:
+
+| Package | What changed |
+| --- | --- |
+| `@agent-access/client`, `@agent-access/cli`, `@agent-doc-parser/client` | Install `effect` beside them, in exactly the version 4.2.3. The functions that you call are the same |
+| Tables, Whiteboard, Video, Brain, Memory | The `app` that you get is no longer a Hono app. It has `fetch` and `request`. Put your own routes in an app of yours, and pass it the rest |
+| Tables, Whiteboard, Kanban, CRM, Video, Brain, Memory | Input that doesn't fit no longer gives a `ZodError`, and schemas are no longer from Zod |
+| `@agent-sites/core` | It is used with Effect now. `createPlatform`, `connectPeople`, and `expected` are gone |
+| `@agent-kit/database` | A stand-in of your own for the database, as in a test, needs the method `query` |
+
+Most packages also have a new entry that ends in `/effect`, for programs that use Effect themselves. The [reference](/reference/sdks/) lists them. The release notes of each repository have the rest.
 
 ### Upgrading to the releases of 31 December 2026
 
