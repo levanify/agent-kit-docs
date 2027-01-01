@@ -7,6 +7,7 @@ Rough edges you might hit when running multiple SDKs together, along with curren
 | Scope | Issue | Workaround |
 | --- | --- | --- |
 | **All** | Packages aren't published to npm yet | Install tarballs from GitHub Releases or from a local checkout. Don't install `create-agent-kit` from npm—that package belongs to someone else |
+| **Clients of Access and Doc Parser** | They need `effect` in exactly one version, which is a problem if your app uses another one | `pnpm add --save-exact effect@4.2.3` |
 | **Office** | Requires Bun and a Postgres server, while other products only need Node | The demo, the setup program, and Office's own container bring both |
 | **Doc Parser** | Downloads several gigabytes and needs ~8 GB RAM; strict corporate proxies can cause the download to hang silently | Set `HF_HUB_DISABLE_XET=1`, or point at a Doc Parser running elsewhere |
 
@@ -16,6 +17,7 @@ Rough edges you might hit when running multiple SDKs together, along with curren
 | --- | --- | --- |
 | **Tables, Whiteboard, Harness** | Only one copy of the server can run, also with a Postgres server | Give it a larger computer |
 | **All products with a built-in database** | No command moves it to a Postgres server later | [Choose before people start to work](/integrate/data) |
+| **All products with a built-in database** | Its folder only grows: the space of deleted records and files isn't used again | Use a Postgres server, or keep large files [in a bucket](/integrate/data#files) |
 | **Access, Sites** | They don't move from SQLite to Postgres by themselves | [What you can do](/integrate/data#from-sqlite) |
 | **All products with a built-in database** | On a Mac or on Windows, two containers that share a folder of the computer can destroy the database | Use a Docker volume, and [one container](/integrate/data#the-built-in-database) |
 

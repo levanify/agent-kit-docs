@@ -13,9 +13,10 @@ mkdir -p vendor
 curl -fL -o vendor/agent-access-client-%access%.tgz \
   https://github.com/levanify/agent-access-sdk/releases/download/v%access%/agent-access-client-%access%.tgz
 pnpm add ./vendor/agent-access-client-%access%.tgz
+pnpm add --save-exact effect@4.2.3
 ```
 
-It has zero dependencies and runs in Node, Cloudflare Workers, and browsers.
+The client needs `effect`, in exactly this version, and nothing else. You don't have to know Effect to use it. It runs on your server: in Node and in Cloudflare Workers.
 
 ## Register your app in Access
 

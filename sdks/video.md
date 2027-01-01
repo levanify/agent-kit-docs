@@ -24,6 +24,7 @@ Cut, caption, and review short videos in the browser alongside agents, then expo
 ## Limitations
 
 - Maximum 180 seconds at 1280 × 720.
+- A new version changes the database, so [stop the old one first](/project/releases#january-2027).
 - One export at a time, also when several copies of the server share a [Postgres server](/integrate/data).
 - The server holds a whole file in memory while it saves or reads it. Without [a bucket](/integrate/data#files), a film can have at most 200 MB.
 - No live multiplayer cursors—if two people edit the same version simultaneously, the second save must reload and reapply.

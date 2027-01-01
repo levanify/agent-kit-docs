@@ -24,7 +24,7 @@
     "links": "node scripts/links.ts"
   },
   "devDependencies": {
-    "@agent-access/client": "file:vendor/agent-access-client-0.3.0.tgz",
+    "@agent-access/client": "file:vendor/agent-access-client-0.5.1.tgz",
     "@biomejs/biome": "2.6.12",
     "@fontsource-variable/geist": "6.0.0",
     "@types/node": "^26.6.12",

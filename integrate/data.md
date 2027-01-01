@@ -28,6 +28,7 @@ Run only one copy of Tables, Whiteboard, and Harness, also with a Postgres serve
 It is a folder on the disk of the product. It suits one computer or one small team.
 
 - **Only one process can use the folder.** A second one is refused. Stop the product before you run a script on the same data, such as `pnpm member` in CRM.
+- **It only grows.** The space of deleted records and files isn't used again. This doesn't happen with a Postgres server. If you delete many large files, use one, or keep the files [in a bucket](#files).
 - **It needs memory.** Whiteboard takes about 120 MB more than with a Postgres server, and about 600 MB for a moment at the first start. Video takes 1 GB at the first start. In Tables, saving a file of 16 MB takes about 1 GB for a moment.
 
 ::: danger Don't share the folder between two containers on a Mac or on Windows
@@ -102,7 +103,7 @@ Two products use other settings:
 
 ## Back up {#backups}
 
-Make a backup every day, and always before an upgrade. Most products change their database when a new version starts, and the older version can't open it after that.
+Make a backup every day, and always before an upgrade. Many releases change the database when they start, and the older version can't open it after that.
 
 | Where the data is | How to copy it |
 | --- | --- |
@@ -160,9 +161,11 @@ Brain, Memory, and Office already used Postgres. Nothing moves there.
 
 | Product | How |
 | --- | --- |
-| The products that moved from SQLite | Stop the new version, and start the old one with the old SQLite file. **It doesn't have what was changed since the move** |
-| Access 0.4 | 0.3 should still open the database. We read that in the code and did not try it, so keep a backup |
-| Brain 0.6, Memory 0.10, Sites 0.6 | The stored data is the same as in the version before. Going back was not tried, so keep a backup |
+| From Access 0.5 to 0.4 | Start the old version with the same database. **The security fault that 0.5.1 repairs is then back** |
+| From Tables 0.11, Whiteboard 0.9, Sites 0.7, Kanban 0.5, CRM 0.5, Brain 0.7, Memory 0.11, or Mail 0.3 to the version before | Stop the new version, and start the old one with the same data. What is stored has the same form in both |
+| From Video 0.5 to 0.4 | 0.4 refuses the database. Restore your backup, or keep the work with the steps in the [release notes of 0.5.0](https://github.com/levanify/agent-video-sdk/releases) |
+| From a version that [moved from SQLite](#from-sqlite) to one before that | Stop the new version, and start the old one with the old SQLite file. **It doesn't have what was changed since the move** |
+| From Access 0.4 to 0.3, Brain 0.6 to 0.5, Memory 0.10 to 0.9, or Sites 0.6 to 0.5 | The old version should still open the data. That was not tried, so keep a backup |
 | Kit | Install the older version. It stores nothing |
 | Office in its container | Run `./start.sh` in the folder of the version before. This works for one version back |
 

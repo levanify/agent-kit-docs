@@ -8,6 +8,8 @@ Extracts clean, structured text from PDFs (preserving layout and tables), scanne
 
 [Get started](https://github.com/levanify/agent-doc-parser-sdk#start-it) · [Call from code](https://github.com/levanify/agent-doc-parser-sdk#use-it) · [Sizing, workers, and error handling](https://github.com/levanify/agent-doc-parser-sdk/blob/main/docs/self-hosting.md)
 
+The client for your code needs `effect` beside it, in exactly the version 4.2.3.
+
 The first startup downloads several gigabytes of models. Poll `http://localhost:5001/ready` to see when it's ready to accept requests.
 
 ## Pairing with Brain
