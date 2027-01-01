@@ -30,7 +30,7 @@ Each product writes its logs to a separate file in `data/logs`.
 | `The database in … is in use by another process` | Only one process can use a built-in database. Stop the product first, or use a [Postgres server](./data) |
 | `The database is at version …, and this … knows …` | You started an older version on data that a newer one has changed. Start the newer one again, or [go back with your copy](./data#go-back) |
 | Kanban, CRM, Brain, or Memory can't set up its database | The login needs `CREATEROLE`, and Brain and Memory also need pgvector. See [Use a Postgres server](./data#use-a-postgres-server) |
-| Nobody can reach Whiteboard from another computer after an update | An empty `HOST` now means only this computer. Set `HOST=0.0.0.0` |
+| Nobody can reach Whiteboard or Harness from another computer after an update | An empty `HOST` now means only this computer. Set `HOST=0.0.0.0` |
 | A product is empty after you set `DATABASE_URL` | The new database starts empty. [Fill it from the old SQLite file](./data#from-sqlite) with `SQLITE_FILE`, into an empty database |
 
 ## Agents

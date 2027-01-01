@@ -72,4 +72,4 @@ A product that is stopped or updated finishes what it has begun. What takes too 
 | `closed` | The request came too late, and nothing of it was done | Send it again in a moment |
 | `stopped` | It had begun and was cut off. **It may have been saved** | Send it again with the same idempotency key, or look first |
 
-An agent that waits for a tool usually gets the same as the result of its call. Some products, among them Office and Harness, don't use these codes yet. So treat every `503` after a write like [a lost response](#trying-again-after-a-lost-answer), unless the code is `closed`.
+An agent that waits for a tool usually gets the same as the result of its call. Some products, among them Office, don't use these codes yet. So treat every `503` after a write like [a lost response](#trying-again-after-a-lost-answer), unless the code is `closed`.

@@ -7,7 +7,9 @@
 Run Harness either as a standalone service or mounted inside your existing Node server:
 
 - **Standalone server:** configure the three `AGENT_ACCESS_…` environment variables along with `KIT_MCP=https://kit.example.com/mcp`. Follow the [Harness README](https://github.com/levanify/agent-harness-sdk#start) for full instructions.
-- **Inside your Node server:** pass the same options to `createHarnessServer` from `@levanify/harness-server`. See [`server/app.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/app.ts) in the demo for a working example.
+- **Inside your Node server:** pass the same options to `createHarnessServer` from `@levanify/harness-server`, and hand requests to `harness.app.fetch(request)`. It takes a web `Request` and gives a `Response`, so it works in every framework. The packages are files of each release, and your `package.json` has to [name all of them](https://github.com/levanify/agent-harness-sdk#put-it-in-your-app). See [`server/harness.ts`](https://github.com/levanify/agent-kit-demo-app/blob/main/server/harness.ts) in the demo for a working example.
+
+Run only one copy of it on a database. When you update, stop the old one before you start the new one.
 
 In Access, Harness's agent endpoint ends in **`/v1`** rather than `/mcp`. Picking Harness from `pnpm agent-access connect` configures this automatically.
 
@@ -41,6 +43,7 @@ If you run both Brain and Memory, clarify when to use each in your system instru
 ## Before opening to users
 
 - Use provider API keys. Model labs prohibit backing a multi-user product with personal subscriptions.
+- An agent or script that is connected to Harness with `write` may also answer approvals, and may set a conversation to `approval: "auto"`. After that nobody is asked. Give it only `read` if you don't want that.
 - Set `HARNESS_PRICES` to deduct credits from an organization when using your shared API keys.
 - Review [what is tested and what is not](https://github.com/levanify/agent-harness-sdk#what-is-tested-and-what-is-not) in Harness.
 

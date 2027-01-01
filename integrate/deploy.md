@@ -70,7 +70,7 @@ Three products need more from the server than the others:
 
 ## Stopping a server
 
-When you stop or update a product, it first finishes what it has begun. That usually takes a moment. Access, Sites, Tables, and Whiteboard can need more than ten seconds, and Docker kills a container after ten. Their `compose.yaml` gives them 30 with `stop_grace_period`. Do the same if you start them in another way. Whoever is still waiting then [hears what happened](/reference/api#when-a-server-stops).
+When you stop or update a product, it first finishes what it has begun. That usually takes a moment. Access, Sites, Tables, and Whiteboard can need more than ten seconds, and Docker kills a container after ten. Their `compose.yaml` gives them 30 with `stop_grace_period`. Do the same if you start them in another way, and for Harness. Whoever is still waiting then [hears what happened](/reference/api#when-a-server-stops).
 
 ## Pre-launch checklist
 
