@@ -2,7 +2,7 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: aa168b51fe307e05 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 0d6ad2eeee98b48c -->
 
 # Everything in every SDK
 
@@ -10,9 +10,9 @@ Each SDK keeps a list of all that others can use, with the tests that prove it. 
 
 | SDK | Version | Tools | Endpoints | Functions | Commands | Panels |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [Agent Kit](./kit) | 0.3.0 | 3 | 3 | 159 | 1 | 1 |
+| [Agent Kit](./kit) | 0.3.1 | 3 | 3 | 159 | 1 | 1 |
 | [Access](./access) | 0.5.1 |  | 93 | 62 | 7 |  |
-| [Harness](./harness) | 0.5.0 |  | 21 | 61 | 4 |  |
+| [Harness](./harness) | 0.6.0 |  | 21 | 61 | 4 |  |
 | [Brain](./brain) | 0.7.1 | 7 | 51 | 94 | 20 | 14 |
 | [Memory](./memory) | 0.11.1 | 3 | 28 | 14 | 17 | 1 |
 | [Tables](./tables) | 0.11.0 | 60 | 128 | 407 | 3 | 1 |
