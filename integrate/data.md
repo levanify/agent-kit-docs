@@ -162,7 +162,7 @@ Brain, Memory, and Office already used Postgres. Nothing moves there.
 | Product | How |
 | --- | --- |
 | From Access 0.5 to 0.4 | Start the old version with the same database. **The security fault that 0.5.1 repairs is then back** |
-| From Tables 0.11, Whiteboard 0.9, Sites 0.7, Kanban 0.5, CRM 0.5, Brain 0.7, Memory 0.11, or Mail 0.3 to the version before | Stop the new version, and start the old one with the same data. What is stored has the same form in both |
+| From Tables 0.11, Whiteboard 0.9, Sites 0.7, Kanban 0.5, CRM 0.5, Brain 0.7, Memory 0.11, Mail 0.3, or Harness 0.6 to the version before | Stop the new version, and start the old one with the same data. What is stored has the same form in both |
 | From Video 0.5 to 0.4 | 0.4 refuses the database. Restore your backup, or keep the work with the steps in the [release notes of 0.5.0](https://github.com/levanify/agent-video-sdk/releases) |
 | From a version that [moved from SQLite](#from-sqlite) to one before that | Stop the new version, and start the old one with the old SQLite file. **It doesn't have what was changed since the move** |
 | From Access 0.4 to 0.3, Brain 0.6 to 0.5, Memory 0.10 to 0.9, or Sites 0.6 to 0.5 | The old version should still open the data. That was not tried, so keep a backup |
