@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: e64c83e76a2c11e9 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: f8265108abb99f35 -->
 
 # Brain: everything it offers
 
-Version 0.6.0: 7 tools, 51 endpoints, 94 functions, 20 commands, 14 panels. [About Brain](/sdks/brain)
+Version 0.7.1: 7 tools, 51 endpoints, 94 functions, 20 commands, 14 panels. [About Brain](/sdks/brain)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-brain-sdk/blob/main/catalogue.json) names them.
 

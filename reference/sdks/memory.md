@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 594d3c68e4324fd4 -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 8c680f6435da3b16 -->
 
 # Memory: everything it offers
 
-Version 0.10.0: 3 tools, 28 endpoints, 6 functions, 17 commands, 1 panel. [About Memory](/sdks/memory)
+Version 0.11.1: 3 tools, 28 endpoints, 14 functions, 17 commands, 1 panel. [About Memory](/sdks/memory)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-memory-sdk/blob/main/catalogue.json) names them.
 
@@ -66,6 +66,17 @@ What the packages export.
 
 - `Service`
 - `createApp`
+
+### `effect:`
+
+- `connections`
+- `databaseAt`
+- `logTo`
+- `Memories`
+- `memoryApp`
+- `modelsFrom`
+- `readProviders`
+- `SCOPES`
 
 ## Commands
 

@@ -2,11 +2,11 @@
 editLink: false
 ---
 
-<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: f05aca2b62e2079a -->
+<!-- Written by `pnpm reference`. A check fails if it is changed by hand. Seal: 84b074a1e6e942ca -->
 
 # Access: everything it offers
 
-Version 0.4.0: 93 endpoints, 34 functions, 7 commands. [About Access](/sdks/access)
+Version 0.5.1: 93 endpoints, 62 functions, 7 commands. [About Access](/sdks/access)
 
 Each entry has a test that uses it. [catalogue.json](https://github.com/levanify/agent-access-sdk/blob/main/catalogue.json) names them.
 
@@ -112,6 +112,23 @@ What the server answers: your own code, its own pages, and signing in.
 
 What the packages export.
 
+### `@agent-access/cli`
+
+- `KIT_GATEWAY`
+- `PRODUCTS`
+- `SecretMissing`
+- `connectOperator`
+- `ensureOrganization`
+- `ensurePermits`
+- `ensureProject`
+- `projectAt`
+- `readEnv`
+- `readServer`
+- `readSettings`
+- `settingsText`
+- `writeEnv`
+- `writeSettings`
+
 ### `@agent-access/client`
 
 - `AccessError`
@@ -133,6 +150,40 @@ What the packages export.
 - `signHostPerson`
 - `traceOf`
 
+### `@agent-access/client/effect`
+
+- `Access`
+- `AccessRefused`
+- `AccessUnreachable`
+- `Caller`
+- `ERROR_CODES`
+- `NotSignedIn`
+- `OUTCOMES`
+- `People`
+- `Principal`
+- `ROLES`
+- `Respond`
+- `Role`
+- `SCOPES`
+- `Scope`
+- `Trace`
+- `WrongSettings`
+- `answerSharing`
+- `enterAgent`
+- `enterPerson`
+- `layer`
+- `layerAccess`
+- `layerFrom`
+- `layerHostApp`
+- `layerJustMe`
+- `roleFrom`
+- `signHostPerson`
+- `traceOf`
+
+### `@agent-access/client/effect/testing`
+
+- `pretendPeople`
+
 ### `@agent-access/client/share-element`
 
 - `AgentShare`
@@ -140,23 +191,6 @@ What the packages export.
 ### `@agent-access/client/testing`
 
 - `pretendPeople`
-
-### `@agent-access/cli`
-
-- `KIT_GATEWAY`
-- `PRODUCTS`
-- `SecretMissing`
-- `connectOperator`
-- `ensureOrganization`
-- `ensurePermits`
-- `ensureProject`
-- `projectAt`
-- `readEnv`
-- `readServer`
-- `readSettings`
-- `settingsText`
-- `writeEnv`
-- `writeSettings`
 
 ## Commands
 
